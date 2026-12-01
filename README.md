@@ -1,0 +1,4 @@
+# Estante CCXP26
+Site estático. `dist/catalog.json` é a base exibida. Contagem de créditos não é de obras únicas: coautores e variantes são preservados. Preços são de loja ou catálogo salvo identificação expressa em contrário. A presença do artista não implica que suas obras sejam vendidas ou lançadas no evento.
+Pesquisas combinam perfis oficiais da CCXP, catálogos editoriais, páginas dos autores e anúncios datados. Sem data ou edição local verificada, a informação fica em aberto. O painel de artistas preserva o cadastro integral e marca quem ainda está sem biblioteca.
+Validação: `node --check dist/app.js && node validate.mjs`.
