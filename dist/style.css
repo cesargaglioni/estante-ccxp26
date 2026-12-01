@@ -10,3 +10,53 @@ body{margin:0}::selection{background:var(--lime);color:#16291f}a{color:#185439;t
 @media(max-width:1000px){.controls{grid-template-columns:repeat(3,minmax(0,1fr)) auto}.controls label:first-child{grid-column:1/-1}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.explain{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.wrap{width:calc(100% - 1.75rem)}.top-note,.date,.shelf-art{display:none}.hero-grid{grid-template-columns:1fr;padding-block:1.8rem 1.35rem}.hero h1{text-wrap:initial}.hero-index{gap:.35rem .8rem}.catalog{padding-block:1.9rem 2.8rem}.section-title{margin-bottom:1rem}.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.controls button{justify-self:start}.cards,.cards.person{grid-template-columns:1fr}.card{padding:.9rem}.tabs button{font-size:.875rem;padding-inline:.55rem}.explain{grid-template-columns:1fr}.genre-tag{min-height:40px}.meta button{white-space:normal;text-align:right}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+
+/* Edição Gibi: papel quente, quatro tintas, quadros com contorno. */
+:root{--ink:#211830;--green:#312052;--deep:#25183b;--paper:#fff7df;--muted:#5a4c62;--lime:#ffe569;--line:#ae9db5;--surface:#fffdf5;--lavender:#e9a8ff;--pop:#fa7867;--sky:#7dc9ef;--face:"Arial Black","Helvetica Neue",system-ui,sans-serif;--gap:1.15rem;--serif:Georgia,"Times New Roman",serif}
+::selection{background:var(--lavender);color:var(--ink)}
+a{color:#4c267d}a:hover{color:#762859}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline-color:#7750bb}
+.bar{color:var(--ink);background:var(--lime);border-bottom:3px solid var(--ink)}
+.top{min-height:64px}.wordmark,.top-note,.methods{color:var(--ink)}
+.wordmark{font-family:var(--face);font-weight:1000;font-style:italic;letter-spacing:-.02em;font-size:1.3rem}
+.wordmark b{display:inline-block;background:var(--ink);color:var(--lime);transform:rotate(-5deg);border:1px solid var(--ink)}
+.wordmark:hover,.methods:hover{color:#5b286a}
+.top-note,.methods{font-weight:750}
+.hero{color:var(--ink);background:var(--paper);overflow:visible;padding-top:1.5rem}
+.hero-grid{position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr) minmax(16rem,40%);gap:clamp(1rem,4vw,3rem);padding:clamp(1.4rem,4vw,3rem);border:3px solid var(--ink);background:#f9cfef;box-shadow:7px 7px 0 var(--ink)}
+.hero-grid::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 2px 2px,#291638 1px,transparent 1.2px) 0 0/7px 7px;opacity:.25;mask-image:linear-gradient(110deg,transparent 30%,#000 80%)}
+.hero h1{font:1000 italic clamp(3.25rem,7.4vw,6.3rem)/.88 var(--face);letter-spacing:-.09em;text-wrap:initial;margin:.42rem 0 1rem}
+.hero h1 em{display:block;color:var(--deep);font-weight:inherit;text-shadow:2px 2px 0 var(--lime),4px 4px 0 var(--lime)}
+.eyebrow{display:inline-block;margin:0;padding:.12rem .58rem;border:2px solid var(--ink);background:var(--sky);font-size:.875rem;font-weight:850;letter-spacing:.055em;text-transform:uppercase;transform:rotate(-2deg)}
+.intro{color:var(--ink);line-height:1.45;font-weight:550}
+.hero-index{color:var(--ink);border:0;padding:0;margin-top:1.1rem;gap:.4rem}
+.hero-index span{background:var(--surface);border:1px solid var(--ink);padding:.17rem .44rem}
+.hero-index b{color:var(--ink)}
+.cover-art{display:block;width:100%;height:auto;max-width:28rem;justify-self:center}
+.catalog{padding-top:2.6rem}
+h2{font:900 clamp(2rem,5vw,3.3rem)/1 var(--face);letter-spacing:-.07em}
+.section-title h2{position:relative;isolation:isolate;display:inline-block}.section-title h2::after{position:absolute;z-index:-1;content:"";height:.26em;background:var(--sky);bottom:-.01em;left:0;right:-.1em;transform:rotate(-1.2deg)}
+.tabs{gap:.6rem 1rem;border:0;margin-bottom:1rem}
+.tabs button,.more,.controls button,.meta button{border:2px solid var(--ink);border-radius:0;background:var(--surface);color:var(--ink);box-shadow:2px 2px 0 var(--ink);margin:0}
+.tabs button[aria-pressed=true]{color:var(--ink);background:var(--lime);border-color:var(--ink)}
+.tabs button:hover,.controls button:hover,.meta button:hover,.more:hover{background:var(--sky)}
+.controls{border:2px solid var(--ink);background:#f4eafa;padding:.8rem}
+.controls input,.controls select{border:1px solid #6c5c77;border-radius:0;caret-color:#4c267d}
+.controls input::placeholder{color:var(--muted)}
+.meta{border:0;padding:.85rem 0 1rem}
+.card{border:2px solid var(--ink);border-top:7px solid var(--sky);border-radius:0;box-shadow:3px 3px 0 var(--ink);background:var(--surface)}
+.card.launch{background:var(--surface);border-color:var(--ink);border-top-color:var(--pop)}
+.card.person{border-top-color:var(--lavender)}
+.card h3{font:800 1.6rem/1.09 var(--face);letter-spacing:-.055em;text-wrap:pretty}
+.badge,.genre-tag{border-radius:0;color:var(--ink);background:#eee6f6}
+.badge.launch{background:var(--lime);color:var(--ink);border:1px solid var(--ink)}
+.genre-tag{border-color:#8e739b;background:transparent}
+.genre-tag:hover{background:var(--lavender)}
+.details summary{color:var(--green)}
+.criteria{border-block:3px solid var(--ink);background:#e9d9f5}
+.explain>div{padding:.75rem;border:1px solid var(--ink);background:var(--surface)}
+.explain h3{margin:0 0 .3rem}
+footer{font-weight:650}
+@media(max-width:850px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(11rem,38%);gap:.8rem}.hero h1{font-size:clamp(2.8rem,8vw,4.7rem)}}
+@media(max-width:620px){.top{min-height:52px}.hero{padding-top:.85rem}.hero-grid{grid-template-columns:minmax(0,1fr);padding:1rem;box-shadow:4px 4px 0 var(--ink);gap:.35rem}.hero h1{font-size:clamp(2.5rem,9vw,3.85rem);letter-spacing:-.075em;margin:.45rem 0 .6rem}.hero h1 em{display:inline}.intro{font-size:1rem}.hero-index{margin-top:.7rem}.cover-art{max-width:17rem;width:80%;margin-top:.1rem}.tabs{gap:.45rem .55rem}.tabs button{padding-inline:.48rem}.controls button{width:100%}.catalog{padding-top:1.75rem}.section-title{padding-bottom:.1rem}.explain{gap:.65rem}}
+@media(max-width:350px){.hero h1 em{display:block}.controls{grid-template-columns:1fr}.controls label:first-child{grid-column:auto}}
