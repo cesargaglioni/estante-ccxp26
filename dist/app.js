@@ -8,6 +8,8 @@ const link=(t,url)=>{if(!/^https?:\/\//i.test(url??""))return null;const a=text(
 const add=(el,...items)=>el.append(...items.filter(x=>x!=null));
 const badge=(v,type)=>text("span",v,"badge"+(type==="lancamento"?" launch":""));
 let data,tab="launch",limit=24,current=[],all=[];
+const genresOf=w=>Array.isArray(w.genres)?w.genres:[];
+const filterIds=["query","country","status","genre"];
 function distinctReleases(works){
  const seen=new Map();
  for(const w of works){
@@ -17,10 +19,11 @@ function distinctReleases(works){
   if(!hit.credit.includes(w.author))hit.credit.push(w.author);
   if(!hit.price&&w.price)hit.price=w.price;
   if(!hit.format&&w.format)hit.format=w.format;
+  hit.genres=[...new Set([...genresOf(hit),...genresOf(w)])];
  }
  return Array.from(seen.values()).map(w=>({...w,author:w.credit.join(" · ")}));
 }
-const state=()=>({query:norm($("query").value.trim()),country:$("country").value,status:$("status").value});
+const state=()=>({query:norm($("query").value.trim()),country:$("country").value,status:$("status").value,genre:$("genre").value});
 const matches=(entry,q)=>!q||q.split(/\s+/).every(t=>entry.includes(t));
 function workBlock(w,asCard){
  const box=text(asCard?"article":"div",undefined,asCard?"card "+w.event:"item");
@@ -31,9 +34,17 @@ function workBlock(w,asCard){
  if(asCard)add(box,text("p",[w.author,w.country,w.table&&"Mesa "+w.table].filter(Boolean).join(" · "),"subtle"));
  const metadata=[w.year,w.publisher,w.format].filter(Boolean).join(" · ");
  if(metadata)add(box,text("p",metadata));
- if(w.price)add(box,text("p",w.price));
+ const tags=text("div",undefined,"genres");
+ const tagged=genresOf(w);
+ if(tagged.length)tagged.forEach(g=>{
+  const b=text("button",g,"genre-tag");b.type="button";b.title="Filtrar por "+g;
+  b.addEventListener("click",()=>{$("genre").value=g;limit=24;render();$("genre").focus({preventScroll:true});$("genre").scrollIntoView({block:"nearest"});});add(tags,b);
+ });
+ else add(tags,text("span","Sem classificação","genre-tag unclassified"));
+ add(box,tags);
+ if(w.price)add(box,text("p",w.price,"price"));
  if(w.note)add(box,text("p",w.note,"subtle"));
- const refs=text("div",undefined,"sources");add(refs,link("Fonte da obra",w.url),w.eventUrl&&w.eventUrl!==w.url?link("Fonte CCXP",w.eventUrl):null);if(refs.children.length)add(box,refs);
+ const refs=text("div",undefined,"sources");add(refs,link("Fonte da obra",w.url),w.genreSource&&w.genreSource!==w.url?link("Fonte do gênero",w.genreSource):null,w.eventUrl&&w.eventUrl!==w.url?link("Fonte CCXP",w.eventUrl):null);if(refs.children.length)add(box,refs);
  return box;
 }
 function personBlock(p,works){
@@ -56,11 +67,11 @@ function setTab(t){
 }
 function render(){
  if(!data)return;
- const {query,country,status}=state();
- const filt=w=>(!status||w.status===status);
+ const {query,country,status,genre}=state();
+ const filt=w=>(!status||w.status===status)&&(!genre||(genre==="__unknown"?!genresOf(w).length:genresOf(w).includes(genre)));
  const filtered=all.filter(w=>(!country||w.country===country)&&filt(w));
  if(tab==="person"){
- current=data.people.filter(p=>(!country||p.country===country)&&(!status||p.works.some(filt))&&(matches(norm([p.name,p.table,p.country].join(" ")),query)||p.works.some(w=>filt(w)&&matches(w.search,query))))
+ current=data.people.filter(p=>(!country||p.country===country)&&(!(status||genre)||p.works.some(filt))&&(matches(norm([p.name,p.table,p.country].join(" ")),query)||p.works.some(w=>filt(w)&&matches(w.search,query))))
  .sort((a,b)=>Number(Boolean(b.works.length))-Number(Boolean(a.works.length))||a.name.localeCompare(b.name,"pt-BR"));
  }else {const hits=filtered.filter(w=>(tab!=="launch"||w.event==="lancamento")&&matches(w.search,query));current=tab==="launch"?distinctReleases(hits):hits;}
  $("grid").className="cards "+tab;$("grid").replaceChildren();
@@ -71,23 +82,25 @@ function render(){
  $("grid").append(frag);$("more").hidden=current.length<=limit;
 }
 function csv(){
- const rows=[["Artista","País / origem","Mesa","Título","Ano","Editora","Formato","Preço","Brasil","CCXP26","Fonte","Fonte CCXP","Notas"],...all.map(w=>[w.author,w.country,w.table,w.title,w.year,w.publisher,w.format,w.price,label[w.status],events[w.event],w.url,w.eventUrl,w.note])];
+ const rows=[["Artista","País / origem","Mesa","Título","Ano","Editora","Formato","Gênero","Preço","Brasil","CCXP26","Fonte","Fonte CCXP","Notas"],...all.map(w=>[w.author,w.country,w.table,w.title,w.year,w.publisher,w.format,genresOf(w).join(", ")||"Sem classificação",w.price,label[w.status],events[w.event],w.url,w.eventUrl,w.note])];
  const clean=v=>{let a=String(v??"");if(/^[=+\-@\t\r]/.test(a))a="'"+a;return '"'+a.replaceAll('"','""')+'"'};
  const url=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(clean).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="estante-ccxp26.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]");if(b)setTab(b.dataset.tab)});
-$("clear").addEventListener("click",()=>{for(const id of ["query","country","status"])$(id).value="";limit=24;render();$("query").focus()});
-for(const id of ["query","country","status"])$(id).addEventListener(id==="query"?"input":"change",()=>{limit=24;render()});
+$("clear").addEventListener("click",()=>{for(const id of filterIds)$(id).value="";limit=24;render();$("query").focus()});
+for(const id of filterIds)$(id).addEventListener(id==="query"?"input":"change",()=>{limit=24;render()});
 $("more").addEventListener("click",()=>{limit+=24;render()});
 $("download").addEventListener("click",()=>{if(data)csv()});
 fetch("./catalog.json").then(r=>{if(!r.ok)throw new Error("Falha ao carregar");return r.json()}).then(json=>{
  data=json;
  for(const p of data.people)for(const w of p.works){
-  Object.assign(w,{author:p.name,country:p.country,table:p.table,search:norm([p.name,p.country,p.table,w.title,w.publisher,w.note].join(" "))});all.push(w);
+  Object.assign(w,{author:p.name,country:p.country,table:p.table,search:norm([p.name,p.country,p.table,w.title,w.publisher,w.note,...genresOf(w)].join(" "))});all.push(w);
  }
  all.sort(order);for(const p of data.people)p.works.sort(order);
  const countries=[...new Set(data.people.map(p=>p.country))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
  for(const c of countries){const opt=text("option",c);opt.value=c;$("country").append(opt)}
+ const categories=[...new Set(all.flatMap(genresOf))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+ for(const g of categories){const opt=text("option",g);opt.value=g;$("genre").append(opt);}
  const withWorks=data.people.filter(p=>p.works.length>0).length, launches=distinctReleases(all.filter(w=>w.event==="lancamento")).length;
  $("hero-total").textContent=data.people.length;$("hero-works").textContent=all.length;$("hero-launch").textContent=launches;
  $("coverage").textContent="Recorte em "+data.asOf+". "+withWorks+" de "+data.people.length+" perfis têm pelo menos uma obra verificada. A meta é de até cinco registros recentes por autor; quando a cronologia ou o catálogo não são públicos, a seleção é parcial. Perfis sem obra permanecem no índice. Uma obra com coautores pode aparecer mais de uma vez na visão por créditos.";

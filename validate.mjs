@@ -10,3 +10,14 @@ assert.equal(w('Rafael Albuquerque','variante CCXP26').price,'');
 assert.equal(w('Todd McFarlane','Autor Comentada').event,'lancamento');
 assert(!w('Anderson Shon','Koé, Zé!'));
 console.log(JSON.stringify({profiles:d.people.length,covered:d.people.filter(p=>p.works.length).length,credits:d.people.flatMap(p=>p.works).length}));
+const genresPresent=d.people.flatMap(p=>p.works).some(w=>Object.hasOwn(w,'genres'));
+if(genresPresent){
+  for(const w of d.people.flatMap(p=>p.works)){
+    const gs=w.genres ?? [];
+    assert(Array.isArray(gs),w.title);
+    assert(gs.every(g=>typeof g==='string'&&g.length>0),w.title);
+    assert.equal(new Set(gs).size,gs.length,w.title);
+    if(w.genreSource)assert(/^https:\/\//.test(w.genreSource),w.title);
+  }
+  assert(w('Guilherme de Sousa','Arte Original').genres.includes('Comédia'));
+}
