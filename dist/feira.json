@@ -1,0 +1,763 @@
+{
+  "asOf": "1 dez 2026",
+  "map": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/CCXP_26_AV_lista_de_artistas_e_mesas_ORDEM_NUMERICA_e3fcce2a49.pdf#page=10",
+  "panini": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
+  "program": "https://ccxp.com.br/programacao/",
+  "manual": "https://ccxp.com.br/artists-valley-manual/",
+  "events": [
+    {
+      "id": "danilo",
+      "date": "2026-12-04",
+      "time": "18:00",
+      "kind": "Autógrafos",
+      "who": "Danilo Beyruth",
+      "work": "Astronauta: Integral vol. 2",
+      "place": "Estande Panini · nº 80 na planta geral",
+      "access": "Fila por ordem de chegada no estande.",
+      "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/"
+    },
+    {
+      "id": "grampa",
+      "date": "2026-12-05",
+      "time": "13:00",
+      "kind": "Autógrafos",
+      "who": "Rafael Grampá",
+      "work": "Batman: A Gárgula de Gotham – Edição de Luxo",
+      "place": "Estande Panini · nº 80 na planta geral",
+      "access": "Pulseira para os 50 primeiros compradores da HQ no estande neste dia. Apresente a nota fiscal na saída do estande.",
+      "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/"
+    },
+    {
+      "id": "heroisdc",
+      "date": "2026-12-05",
+      "time": "18:00",
+      "kind": "Autógrafos",
+      "who": "Greg Tocchini e equipe brasileira",
+      "work": "Heróis DC: Do Brasil para o Mundo",
+      "place": "Artists’ Valley · mesa não informada",
+      "access": "Pulseira para os 50 primeiros compradores do título no estande Panini no sábado. Apresente a nota fiscal na saída do estande.",
+      "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/"
+    },
+    {
+      "id": "matere",
+      "date": "2026-12-06",
+      "time": "15:00",
+      "kind": "Autógrafos",
+      "who": "Marcelo Matere",
+      "work": "Transformers 03 (Universo Energon 10): capa variante",
+      "place": "Estande Panini · nº 80 na planta geral",
+      "access": "Pulseira para os 50 primeiros compradores do título no estande neste dia. Apresente a nota fiscal na saída do estande.",
+      "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/"
+    },
+    {
+      "id": "picolo",
+      "date": "2026-12-06",
+      "time": "17:30",
+      "kind": "Autógrafos",
+      "who": "Gabriel Picolo",
+      "work": "Jovens Titãs: Unidos",
+      "place": "Estande Panini · nº 80 na planta geral",
+      "access": "Pulseira para os 50 primeiros compradores da HQ no estande neste dia. Apresente a nota fiscal na saída do estande.",
+      "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/"
+    },
+    {
+      "id": "universopanini",
+      "date": "2026-12-05",
+      "time": "16:00",
+      "kind": "Painel",
+      "who": "Universo Panini",
+      "work": "Anúncios de 2027",
+      "place": "Palco Blast!",
+      "access": "Regra de acesso específica não localizada.",
+      "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/"
+    },
+    {
+      "id": "taropanini",
+      "date": "2026-12-04",
+      "time": "15:00",
+      "kind": "Ativação",
+      "who": "Thiago Fernandes",
+      "work": "Box Turma da Mônica Jovem com Tarot",
+      "place": "Estande Panini · nº 80 na planta geral",
+      "access": "Distribuição de 30 pulseiras; horário de distribuição não informado na fonte.",
+      "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/"
+    },
+    {
+      "id": "spohr",
+      "date": "2026-12-03",
+      "time": "17:00",
+      "kind": "Autógrafos",
+      "who": "Eduardo Spohr",
+      "work": "Livros e pôster, não a HQ em produção",
+      "place": "Forge Geek · Magic Market",
+      "access": "O autor anuncia o encontro e confirma que levará pôster e livros; regra de fila não informada.",
+      "source": "https://www.catarse.com.br/posts/eduardo-spohr-na-ccxp-2026-03-e-04-de-dezembro?from=profile_list"
+    },
+    {
+      "id": "bendis",
+      "date": "2026-12-03",
+      "time": "13:30",
+      "kind": "Painel",
+      "who": "Brian Michael Bendis",
+      "work": "Painel; não inclui autógrafo",
+      "place": "Palco Omelete",
+      "access": "A grade não informa regra específica de acesso.",
+      "source": "https://ccxp.com.br/programacao/"
+    },
+    {
+      "id": "rbsilva",
+      "date": "2026-12-03",
+      "time": "14:00",
+      "kind": "Painel",
+      "who": "RB Silva",
+      "work": "Painel",
+      "place": "Palco Omelete",
+      "access": "A grade não informa regra específica de acesso.",
+      "source": "https://ccxp.com.br/programacao/"
+    },
+    {
+      "id": "tabula",
+      "date": "2026-12-03",
+      "time": "16:00",
+      "kind": "Painel",
+      "who": "Tábula",
+      "work": "O Árabe do Futuro, Shintaro Kago e outras HQs internacionais",
+      "place": "Palco Omni",
+      "access": "A grade não informa regra específica de acesso.",
+      "source": "https://ccxp.com.br/programacao/"
+    },
+    {
+      "id": "poptopia",
+      "date": "2026-12-03",
+      "time": "17:00",
+      "kind": "Painel",
+      "who": "Poptopia 2027",
+      "work": "Por Dentro de Hyde Street",
+      "place": "Palco Omni",
+      "access": "A grade não informa regra específica de acesso.",
+      "source": "https://ccxp.com.br/programacao/"
+    },
+    {
+      "id": "inio-jbc",
+      "date": "2026-12-04",
+      "time": "17:00",
+      "kind": "Painel",
+      "who": "Inio Asano · Banzai JBC",
+      "work": "Bate-papo e anúncios da JBC",
+      "place": "Palco Omni",
+      "access": "A grade não informa regra específica de acesso.",
+      "source": "https://ccxp.com.br/programacao/"
+    },
+    {
+      "id": "marcatti-painel",
+      "date": "2026-12-04",
+      "time": "17:00",
+      "kind": "Painel",
+      "who": "Marcatti",
+      "work": "Painel do homenageado",
+      "place": "Palco Omelete",
+      "access": "A grade não informa regra específica de acesso.",
+      "source": "https://ccxp.com.br/programacao/"
+    },
+    {
+      "id": "chang",
+      "date": "2026-12-04",
+      "time": "19:00",
+      "kind": "Painel",
+      "who": "Chang Sheng",
+      "work": "Spotlight e prévia da próxima obra",
+      "place": "Palco Omni",
+      "access": "A grade não informa regra específica de acesso.",
+      "source": "https://ccxp.com.br/programacao/"
+    },
+    {
+      "id": "inio-omelete",
+      "date": "2026-12-05",
+      "time": "14:45",
+      "kind": "Painel",
+      "who": "Inio Asano",
+      "work": "Painel",
+      "place": "Palco Omelete",
+      "access": "A grade não informa regra específica de acesso.",
+      "source": "https://ccxp.com.br/programacao/"
+    },
+    {
+      "id": "pipoca",
+      "date": "2026-12-05",
+      "time": "16:00",
+      "kind": "Painel",
+      "who": "Pipoca & Nanquim",
+      "work": "10 anos de editora e lançamentos de 2027",
+      "place": "Palco Omni",
+      "access": "A grade não informa regra específica de acesso.",
+      "source": "https://ccxp.com.br/programacao/"
+    },
+    {
+      "id": "marcatti-03",
+      "date": "2026-12-03",
+      "time": "",
+      "kind": "Autógrafos",
+      "who": "Marcatti",
+      "work": "Pôster comemorativo gratuito anunciado",
+      "place": "Área de autógrafos do Artists’ Valley",
+      "access": "Sessões diárias divulgadas pela CCXP. Horário e retirada de senha não publicados nesta fonte.",
+      "source": "https://ccxp.com.br/artists-valley-manual/"
+    },
+    {
+      "id": "marcatti-04",
+      "date": "2026-12-04",
+      "time": "",
+      "kind": "Autógrafos",
+      "who": "Marcatti",
+      "work": "Pôster comemorativo gratuito anunciado",
+      "place": "Área de autógrafos do Artists’ Valley",
+      "access": "Sessões diárias divulgadas pela CCXP. Horário e retirada de senha não publicados nesta fonte.",
+      "source": "https://ccxp.com.br/artists-valley-manual/"
+    },
+    {
+      "id": "marcatti-05",
+      "date": "2026-12-05",
+      "time": "",
+      "kind": "Autógrafos",
+      "who": "Marcatti",
+      "work": "Pôster comemorativo gratuito anunciado",
+      "place": "Área de autógrafos do Artists’ Valley",
+      "access": "Sessões diárias divulgadas pela CCXP. Horário e retirada de senha não publicados nesta fonte.",
+      "source": "https://ccxp.com.br/artists-valley-manual/"
+    },
+    {
+      "id": "marcatti-06",
+      "date": "2026-12-06",
+      "time": "",
+      "kind": "Autógrafos",
+      "who": "Marcatti",
+      "work": "Pôster comemorativo gratuito anunciado",
+      "place": "Área de autógrafos do Artists’ Valley",
+      "access": "Sessões diárias divulgadas pela CCXP. Horário e retirada de senha não publicados nesta fonte.",
+      "source": "https://ccxp.com.br/artists-valley-manual/"
+    },
+    {
+      "id": "chi-03-0",
+      "date": "2026-12-03",
+      "time": "11:00",
+      "kind": "Encontro no estande",
+      "who": "Bruno Büll, Edu Souza, Marcio Abreu, Cris Bolson",
+      "work": "Sessão anunciada até 13h",
+      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "access": "Fila por ordem de chegada. Não garante autógrafo individual. O primeiro bloco começa antes da abertura geral.",
+      "source": "https://ccxp.com.br/experiencias/"
+    },
+    {
+      "id": "chi-03-1",
+      "date": "2026-12-03",
+      "time": "13:00",
+      "kind": "Encontro no estande",
+      "who": "Camilo Solano, Jonas Trindade, Priscilla Petraites, Rapha Lobosco",
+      "work": "Sessão anunciada até 15h",
+      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "source": "https://ccxp.com.br/experiencias/"
+    },
+    {
+      "id": "chi-03-2",
+      "date": "2026-12-03",
+      "time": "15:00",
+      "kind": "Encontro no estande",
+      "who": "Abel, Mauro Fodra, Wilton Santos, Magenta King",
+      "work": "Sessão anunciada até 17h",
+      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "source": "https://ccxp.com.br/experiencias/"
+    },
+    {
+      "id": "chi-03-3",
+      "date": "2026-12-03",
+      "time": "17:00",
+      "kind": "Encontro no estande",
+      "who": "Rafael Loureiro, Manny Clark, Ovelha, Ronan Cliquet",
+      "work": "Sessão anunciada até 19h",
+      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "source": "https://ccxp.com.br/experiencias/"
+    },
+    {
+      "id": "chi-04-0",
+      "date": "2026-12-04",
+      "time": "11:00",
+      "kind": "Encontro no estande",
+      "who": "Magenta King, Jonas Trindade, Mauro Fodra, Rapha Lobosco",
+      "work": "Sessão anunciada até 13h",
+      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "access": "Fila por ordem de chegada. Não garante autógrafo individual. O primeiro bloco começa antes da abertura geral.",
+      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara"
+    },
+    {
+      "id": "chi-04-1",
+      "date": "2026-12-04",
+      "time": "13:00",
+      "kind": "Encontro no estande",
+      "who": "Bruno Büll, Marcio Abreu, Edu Souza, Cris Bolson",
+      "work": "Sessão anunciada até 15h",
+      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara"
+    },
+    {
+      "id": "chi-04-2",
+      "date": "2026-12-04",
+      "time": "15:00",
+      "kind": "Encontro no estande",
+      "who": "Eduardo Pansica, Abel, Rafael Loureiro, Ovelha",
+      "work": "Sessão anunciada até 17h",
+      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara"
+    },
+    {
+      "id": "chi-04-3",
+      "date": "2026-12-04",
+      "time": "17:00",
+      "kind": "Encontro no estande",
+      "who": "Priscilla Petraites, Manny Clark, Wilton Santos, Ronan Cliquet",
+      "work": "Sessão anunciada até 19h",
+      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara"
+    },
+    {
+      "id": "chi-05-0",
+      "date": "2026-12-05",
+      "time": "10:00",
+      "kind": "Encontro no estande",
+      "who": "Rafael Loureiro, Manny Clark, Ovelha, Jonas Trindade",
+      "work": "Sessão anunciada até 12h",
+      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "access": "Fila por ordem de chegada. Não garante autógrafo individual. O primeiro bloco começa antes da abertura geral.",
+      "source": "https://ccxp.com.br/experiencias/"
+    },
+    {
+      "id": "chi-05-1",
+      "date": "2026-12-05",
+      "time": "12:00",
+      "kind": "Encontro no estande",
+      "who": "Greg Tocchini, Felipe Watanabe, Ig Guara, PJ Kaiowá",
+      "work": "Sessão anunciada até 14h",
+      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "source": "https://ccxp.com.br/experiencias/"
+    },
+    {
+      "id": "chi-05-2",
+      "date": "2026-12-05",
+      "time": "14:00",
+      "kind": "Encontro no estande",
+      "who": "Abel, Mauro Fodra, Lucas Meyer, Magenta King",
+      "work": "Sessão anunciada até 16h",
+      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "source": "https://ccxp.com.br/experiencias/"
+    },
+    {
+      "id": "chi-05-3",
+      "date": "2026-12-05",
+      "time": "16:00",
+      "kind": "Encontro no estande",
+      "who": "Camilo Solano, Priscilla Petraites, Wilton Santos, Eduardo Pansica",
+      "work": "Sessão anunciada até 18h",
+      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "source": "https://ccxp.com.br/experiencias/"
+    },
+    {
+      "id": "chi-05-4",
+      "date": "2026-12-05",
+      "time": "18:00",
+      "kind": "Encontro no estande",
+      "who": "Bruno Büll, Marcio Abreu, Edu Souza, Cris Bolson",
+      "work": "Sessão anunciada até 20h",
+      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "source": "https://ccxp.com.br/experiencias/"
+    },
+    {
+      "id": "chi-06-0",
+      "date": "2026-12-06",
+      "time": "10:00",
+      "kind": "Encontro no estande",
+      "who": "Bruno Büll, Marcio Abreu, Edu Souza, Cris Bolson",
+      "work": "Sessão anunciada até 12h",
+      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "access": "Fila por ordem de chegada. Não garante autógrafo individual. O primeiro bloco começa antes da abertura geral.",
+      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara"
+    },
+    {
+      "id": "chi-06-1",
+      "date": "2026-12-06",
+      "time": "12:00",
+      "kind": "Encontro no estande",
+      "who": "Lucas Meyer, Felipe Watanabe, Ig Guara, PJ Kaiowá",
+      "work": "Sessão anunciada até 14h",
+      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara"
+    },
+    {
+      "id": "chi-06-2",
+      "date": "2026-12-06",
+      "time": "14:00",
+      "kind": "Encontro no estande",
+      "who": "Abel, Mauro Fodra, Wilton Santos, Magenta King",
+      "work": "Sessão anunciada até 16h",
+      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara"
+    },
+    {
+      "id": "chi-06-3",
+      "date": "2026-12-06",
+      "time": "16:00",
+      "kind": "Encontro no estande",
+      "who": "Ovelha, Jonas Trindade, Priscilla Petraites, Rapha Lobosco",
+      "work": "Sessão anunciada até 18h",
+      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara"
+    },
+    {
+      "id": "chi-06-4",
+      "date": "2026-12-06",
+      "time": "18:00",
+      "kind": "Encontro no estande",
+      "who": "Rafael Loureiro, Manny Clark, Ronan Cliquet, Leonardo Romero",
+      "work": "Sessão anunciada até 20h",
+      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara"
+    }
+  ],
+  "locations": {
+    "Astronauta: Integral vol. 2": [
+      {
+        "place": "Estande Panini · nº 80 na planta geral",
+        "status": "Oferta anunciada · estoque não verificado",
+        "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
+        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf"
+      }
+    ],
+    "Batman: A Gárgula de Gotham – Edição de Luxo": [
+      {
+        "place": "Estande Panini · nº 80 na planta geral",
+        "status": "Oferta anunciada · estoque não verificado",
+        "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
+        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf"
+      }
+    ],
+    "Heróis DC: Do Brasil para o Mundo": [
+      {
+        "place": "Estande Panini · nº 80 na planta geral",
+        "status": "Oferta anunciada · estoque não verificado",
+        "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
+        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf"
+      }
+    ],
+    "Transformers 03 (Universo Energon 10): capa variante": [
+      {
+        "place": "Estande Panini · nº 80 na planta geral",
+        "status": "Oferta anunciada · variante exclusiva",
+        "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
+        "exclusive": true,
+        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf"
+      }
+    ],
+    "Jovens Titãs: Unidos": [
+      {
+        "place": "Estande Panini · nº 80 na planta geral",
+        "status": "Oferta anunciada · estoque não verificado",
+        "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
+        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf"
+      }
+    ],
+    "Absolute Arqueiro Verde #1 (variante CCXP26)": [
+      {
+        "place": "Estande Panini · nº 80 na planta geral",
+        "status": "Variante exclusiva anunciada",
+        "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
+        "exclusive": true,
+        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf"
+      }
+    ],
+    "Spawn #1: Edição Comemorativa de 35 Anos": [
+      {
+        "place": "Estande Panini · nº 80 na planta geral",
+        "status": "Oferta anunciada · estoque não verificado",
+        "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
+        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf"
+      }
+    ],
+    "Spawn #1: Edição do Autor Comentada": [
+      {
+        "place": "Estande Panini · nº 80 na planta geral",
+        "status": "Oferta anunciada · estoque não verificado",
+        "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
+        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf"
+      }
+    ],
+    "HQ-Repórter: Reportagens em Quadrinhos de Carol Ito": [
+      {
+        "place": "CCXP · ponto de retirada não informado",
+        "status": "Retirada prevista para apoiadores",
+        "source": "https://www.catarse.com.br/reportagemcarolito",
+        "pickup": true
+      }
+    ],
+    "Ira dos Ventos: Kami Kaze": [
+      {
+        "place": "Artists’ Valley · M09-10",
+        "status": "Presença do título anunciada pelo autor",
+        "source": "https://talessak.com/news/2026/8/2/ccxp-2026",
+        "table": "M09-10"
+      }
+    ],
+    "Minski: Rolê no shopping": [
+      {
+        "place": "Artists’ Valley · M09-10",
+        "status": "Presença do título anunciada pelo autor",
+        "source": "https://talessak.com/news/2026/8/2/ccxp-2026",
+        "table": "M09-10"
+      }
+    ],
+    "A Revolução Felino-Brasileira": [
+      {
+        "place": "Artists’ Valley · Mistifório · N39-40",
+        "status": "Apresentação anunciada pela editora",
+        "source": "https://www.mistiforio.com/ccxp",
+        "table": "N39-40",
+        "price": "R$ 49,90 · loja online, não preço de feira",
+        "priceSource": "https://www.mistiforio.com/"
+      }
+    ],
+    "Testemunhos da Ira": [
+      {
+        "place": "Artists’ Valley · Mistifório · N39-40",
+        "status": "Apresentação anunciada pela editora",
+        "source": "https://www.mistiforio.com/ccxp",
+        "table": "N39-40",
+        "price": "R$ 64,90 · loja online, não preço de feira",
+        "priceSource": "https://www.mistiforio.com/"
+      }
+    ],
+    "E Então Me Descobri": [
+      {
+        "place": "CCXP · retirada para apoiadores",
+        "status": "Retirada anunciada na campanha. Consulte o ponto com a autora.",
+        "source": "https://www.catarse.com.br/eentaomedescobri",
+        "pickup": true,
+        "price": "R$ 40 · aporte na campanha, não preço de feira"
+      },
+      {
+        "place": "Artists’ Valley · E03",
+        "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
+        "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E03",
+        "table": "E03",
+        "workSource": "https://quadrinhos.art/hq/e-entao-me-descobri/"
+      }
+    ],
+    "Mujina into the Deep vol. 01": [
+      {
+        "place": "Lançamento anunciado para a CCXP · ponto de venda não localizado",
+        "status": "A data comercial do distribuidor é 17/12; estoque na CCXP não confirmado.",
+        "source": "https://www.omelete.com.br/ccxp/ccxp26-anuncio-inio-asano-atracao-boa-noite-punpun-novo-manga"
+      }
+    ],
+    "Mais Uma Dose": [
+      {
+        "place": "Artists’ Valley · B14",
+        "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
+        "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B14",
+        "table": "B14",
+        "workSource": "https://quadrinhos.art/hq/mais-uma-dose/"
+      }
+    ],
+    "Homem-Grilo: O Acelerador Genético": [
+      {
+        "place": "Artists’ Valley · E35",
+        "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
+        "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E35",
+        "table": "E35",
+        "workSource": "https://quadrinhos.art/hq/homem-grilo-o-acelerador-genetico/"
+      }
+    ],
+    "CO": [
+      {
+        "place": "Artists’ Valley · J04",
+        "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
+        "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J04",
+        "table": "J04",
+        "workSource": "https://quadrinhos.art/hq/co/"
+      }
+    ],
+    "Madrugada dos monstros": [
+      {
+        "place": "Artists’ Valley · D25",
+        "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
+        "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D25",
+        "table": "D25",
+        "workSource": "https://quadrinhos.art/hq/madrugada-dos-monstros/"
+      }
+    ],
+    "Horário de Verão vol. 4 [DEMO]": [
+      {
+        "place": "Artists’ Valley · K06",
+        "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
+        "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K06",
+        "table": "K06",
+        "workSource": "https://quadrinhos.art/hq/horario-de-verao-vol-4-demo/"
+      }
+    ],
+    "Spix e Martius na Terra das Palmeiras – Ep. 01: Os grandes prazeres": [
+      {
+        "place": "Artists’ Valley · M08",
+        "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
+        "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M08",
+        "table": "M08",
+        "workSource": "https://quadrinhos.art/hq/spix-e-martius-na-terra-das-palmeiras-ep-01-os-grandes/"
+      }
+    ],
+    "Esquadrão S.O.C.O. #01": [
+      {
+        "place": "Artists’ Valley · J04",
+        "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
+        "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J04",
+        "table": "J04",
+        "workSource": "https://quadrinhos.art/hq/esquadrao-soco-01/"
+      }
+    ],
+    "Uma Tigela de Alma e Ossos": [
+      {
+        "place": "Artists’ Valley · M25",
+        "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
+        "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M25",
+        "table": "M25",
+        "workSource": "https://quadrinhos.art/hq/uma-tigela-de-alma-e-ossos/"
+      }
+    ],
+    "Sebastian Macabro #1": [
+      {
+        "place": "Artists’ Valley · J03",
+        "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
+        "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J03",
+        "table": "J03",
+        "workSource": "https://quadrinhos.art/hq/sebastian-macabro-1/"
+      }
+    ],
+    "Era uma vez uma borboleta e fim.": [
+      {
+        "place": "Artists’ Valley · E18",
+        "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
+        "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E18",
+        "table": "E18",
+        "workSource": "https://quadrinhos.art/hq/era-uma-vez-uma-borboleta-e-fim/"
+      }
+    ],
+    "Tristirinhas": [
+      {
+        "place": "Artists’ Valley · N24",
+        "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
+        "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N24",
+        "table": "N24",
+        "workSource": "https://quadrinhos.art/hq/tristirinhas/"
+      }
+    ],
+    "Como se tornar humano": [
+      {
+        "place": "Artists’ Valley · A17",
+        "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
+        "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A17",
+        "table": "A17",
+        "workSource": "https://quadrinhos.art/hq/como-se-tornar-humano/"
+      }
+    ],
+    "Koé, Zé!": [
+      {
+        "place": "Artists’ Valley · E05",
+        "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
+        "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E05",
+        "table": "E05",
+        "workSource": "https://quadrinhos.art/hq/koe-ze/"
+      }
+    ],
+    "Panorama": [
+      {
+        "place": "Artists’ Valley · N24",
+        "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
+        "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N24",
+        "table": "N24",
+        "workSource": "https://quadrinhos.art/hq/panorama/"
+      }
+    ],
+    "Deangerous": [
+      {
+        "place": "Artists’ Valley · J35",
+        "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
+        "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J35",
+        "table": "J35",
+        "workSource": "https://quadrinhos.art/hq/deangerous/"
+      }
+    ],
+    "Desvios Transtornantes: Ribeirão Preto - São Paulo": [
+      {
+        "place": "Artists’ Valley · K15",
+        "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
+        "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K15",
+        "table": "K15",
+        "workSource": "https://quadrinhos.art/hq/desvios-transtornantes-ribeirao-preto-sao-paulo/"
+      }
+    ],
+    "Os Migonautas #5": [
+      {
+        "place": "Artists’ Valley · M08",
+        "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
+        "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M08",
+        "table": "M08",
+        "workSource": "https://quadrinhos.art/hq/os-migonautas-5/"
+      }
+    ],
+    "Quebrante": [
+      {
+        "place": "Artists’ Valley · N05",
+        "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
+        "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N05",
+        "table": "N05",
+        "workSource": "https://quadrinhos.art/hq/quebrante/"
+      }
+    ],
+    "Neocdn 3": [
+      {
+        "place": "Artists’ Valley · D07",
+        "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
+        "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D07",
+        "table": "D07",
+        "workSource": "https://quadrinhos.art/hq/neocdn-3/"
+      }
+    ],
+    "O Clube da Criança Junkie para Colorir": [
+      {
+        "place": "Artists’ Valley · D03",
+        "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
+        "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D03",
+        "table": "D03",
+        "workSource": "https://quadrinhos.art/hq/o-clube-da-crianca-junkie-para-colorir/"
+      }
+    ],
+    "Micuím": [
+      {
+        "place": "Artists’ Valley · E08",
+        "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
+        "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E08",
+        "table": "E08",
+        "workSource": "https://quadrinhos.art/hq/micuim/"
+      }
+    ]
+  },
+  "pavilion": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf"
+}

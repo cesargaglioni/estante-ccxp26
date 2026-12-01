@@ -15,8 +15,9 @@ function distinctReleases(works){
  for(const w of works){
   const key=norm(w.title).replace(/[^a-z0-9]/g,"")+"|"+norm(w.publisher).replace(/[^a-z0-9]/g,"");
   const hit=seen.get(key);
-  if(!hit){seen.set(key,{...w,credit:[w.author]});continue}
+  if(!hit){seen.set(key,{...w,credit:[w.author],tables:[w.table].filter(Boolean)});continue}
   if(!hit.credit.includes(w.author))hit.credit.push(w.author);
+  if(w.table&&!hit.tables.includes(w.table))hit.tables.push(w.table);
   if(!hit.price&&w.price)hit.price=w.price;
   if(!hit.format&&w.format)hit.format=w.format;
   hit.genres=[...new Set([...genresOf(hit),...genresOf(w)])];
@@ -30,8 +31,8 @@ function workBlock(w,asCard){
  const badges=text("div",undefined,"badges");
  if(w.event)add(badges,badge(events[w.event],w.event));
  add(badges,badge(label[w.status]||label.incerta));
- add(box,badges,text(asCard?"h3":"h4",w.title));
- if(asCard)add(box,text("p",[w.author,w.country,w.table&&"Mesa "+w.table].filter(Boolean).join(" · "),"subtle"));
+ add(box,badges,text(asCard?"h3":"h4",w.title),FairUI.brief(w));
+ if(asCard)add(box,text("p",[w.author,w.country].filter(Boolean).join(" · "),"subtle"));
  const metadata=[w.year,w.publisher,w.format].filter(Boolean).join(" · ");
  if(metadata)add(box,text("p",metadata));
  const tags=text("div",undefined,"genres");
@@ -42,15 +43,14 @@ function workBlock(w,asCard){
  });
  else add(tags,text("span","Sem classificação","genre-tag unclassified"));
  add(box,tags);
- if(w.price)add(box,text("p",w.price,"price"));
  if(w.note)add(box,text("p",w.note,"subtle"));
  const refs=text("div",undefined,"sources");add(refs,link("Fonte da obra",w.url),w.genreSource&&w.genreSource!==w.url?link("Fonte do gênero",w.genreSource):null,w.eventUrl&&w.eventUrl!==w.url?link("Fonte CCXP",w.eventUrl):null);if(refs.children.length)add(box,refs);
  return box;
 }
 function personBlock(p,works){
  const box=text("article",undefined,"card");const badges=text("div",undefined,"badges");
- add(badges,badge(p.country),p.table?badge("Mesa "+p.table):null);
- add(box,badges,text("h3",p.name),text("p",p.location||"CCXP26","subtle"));
+ add(badges,badge(p.country),null);
+ add(box,badges,text("h3",p.name),text("p",p.location||"CCXP26","subtle"),FairUI.fairPerson(p));
  if(!works.length)add(box,text("p","Nenhuma obra verificada nesta versão.","subtle"));
  else {
  const d=text("details",undefined,"details");d.open=works.length===1;
@@ -91,10 +91,11 @@ $("clear").addEventListener("click",()=>{for(const id of filterIds)$(id).value="
 for(const id of filterIds)$(id).addEventListener(id==="query"?"input":"change",()=>{limit=24;render()});
 $("more").addEventListener("click",()=>{limit+=24;render()});
 $("download").addEventListener("click",()=>{if(data)csv()});
-fetch("./catalog.json").then(r=>{if(!r.ok)throw new Error("Falha ao carregar");return r.json()}).then(json=>{
- data=json;
+const readJSON=async path=>{const r=await fetch(path);if(!r.ok)throw new Error("Falha ao carregar");return r.json()};
+Promise.all([readJSON("./catalog.json"),readJSON("./feira.json?v=1").catch(()=>null)]).then(([json,fair])=>{
+ data=json;FairUI.init(fair);
  for(const p of data.people)for(const w of p.works){
-  Object.assign(w,{author:p.name,country:p.country,table:p.table,search:norm([p.name,p.country,p.table,w.title,w.publisher,w.note,...genresOf(w)].join(" "))});all.push(w);
+  Object.assign(w,{author:p.name,country:p.country,table:p.table,search:norm([p.name,p.country,p.table,w.title,w.publisher,w.note,...FairUI.locations(w).map(l=>l.place),...FairUI.appointments(w).map(e=>e.place),...genresOf(w)].join(" "))});all.push(w);
  }
  all.sort(order);for(const p of data.people)p.works.sort(order);
  const countries=[...new Set(data.people.map(p=>p.country))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
@@ -104,5 +105,5 @@ fetch("./catalog.json").then(r=>{if(!r.ok)throw new Error("Falha ao carregar");r
  const withWorks=data.people.filter(p=>p.works.length>0).length, launches=distinctReleases(all.filter(w=>w.event==="lancamento")).length;
  $("hero-total").textContent=data.people.length;$("hero-works").textContent=all.length;$("hero-launch").textContent=launches;
  $("coverage").textContent="Recorte em "+data.asOf+". "+withWorks+" de "+data.people.length+" perfis têm pelo menos uma obra verificada. A meta é de até cinco registros recentes por autor; quando a cronologia ou o catálogo não são públicos, a seleção é parcial. Perfis sem obra permanecem no índice. Uma obra com coautores pode aparecer mais de uma vez na visão por créditos.";
- render();
+ render();FairUI.update();
 }).catch(()=>{$("results").textContent="Não foi possível carregar o catálogo. Recarregue a página para tentar de novo."});

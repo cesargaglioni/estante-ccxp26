@@ -3,3 +3,6 @@ Site estático. `dist/catalog.json` é a base exibida. Contagem de créditos nã
 Pesquisas combinam perfis oficiais da CCXP, catálogos editoriais, páginas dos autores e anúncios datados. Sem data ou edição local verificada, a informação fica em aberto. O painel de artistas preserva o cadastro integral e marca quem ainda está sem biblioteca.
 Validação: `node --check dist/app.js && node validate.mjs`.
 Gêneros: `genres` é um array de categorias editoriais por crédito; vazio ou ausente significa “Sem classificação”. `genreSource` é uma fonte específica opcional. Ao enriquecer o catálogo, conservar as classificações existentes e deixar vazio quando a sinopse ou a classificação não estiverem disponíveis. O CSV exporta os gêneros; gênero não é formato nem status de publicação.
+
+## Modo Feira
+Acesse a busca pelo fragmento `#busca-feira`, a agenda por `#agenda`, uma mesa por `#mapa=N08` e a lista pessoal por `#paradas`. Os favoritos residem apenas no navegador. O cache offline é opt-in e guarda somente os recursos estáticos do próprio site; o roteiro em texto oferece uma segunda opção. Fontes, locais de obra e regras de sessões estão em `dist/feira.json`; não inferir venda pelo número da mesa do artista. Coordenadas do esquema seguem a planta oficial (p. 10); números da planta geral são outra referência.
