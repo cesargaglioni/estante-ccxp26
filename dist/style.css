@@ -45,9 +45,6 @@ h2{font:900 clamp(2rem,5vw,3.3rem)/1 var(--face);letter-spacing:-.07em}
 .controls input::placeholder{color:var(--muted)}
 .meta{border:0;padding:.85rem 0 1rem}
 .card{border:2px solid var(--ink);border-top:7px solid var(--sky);border-radius:0;box-shadow:3px 3px 0 var(--ink);background:var(--surface)}
-/* A vitrine reúne fichas de tamanhos diferentes em uma sequência. */
-.cards:is(.all,.launch){grid-template-columns:minmax(0,1fr)}
-.cards:is(.all,.launch)>.card>h3{margin-top:0}
 .card.launch{background:var(--surface);border-color:var(--ink);border-top-color:var(--pop)}
 .card.person{border-top-color:var(--lavender)}
 .card h3{font:800 1.6rem/1.09 var(--face);letter-spacing:-.055em;text-wrap:pretty}
@@ -84,16 +81,6 @@ footer{font-weight:650}
 .fair-area .empty{margin-top:.5rem}
 .visit-brief{margin:.55rem 0;padding:.6rem;border:1px solid var(--ink);background:#f5effa}
 .visit-brief p{margin:.36rem 0}
-@media(min-width:740px){
- .cards:is(.all,.launch)>.card>.visit-brief{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
-  align-items:start;
-  gap:.35rem clamp(1.15rem,3vw,2.5rem);
- }
- .cards:is(.all,.launch)>.card>.visit-brief>strong{grid-column:1/-1}
- .cards:is(.all,.launch)>.card>.visit-brief>:is(.work-places,.visit-actions)>:first-child{margin-top:0}
-}
 .visit-row,.visit-location{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .6rem}
 .visit-row{margin-bottom:.28rem}
 .visit-location strong{font-size:1rem}

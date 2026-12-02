@@ -1,0 +1,14 @@
+/* A vitrine reúne fichas de tamanhos diferentes em uma sequência. */
+.cards:is(.all,.launch){grid-template-columns:minmax(0,1fr)}
+.cards:is(.all,.launch)>.card>h3{margin-top:0}
+
+@media(min-width:740px){
+ .cards:is(.all,.launch)>.card>.visit-brief{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  align-items:start;
+  gap:.35rem clamp(1.15rem,3vw,2.5rem);
+ }
+ .cards:is(.all,.launch)>.card>.visit-brief>strong{grid-column:1/-1}
+ .cards:is(.all,.launch)>.card>.visit-brief>:is(.work-places,.visit-actions)>:first-child{margin-top:0}
+}
