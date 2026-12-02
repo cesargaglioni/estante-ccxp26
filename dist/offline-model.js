@@ -21,7 +21,7 @@ const OfflineGuide = (() => {
   }
 
   function inventory(scope) {
-    const scripts = ["offline-model", "fair-model", "edition-model", "saved-stops", "app", "pocket-model", "pocket-ui", "fair-ui"];
+    const scripts = ["uso", "offline-model", "fair-model", "edition-model", "saved-stops", "app", "pocket-model", "pocket-ui", "fair-ui"];
     const paths = [
       ["./", "index"], ["./changelog.html", "changelog"],
       [dataPaths.catalog, "catalog"], [dataPaths.fair, "fair"],
