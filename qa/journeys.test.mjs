@@ -224,7 +224,7 @@ test('carrega compras, alerta de pulseira e rota guardados pela versão 8',async
   const stops=app.one('#stops-items').textContent;
   assert.match(stops,/45,90/);assert.match(stops,/Metal Hero/);assert.match(stops,/Heróis DC/);
   assert.match(app.one('.route-alerts').textContent,/pulseira/i);
-  assert.ok(app.many('#stops-items [data-save-id]').every(el=>/remover.+minhas paradas/i.test(el.getAttribute('aria-label'))));
+  assert.ok(app.many('#stops-items [data-save-id]').every(el=>/remover parada/i.test(el.getAttribute('aria-label'))));
   await app.go('#rota');
   const route=app.one('#route-result').textContent;
   assert.match(route,/N08/);assert.match(route,/B39/);
@@ -382,7 +382,7 @@ test('uma atualização completa arquiva a obra e a sessão até sua volta ao gu
   assert.equal((await absent.downloadText()).match(/fora do guia atual/gi)?.length,2);
   await absent.go('#rota');
   absent.one('#route-import').click();
-  assert.match(absent.one('#route-notice').textContent,/não.*itens com mesa/i);
+  assert.match(absent.one('#route-notice').textContent,/nenhuma parada.*mesa/i);
   const oldData=await openGuide(t,{route:'#paradas',storage:absent.savedStorage(),cached:['catalog.json']});
   assert.match(oldData.one('#stops-items').textContent,/fora do guia atual/i);
   const restored=await openGuide(t,{route:'#paradas',storage:oldData.savedStorage()});
