@@ -5,6 +5,7 @@ import {test} from 'node:test';
 import {JSDOM,VirtualConsole} from 'jsdom';
 import {createRequire} from 'node:module';
 const {generation:offlineGeneration} = createRequire(import.meta.url)('../dist/offline-model.js');
+const Fair = createRequire(import.meta.url)('../dist/fair-model.js');
 
 const base = new URL('../dist/',import.meta.url);
 const read = filename => readFile(new URL(filename,base),'utf8');
@@ -12,25 +13,28 @@ const settle = () => new Promise(resolve=>setImmediate(resolve));
 const legacy = JSON.parse(await readFile(new URL('./saved-v8.json',import.meta.url),'utf8'));
 
 // Load the shipped entry point and scripts in document order with real JSON and isolated storage.
-async function openGuide(t,{route='',mobile=true,storage={},now='2026-12-02T14:00:00-03:00',noAgenda=false,editData,cached=[],before}={}) {
+async function openGuide(t,{route='',host='estante.example',mobile=true,storage={},now='2026-12-02T14:00:00-03:00',noAgenda=false,unavailable=[],editData,cached=[],before}={}) {
   const console = new VirtualConsole();
   const errors = [];
   console.on('jsdomError',error=>errors.push(error.message));
-  const dom = new JSDOM(await read('index.html'),{url:'https://estante.example/'+route,runScripts:'outside-only',virtualConsole:console});
+  const dom = new JSDOM(await read('index.html'),{url:'https://'+host+'/'+route,runScripts:'outside-only',virtualConsole:console});
   const {window} = dom;
   const {document} = window;
   t.after(()=>{dom.window.close();assert.deepEqual(errors,[]);});
   window.innerWidth = mobile ? 390 : 1280;
   window.matchMedia = media=>({matches:mobile&&media.includes('max-width'),media,addEventListener(){}});
   window.HTMLElement.prototype.scrollIntoView = ()=>{};
+  // The page clock is fixed at `now`; setNow moves it forward inside a test.
+  let clock = Date.parse(now);
   window.Date = class extends Date {
-    constructor(...args){super(...(args.length?args:[Date.parse(now)]));}
-    static now(){return Date.parse(now);}
+    constructor(...args){super(...(args.length?args:[clock]));}
+    static now(){return clock;}
   };
+  const setNow = iso=>{clock=Date.parse(iso);};
   const requests = [];
   window.fetch = async url=>{
     const name = new URL(url,window.location.href).pathname.split('/').at(-1);
-    if(noAgenda&&name==='feira.json')throw Error('Simulated network failure');
+    if((noAgenda&&name==='feira.json')||unavailable.includes(name))throw Error('Simulated network failure');
     const response = read(name).then(JSON.parse).then(data=>{
       editData?.(name,data);
       return data;
@@ -77,7 +81,7 @@ async function openGuide(t,{route='',mobile=true,storage={},now='2026-12-02T14:0
     });
   }
   const savedStorage=()=>Object.fromEntries(Object.keys(window.localStorage).map(key=>[key,JSON.parse(window.localStorage.getItem(key))]));
-  return {window,one,many,input,fire,go,nextHash,downloadText,savedStorage};
+  return {window,one,many,input,fire,go,nextHash,downloadText,savedStorage,setNow};
 }
 
 test('busca por artista sem obra ou pelo código leva à mesma mesa',async t=>{
@@ -923,4 +927,83 @@ test('Minha CCXP26 aparece a partir de 6/12 com o gasto só se a pessoa quiser',
   assert.equal(app.one('#summary-spend').checked,false,'o gasto fica de fora por padrão');
   card.querySelector('.summary-make').click();
   assert.match(card.querySelector('.summary-out').textContent,/não gera a imagem/);
+});
+
+// Lacunas do relatório de testes de 2/12: analytics, relógio andando, catálogo fora do ar e ficha de artista.
+
+test('analytics em produção só registra telas e ações por nome, uma vez por carga, sem nada do que a pessoa digita',async t=>{
+  const calls=[];
+  const app=await openGuide(t,{host:'estante26.vercel.app',route:'#hoje',before:w=>{w.va=(...args)=>calls.push(args);}});
+  const paths=()=>calls.map(([kind,data])=>{assert.equal(kind,'pageview');assert.equal(data.route,data.path);return data.path;});
+  assert.deepEqual(paths(),['/','/uso/tela/hoje'],'a visita vem antes da primeira tela');
+  await app.go('#busca-feira');
+  for(const term of ['Grampá','Rafael Grampá','N08','K13'])app.input('#query',term);
+  await app.go('#mapa=K13');
+  await app.go('#hoje');
+  await app.go('#artista='+encodeURIComponent(Fair.personId({name:'Adriano Di Benedetto'})));
+  const sent=paths();
+  assert.deepEqual(sent,['/','/uso/tela/hoje','/uso/tela/busca-feira','/uso/acao/busca-feira','/uso/acao/busca-mesa','/uso/tela/mapa','/uso/tela/link-compartilhado']);
+  for(const path of sent)assert.match(path,/^\/(uso\/(tela|acao|contexto)\/[a-z0-9-]{1,40})?$/);
+  assert.doesNotMatch(JSON.stringify(calls),/gramp|n08|k13|adriano|benedetto/i,'termos buscados, mesas e pessoas nunca saem do aparelho');
+});
+
+test('analytics fica desligado com Do Not Track, Global Privacy Control ou fora do domínio de produção',async t=>{
+  for(const [host,flag] of [['estante26.vercel.app','doNotTrack'],['estante26.vercel.app','globalPrivacyControl'],['estante.example','']]){
+    const calls=[];
+    const app=await openGuide(t,{host,route:'#hoje',before:w=>{
+      w.va=(...args)=>calls.push(args);
+      if(flag)Object.defineProperty(w.navigator,flag,{value:flag==='doNotTrack'?'1':true});
+    }});
+    app.input('#query','Grampá');
+    await app.go('#paradas');
+    assert.deepEqual(calls,[],host+' '+flag);
+    assert.equal(app.window.document.querySelector('script[src*="/_vercel/"]'),null,'os scripts da Vercel nem são carregados');
+  }
+});
+
+test('com o guia aberto, o A seguir conta o tempo e a agenda se reorganiza quando a sessão começa',async t=>{
+  const ticks=[];
+  const app=await openGuide(t,{route:'#hoje',now:'2026-12-05T15:40:00-03:00',before:w=>{w.setInterval=fn=>{ticks.push(fn);return ticks.length;};}});
+  const tick=()=>{for(const fn of ticks)fn();};
+  assert.match(app.one('#agenda-items .next-up').textContent,/começa em 20 min/);
+  app.setNow('2026-12-05T15:50:00-03:00');tick();await settle();
+  assert.match(app.one('#agenda-items .next-up').textContent,/começa em 10 min/);
+  assert.equal(app.one('#agenda-items .now-line').textContent,'Agora · 15h40','só a contagem muda antes de a sessão começar');
+  app.setNow('2026-12-05T16:01:00-03:00');tick();await settle();
+  assert.equal(app.one('#agenda-items .now-line').textContent,'Agora · 16h01');
+  assert.doesNotMatch(app.one('#agenda-items .next-up')?.textContent??'',/começa em 20 min|começa em 10 min/);
+});
+
+test('com o guia aberto por horas, a agenda é conferida a cada 20 min e avisa quando a programação muda',async t=>{
+  let changed=false,checks=0;
+  const app=await openGuide(t,{route:'#hoje',now:'2026-12-05T09:00:00-03:00',
+    before:w=>{Object.defineProperty(w.document,'hidden',{value:false});},
+    editData:(name,data)=>{if(name!=='feira.json')return;checks++;if(changed)data.events.find(e=>e.id==='grampa').time='13:30';}});
+  // A consulta lê o arquivo de verdade; espera a leitura terminar antes de conferir.
+  const visible=async()=>{app.fire(app.window.document,'visibilitychange');await new Promise(resolve=>setTimeout(resolve,100));await settle();};
+  const opened=checks;
+  changed=true;
+  app.setNow('2026-12-05T09:05:00-03:00');await visible();
+  assert.equal(checks,opened,'menos de 20 min depois, não consulta de novo');
+  assert.equal(app.one('#data-update').hidden,true);
+  app.setNow('2026-12-05T09:25:00-03:00');await visible();
+  assert.equal(checks,opened+1);
+  assert.equal(app.one('#data-update').hidden,false,'a mudança vira um aviso para recarregar');
+});
+
+test('catálogo fora do ar: a busca explica a falha e a agenda do dia continua',async t=>{
+  const app=await openGuide(t,{route:'#hoje',now:'2026-12-05T15:40:00-03:00',unavailable:['catalog.json']});
+  assert.match(app.one('#results').textContent,/Não foi possível carregar o catálogo/);
+  assert.match(app.one('#agenda-items .next-up').textContent,/começa em 20 min/);
+});
+
+test('ficha de artista compartilhada mostra a pessoa, a mesa e as obras; um link antigo avisa que saiu do catálogo',async t=>{
+  const route=name=>'#artista='+encodeURIComponent(Fair.personId({name}));
+  const app=await openGuide(t,{route:route('Adriano Di Benedetto')});
+  const card=app.one('#share-item');
+  assert.equal(card.querySelector('h3').textContent,'Adriano Di Benedetto');
+  assert.match(card.textContent,/K13/);
+  assert.match(card.textContent,/Ainda estamos catalogando as obras deste perfil/);
+  const gone=await openGuide(t,{route:route('Pessoa que saiu do catálogo')});
+  assert.match(gone.one('#share-item').textContent,/Esta ficha não está mais no catálogo/);
 });
