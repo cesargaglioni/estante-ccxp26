@@ -199,7 +199,7 @@ const PocketUI=(()=>{
   const a=block("leituras","Por onde começar","Sugestões para entrar na obra de cada artista. Não são uma lista de títulos à venda no pavilhão.");
   const grid=text("div",undefined,"event-list");
   for(const e of entries){
-   const c=text("article",undefined,"event-card");add(c,text("p",e.artist,"event-time"),text("h5",e.title),text("p",e.why),e.edition?text("p",e.edition,"subtle"):null,e.table?mesa(e.table):null,link("Fonte da edição",e.source),e.extraSource?link("Fonte do artista",e.extraSource):null);add(grid,c);
+   const c=text("article",undefined,"event-card");add(c,text("p",e.artist,"event-time"),text("h5",e.title),text("p",e.why),e.edition?text("p",e.edition,"subtle"):null,e.table?mesa(e.table):null);const src=text("p",undefined,"sources");add(src,link("Fonte da edição",e.source),e.extraSource?link("Fonte do artista",e.extraSource):null);add(c,src);add(grid,c);
   }
   add(a,grid);
   const archived=Fair.spDay()>"2026-12-06";

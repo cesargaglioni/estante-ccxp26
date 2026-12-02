@@ -68,7 +68,7 @@ function recommendation(entry,showTitle){
  return box;
 }
 function workBlock(w,asCard){
- const box=text(asCard?"article":"div",undefined,asCard?"card "+w.event:"item");
+ const box=text(asCard?"article":"div",undefined,asCard?"card "+(w.event==="lancamento"?"launch":w.event):"item");
  const ed=w.editorial??Editions.profile(w), credits=workCredits(w);
  add(box,text(asCard?"h3":"h4",w.title),text("p",credits.byline,"byline"));
  const markers=text("div",undefined,"badges");
@@ -218,8 +218,9 @@ function render(){
   $("results").textContent=[countLabel(directPeople.length,"perfil","perfis"),countLabel(titles.length,"obra","obras"),countLabel(tableRows.length,"mesa","mesas")].join(" · ");
  }else{
   const isPerson=tab==="person",isCredit=tab==="work";
-  current=isPerson?persons:isCredit?workHits:editionIndex.select(workHits.filter(w=>w.event==="lancamento"));
-  const unit=isPerson?["perfil de artista ou coletivo","perfis de artistas e coletivos"]:isCredit?["crédito de obra","créditos de obras"]:["lançamento anunciado","lançamentos anunciados"];
+  const isAll=tab==="all";
+  current=isPerson?persons:isCredit?workHits:editionIndex.select(isAll?workHits:workHits.filter(w=>w.event==="lancamento"));
+  const unit=isPerson?["perfil de artista ou coletivo","perfis de artistas e coletivos"]:isCredit?["crédito de obra","créditos de obras"]:isAll?["obra, lançamentos primeiro","obras, lançamentos primeiro"]:["lançamento anunciado","lançamentos anunciados"];
   $("results").textContent=countLabel(current.length,...unit);
   for(const v of current.slice(0,limit))grid.append(isPerson?personBlock(v,v.works.filter(workFacet)):workBlock(v,true));
   $("more").hidden=current.length<=limit;
