@@ -249,3 +249,74 @@ footer{font-weight:650}
  #filter-panel .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
  .meta{padding:.35rem 0 .65rem}
 }
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .25rem 1.5rem;
+}
+.site-footer a, .changelog-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.changelog-page .wrap { max-width: 52rem; }
+.changelog-page .wordmark { white-space: nowrap; }
+.changelog-back { color: var(--ink); font-size: .9rem; font-weight: 750; }
+.changelog { padding-block: clamp(2rem, 5vw, 4rem); }
+.changelog h1 {
+  margin: 0 0 clamp(1.5rem, 4vw, 3rem);
+  font: italic 950 clamp(2.45rem, 7vw, 5rem)/.99 var(--face);
+  letter-spacing: -.065em;
+  text-wrap: balance;
+}
+.release-note {
+  padding: clamp(1rem, 4vw, 2.5rem);
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  scroll-margin-top: 1rem;
+  overflow-wrap: anywhere;
+}
+.release-note + .release-note { margin-top: 2.25rem; }
+.release-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+}
+.release-heading h2 {
+  font: 850 clamp(1.65rem, 4vw, 2.3rem)/1.15 var(--face);
+  letter-spacing: -.045em;
+}
+.release-heading a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: .25rem;
+  color: var(--ink);
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+}
+.release-heading a:hover, .release-heading a:focus-visible { text-decoration-color: currentColor; }
+.release-heading time { color: var(--muted); font-size: .9rem; font-weight: 650; }
+.release-summary { margin: 1rem 0 1.5rem; max-width: 64ch; font-size: 1.1rem; }
+.release-note section {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr);
+  column-gap: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.release-note section + section { margin-top: 1rem; }
+.release-note h3 { margin: 0; font: 800 1rem/1.4 var(--face); }
+.release-note ul { margin: 0; padding-left: 1.2rem; }
+.release-note li + li { margin-top: .5rem; }
+.changelog-page .site-footer { border-top: 1px solid var(--line); }
+@media (max-width: 620px) {
+  .changelog-page .top { gap: .5rem; }
+  .release-note section { grid-template-columns: 1fr; row-gap: .5rem; }
+}
