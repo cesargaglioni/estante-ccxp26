@@ -1,6 +1,6 @@
 "use strict";
 const OfflineGuide = (() => {
-  const generation = 13;
+  const generation = 14;
   const prefix = "estante26-offline-";
   const cacheHeader = "X-Estante-Offline-Generation";
   const versioned = file => "./" + file + "?v=" + generation;
@@ -25,9 +25,9 @@ const OfflineGuide = (() => {
     const paths = [
       ["./", "index"], ["./changelog.html", "changelog"],
       [dataPaths.catalog, "catalog"], [dataPaths.fair, "fair"],
-      [versioned("style.css"), "style"], ["./capa-gibi.svg?v=2", "image"],
+      [versioned("style.css"), "style"], ["./capa-gibi.svg?v=3", "image"],
       [versioned("catalog-layout.css"), "style"],
-      ...scripts.map(name => [name === "offline-model" ? "./offline-model.js?v=13-capa2" : versioned(name + ".js"), "script"])
+      ...scripts.map(name => [versioned(name + ".js"), "script"])
     ];
     return paths.map(([path, kind]) => ({url:new URL(path, scope).href, kind}));
   }
