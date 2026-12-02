@@ -1,5 +1,5 @@
 "use strict";
-importScripts("./offline-model.js?v=18");
+importScripts("./offline-model.js?v=19");
 
 const scope = self.registration.scope;
 const entries = OfflineGuide.inventory(scope);
