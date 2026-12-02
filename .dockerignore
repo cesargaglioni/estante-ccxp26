@@ -1,0 +1,7 @@
+.git
+.github
+.openai
+qa
+docs
+*.md
+*.mjs
