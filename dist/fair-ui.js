@@ -460,6 +460,7 @@ const FairUI=(()=>{
     worker.postMessage({kind:"PREPARE"},[channel.port2]);
    });
    offlineCopy={current:true,savedAt};redrawOffline();
+   if(typeof Uso!=="undefined")Uso.acao("offline-pronto");
   }catch{$("offline-note").textContent="O guia offline não foi atualizado. Com internet, tente novamente. Você também pode baixar a lista de paradas ou a rota em texto.";$("offline-promo-text").textContent="O guia offline não foi preparado. Com internet, tente novamente.";}
   finally{btn.disabled=false;promoBtn.disabled=false;}
  }
