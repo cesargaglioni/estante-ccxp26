@@ -505,7 +505,7 @@ function fakeOffline(window,{saveData=false,copies=[],fail=false}={}){
   const generation=offlineGeneration;
   window.caches={keys:async()=>copies.map(c=>c.name),match:async(url,{cacheName})=>copies.some(c=>c.name===cacheName)?{ok:true}:undefined,open:async()=>({keys:async()=>[]})};
   window.MessageChannel=class{constructor(){const a={onmessage:null,close(){}},b={postMessage:data=>setTimeout(()=>a.onmessage?.({data}))};this.port1=a;this.port2=b;}};
-  const worker={state:'activated',addEventListener(){},removeEventListener(){},postMessage(message,[port]){calls.prepare++;port.postMessage(fail?{ok:false}:{ok:true,generation,savedAt:Date.now()});}};
+  const worker={state:'activated',addEventListener(){},removeEventListener(){},postMessage(message,[port]){calls.prepare++;port.postMessage(fail?{ok:false}:{ok:true,generation,savedAt:window.Date.now()});}};
   Object.defineProperty(window.navigator,'serviceWorker',{value:{register:async url=>{calls.register++;worker.scriptURL=url;return {active:worker};}}});
   if(saveData)Object.defineProperty(window.navigator,'connection',{value:{saveData:true}});
   return calls;
