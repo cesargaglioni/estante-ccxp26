@@ -43,13 +43,13 @@
       "kind": "Autógrafos",
       "who": "Greg Tocchini, Carlos Estefan, Pedro Mauro, Fabi Marques, Felipe Castilho, Tainan Rocha, Mariane Gusmão, Jefferson Costa e Fernanda Chiella",
       "work": "Heróis DC: Do Brasil para o Mundo",
-      "place": "Artists’ Valley · mesa não informada",
-      "access": "Pegue a pulseira no estande Panini (nº 80). Ela é destinada aos 50 primeiros compradores deste título no sábado, 5/12. Apresente a nota fiscal na saída do estande. Vá ao autógrafo às 18h, no Artists’ Valley. A mesa ainda não foi informada.",
+      "place": "Artists’ Valley · ponto exato não informado",
+      "access": "Pegue a pulseira no estande Panini (nº 80). Ela é destinada aos 50 primeiros compradores deste título no sábado, 5/12. Apresente a nota fiscal na saída do estande. Vá ao autógrafo às 18h, no Artists’ Valley. O ponto exato ainda não foi informado.",
       "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
       "accessKind": "pulseira",
       "accessSteps": [
         "Pegue a pulseira no estande Panini (nº 80). Ela é destinada aos 50 primeiros compradores deste título no sábado, 5/12. Apresente a nota fiscal na saída do estande.",
-        "Vá ao autógrafo às 18h, no Artists’ Valley. A mesa ainda não foi informada."
+        "Vá ao autógrafo às 18h, no Artists’ Valley. O ponto exato ainda não foi informado."
       ]
     },
     {
@@ -92,10 +92,10 @@
       "time": "16:00",
       "kind": "Painel",
       "who": "Universo Panini",
-      "work": "Anúncios de 2027",
+      "work": "Universo Panini: Onde os Quadrinhos se Encontram",
       "place": "Palco Blast!",
-      "access": "Regra de acesso específica não localizada.",
-      "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/"
+      "access": "A grade não informa regra específica de acesso.",
+      "source": "https://ccxp.com.br/programacao/"
     },
     {
       "id": "taropanini",
@@ -130,7 +130,7 @@
       "time": "13:30",
       "kind": "Painel",
       "who": "Brian Michael Bendis",
-      "work": "Painel; não inclui autógrafo",
+      "work": "Entrevista especial; autógrafo não anunciado",
       "place": "Palco Omelete",
       "access": "A grade não informa regra específica de acesso.",
       "source": "https://ccxp.com.br/programacao/"
@@ -141,7 +141,7 @@
       "time": "14:00",
       "kind": "Painel",
       "who": "RB Silva",
-      "work": "Painel",
+      "work": "Os Brasileiros na Marvel Comics",
       "place": "Palco Omelete",
       "access": "A grade não informa regra específica de acesso.",
       "source": "https://ccxp.com.br/programacao/"
@@ -207,7 +207,7 @@
       "time": "14:45",
       "kind": "Painel",
       "who": "Inio Asano",
-      "work": "Painel",
+      "work": "Artists’ Valley apresenta: Inio Asano",
       "place": "Palco Omelete",
       "access": "A grade não informa regra específica de acesso.",
       "source": "https://ccxp.com.br/programacao/"
@@ -275,7 +275,7 @@
       "who": "Bruno Büll, Edu Souza, Marcio Abreu, Cris Bolson",
       "work": "Sessão anunciada até 13h",
       "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
-      "access": "O início coincide com a entrada antecipada do Epic Pass. Com ingresso de entrada geral, os portões abrem às 12h. Fila por ordem de chegada. O encontro não garante autógrafo individual.",
+      "access": "O início coincide com a entrada antecipada do Epic Pass. Com ingresso de entrada geral, os portões abrem às 12h. Fila por ordem de chegada.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "13:00",
       "accessKind": "entrada-antecipada",
@@ -289,7 +289,7 @@
       "who": "Camilo Solano, Jonas Trindade, Priscilla Petraites, Rapha Lobosco",
       "work": "Sessão anunciada até 15h",
       "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
-      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "access": "Fila por ordem de chegada.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "15:00"
     },
@@ -301,7 +301,7 @@
       "who": "Abel, Mauro Fodra, Wilton Santos, Magenta King",
       "work": "Sessão anunciada até 17h",
       "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
-      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "access": "Fila por ordem de chegada.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "17:00"
     },
@@ -313,7 +313,7 @@
       "who": "Rafael Loureiro, Manny Clark, Ovelha, Ronan Cliquet",
       "work": "Sessão anunciada até 19h",
       "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
-      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "access": "Fila por ordem de chegada.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "19:00"
     },
@@ -325,7 +325,7 @@
       "who": "Magenta King, Jonas Trindade, Mauro Fodra, Rapha Lobosco",
       "work": "Sessão anunciada até 13h",
       "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
-      "access": "O início coincide com a entrada antecipada do Epic Pass. Com ingresso de entrada geral, os portões abrem às 12h. Fila por ordem de chegada. O encontro não garante autógrafo individual.",
+      "access": "O início coincide com a entrada antecipada do Epic Pass. Com ingresso de entrada geral, os portões abrem às 12h. Fila por ordem de chegada.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "13:00",
       "accessKind": "entrada-antecipada",
@@ -339,7 +339,7 @@
       "who": "Bruno Büll, Marcio Abreu, Edu Souza, Cris Bolson",
       "work": "Sessão anunciada até 15h",
       "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
-      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "access": "Fila por ordem de chegada.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "15:00"
     },
@@ -351,7 +351,7 @@
       "who": "Eduardo Pansica, Abel, Rafael Loureiro, Ovelha",
       "work": "Sessão anunciada até 17h",
       "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
-      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "access": "Fila por ordem de chegada.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "17:00"
     },
@@ -363,7 +363,7 @@
       "who": "Priscilla Petraites, Manny Clark, Wilton Santos, Ronan Cliquet",
       "work": "Sessão anunciada até 19h",
       "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
-      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "access": "Fila por ordem de chegada.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "19:00"
     },
@@ -375,7 +375,7 @@
       "who": "Rafael Loureiro, Manny Clark, Ovelha, Jonas Trindade",
       "work": "Sessão anunciada até 12h",
       "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
-      "access": "O início coincide com a entrada antecipada do Epic Pass. Com ingresso de entrada geral, os portões abrem às 11h. Fila por ordem de chegada. O encontro não garante autógrafo individual.",
+      "access": "O início coincide com a entrada antecipada do Epic Pass. Com ingresso de entrada geral, os portões abrem às 11h. Fila por ordem de chegada.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "12:00",
       "accessKind": "entrada-antecipada",
@@ -389,7 +389,7 @@
       "who": "Greg Tocchini, Felipe Watanabe, Ig Guara, PJ Kaiowá",
       "work": "Sessão anunciada até 14h",
       "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
-      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "access": "Fila por ordem de chegada.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "14:00"
     },
@@ -401,7 +401,7 @@
       "who": "Abel, Mauro Fodra, Lucas Meyer, Magenta King",
       "work": "Sessão anunciada até 16h",
       "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
-      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "access": "Fila por ordem de chegada.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "16:00"
     },
@@ -413,7 +413,7 @@
       "who": "Camilo Solano, Priscilla Petraites, Wilton Santos, Eduardo Pansica",
       "work": "Sessão anunciada até 18h",
       "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
-      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "access": "Fila por ordem de chegada.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "18:00"
     },
@@ -425,7 +425,7 @@
       "who": "Bruno Büll, Marcio Abreu, Edu Souza, Cris Bolson",
       "work": "Sessão anunciada até 20h",
       "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
-      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "access": "Fila por ordem de chegada.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "20:00"
     },
@@ -437,7 +437,7 @@
       "who": "Bruno Büll, Marcio Abreu, Edu Souza, Cris Bolson",
       "work": "Sessão anunciada até 12h",
       "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
-      "access": "O início coincide com a entrada antecipada do Epic Pass. Com ingresso de entrada geral, os portões abrem às 11h. Fila por ordem de chegada. O encontro não garante autógrafo individual.",
+      "access": "O início coincide com a entrada antecipada do Epic Pass. Com ingresso de entrada geral, os portões abrem às 11h. Fila por ordem de chegada.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "12:00",
       "accessKind": "entrada-antecipada",
@@ -451,7 +451,7 @@
       "who": "Lucas Meyer, Felipe Watanabe, Ig Guara, PJ Kaiowá",
       "work": "Sessão anunciada até 14h",
       "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
-      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "access": "Fila por ordem de chegada.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "14:00"
     },
@@ -463,7 +463,7 @@
       "who": "Abel, Mauro Fodra, Wilton Santos, Magenta King",
       "work": "Sessão anunciada até 16h",
       "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
-      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "access": "Fila por ordem de chegada.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "16:00"
     },
@@ -475,7 +475,7 @@
       "who": "Ovelha, Jonas Trindade, Priscilla Petraites, Rapha Lobosco",
       "work": "Sessão anunciada até 18h",
       "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
-      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "access": "Fila por ordem de chegada.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "18:00"
     },
@@ -487,7 +487,7 @@
       "who": "Rafael Loureiro, Manny Clark, Ronan Cliquet, Leonardo Romero",
       "work": "Sessão anunciada até 20h",
       "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
-      "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
+      "access": "Fila por ordem de chegada.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "20:00"
     },
@@ -502,6 +502,61 @@
       "access": "A regra da fila ainda não foi informada.",
       "source": "https://www.catarse.com.br/posts/eduardo-spohr-na-ccxp-2026-03-e-04-de-dezembro?from=profile_list",
       "fromTime": true
+    },
+    {
+      "id": "spohr-multiversos",
+      "date": "2026-12-03",
+      "time": "16:00",
+      "kind": "Painel",
+      "who": "Eduardo Spohr e Affonso Solano",
+      "work": "Criação de Multiversos",
+      "place": "Palco Blast!",
+      "access": "A grade não informa regra específica de acesso.",
+      "source": "https://ccxp.com.br/programacao/"
+    },
+    {
+      "id": "todd-thunder",
+      "date": "2026-12-04",
+      "time": "19:00",
+      "kind": "Painel",
+      "who": "Todd McFarlane",
+      "work": "CCXP Studios Apresenta: Todd McFarlane",
+      "place": "Palco Thunder",
+      "access": "A grade não informa regra específica de acesso.",
+      "source": "https://ccxp.com.br/programacao/"
+    },
+    {
+      "id": "todd-omelete",
+      "date": "2026-12-05",
+      "time": "14:00",
+      "kind": "Painel",
+      "who": "Todd McFarlane",
+      "work": "Todd McFarlane by CCXP",
+      "place": "Palco Omelete",
+      "access": "A grade não informa regra específica de acesso.",
+      "source": "https://ccxp.com.br/programacao/"
+    },
+    {
+      "id": "zouvi-franceses",
+      "date": "2026-12-05",
+      "time": "20:00",
+      "kind": "Painel",
+      "who": "Aline Zouvi e editores franceses",
+      "work": "O Mercado de livros ilustrados franceses",
+      "place": "Palco Omni",
+      "access": "A grade não informa regra específica de acesso.",
+      "source": "https://ccxp.com.br/programacao/"
+    },
+    {
+      "id": "torto-arado",
+      "date": "2026-12-06",
+      "time": "14:00",
+      "kind": "Painel",
+      "who": "Itamar Vieira Junior, Bennê Oliveira e Rafael Calça",
+      "work": "Da literatura aos quadrinhos: o universo de Torto arado",
+      "place": "Palco Omni",
+      "access": "A grade não informa regra específica de acesso.",
+      "source": "https://ccxp.com.br/programacao/"
     }
   ],
   "locations": {
@@ -592,7 +647,7 @@
       {
         "editionId": "obra:ira dos ventos: kami kaze|",
         "place": "Artists’ Valley · M09-10",
-        "status": "Presença do título anunciada pelo autor",
+        "status": "Presença do título anunciada na lista da mesa",
         "source": "https://talessak.com/news/2026/8/2/ccxp-2026",
         "table": "M09-10"
       }
@@ -601,7 +656,7 @@
       {
         "editionId": "obra:minski: role no shopping|",
         "place": "Artists’ Valley · M09-10",
-        "status": "Talessak incluiu esta HQ na lista de sua mesa para a CCXP26.",
+        "status": "Incluída na lista da mesa para a CCXP26 · disponibilidade de compra não verificada",
         "source": "https://www.talessak.com/news/2026/8/2/ccxp-2026",
         "table": "M09-10",
         "checkedOn": "2 dez 2026"
@@ -923,7 +978,7 @@
         "title": "Ultimate Homem-Aranha: Poder e Responsabilidade",
         "edition": "Panini · edição brasileira",
         "why": "Reconta a origem de Peter e abre a fase de Bendis e Mark Bagley. Não exige leitura anterior.",
-        "source": "https://panini.com.br/ultimate-homem-aranha",
+        "source": "https://web.archive.org/web/20260719153828/https://panini.com.br/ultimate-homem-aranha",
         "table": "F01-02"
       },
       {
@@ -958,7 +1013,7 @@
       },
       {
         "artist": "Marcatti",
-        "title": "Fráuzio: Ares da Primavera",
+        "title": "Frauzio: Ares da Primavera",
         "edition": "Devir · edição brasileira histórica",
         "why": "Uma aventura longa do anti-herói de Marcatti para conhecer seu humor underground.",
         "source": "https://www.catarse.com.br/username_162768/about",
@@ -993,7 +1048,7 @@
         "title": "Jeremias: Pele",
         "edition": "Panini / Graphic MSP · edição brasileira",
         "why": "Rafael Calça assina o roteiro e Jefferson Costa, a arte. O primeiro volume da trilogia acompanha Jeremias diante do racismo.",
-        "source": "https://panini.com.br/jeremias-pele-graphic-msp-capa-dura-amshc001r5",
+        "source": "https://web.archive.org/web/20260828195635/https://panini.com.br/jeremias-pele-graphic-msp-capa-dura-amshc001r5",
         "table": "E09-10",
         "extraSource": "https://aner.org.br/noticias/jeremias-pele-ganha-o-premio-jabuti-na-categoria-historias-em-quadrinhos-2"
       },
@@ -1134,8 +1189,8 @@
         ]
       },
       {
-        "title": "Lançamentos brasileiros",
-        "intro": "Uma estreia autoral e dois lançamentos, do cotidiano ao tokusatsu.",
+        "title": "Novidades brasileiras",
+        "intro": "Uma estreia autoral, um lançamento e um destaque de mesa, do cotidiano ao tokusatsu.",
         "stops": [
           {
             "table": "E03",
@@ -1457,7 +1512,7 @@
       "state": "anunciada",
       "origin": "br",
       "kind": "historia",
-      "detail": "Primeiro título do universo de fantasia sombria de Israel Subirá e Guilherme Match. É mangá brasileiro, não tradução de série japonesa; a presença na CCXP não implica exclusividade.",
+      "detail": "Primeiro título do universo de fantasia sombria de Israel Subira e Guilherme Match. É mangá brasileiro, não tradução de série japonesa; a presença na CCXP não implica exclusividade.",
       "source": "https://mukogawa.com/autores/",
       "creditSource": "https://foradoplastico.com.br/muko-gawa-bleeding-light-manga-brasileiro-de-dark-fantasy-sera-lancado-em-dezembro/",
       "contributors": [
@@ -1648,7 +1703,7 @@
       "origin": "br",
       "kind": "historia",
       "detail": "Quarto álbum da série, lançado originalmente em 2018. A edição em capa dura de 2022 é posterior.",
-      "source": "https://panini.com.br/astronauta-entropia-graphic-msp-capa-cartao",
+      "source": "https://web.archive.org/web/20260412204258/https://panini.com.br/astronauta-entropia-graphic-msp-capa-cartao",
       "creditSource": "https://www.guiadosquadrinhos.com/edicao/graphic-msp-n-21/gr011104/142709",
       "contributors": [
         {
@@ -1662,7 +1717,7 @@
       "origin": "br",
       "kind": "historia",
       "detail": "Quinto álbum, publicado originalmente em 2020. As reimpressões não mudam a data de estreia da história.",
-      "source": "https://venda.panini.com.br/astronauta-parallax-graphic-msp-capa-cartao",
+      "source": "https://web.archive.org/web/20250216125759/https://venda.panini.com.br/astronauta-parallax-graphic-msp-capa-cartao",
       "creditSource": "https://www.planocritico.com/critica-astronauta-parallax/",
       "contributors": [
         {
@@ -1676,7 +1731,7 @@
       "origin": "br",
       "kind": "historia",
       "detail": "Sexto álbum, de 2022. Conclui o arco principal e já existia antes da coletânea com a história extra Eclosão.",
-      "source": "https://panini.com.br/astronauta-convergencia-graphic-msp-capa-dura",
+      "source": "https://web.archive.org/web/20260606163840/https://panini.com.br/astronauta-convergencia-graphic-msp-capa-dura",
       "creditSource": "https://guiadosquadrinhos.com/edicao/graphic-msp-n-35/gr011104/169409",
       "contributors": [
         {
@@ -1876,14 +1931,14 @@
       "origin": "br",
       "kind": "historia",
       "detail": "Releitura da Turma da Mata por Artur Fujita, Roger Cruz e Davi Calil. A edição traz esboços, estudos de capa e material sobre as tiras originais.",
-      "source": "https://panini.com.br/turma-da-mata-muralha-graphic-msp-capa-dura"
+      "source": "https://web.archive.org/web/20260412191102/https://panini.com.br/turma-da-mata-muralha-graphic-msp-capa-dura"
     },
     "Do Contra: Herança": {
       "editionId": "obra:do contra: heranca|panini / msp",
       "origin": "br",
       "kind": "historia",
       "detail": "Releitura de Do Contra por Yoshi Itice. A Panini oferece a mesma história em mais de um formato; a edição autografada lista pôster exclusivo.",
-      "source": "https://panini.com.br/do-contra-heranca-graphic-msp-capa-dura-edicao-autografada-poster-exclusivo"
+      "source": "https://web.archive.org/web/20260828195632/https://panini.com.br/do-contra-heranca-graphic-msp-capa-dura-edicao-autografada-poster-exclusivo"
     },
     "Nos olhos de quem vê": {
       "editionId": "obra:nos olhos de quem ve|harpercollins",
@@ -1904,21 +1959,21 @@
       "origin": "br",
       "kind": "historia",
       "detail": "Terceiro título de Rafael Calça e Jefferson Costa com Jeremias, depois de Pele e Alma. Não é reedição dos anteriores.",
-      "source": "https://panini.com.br/jeremias-estrela-graphic-msp-capa-dura-ajerc001r3"
+      "source": "https://web.archive.org/web/20260828195634/https://panini.com.br/jeremias-estrela-graphic-msp-capa-dura-ajerc001r3"
     },
     "Jeremias: Pele": {
       "editionId": "obra:jeremias: pele|panini / graphic msp",
       "origin": "br",
       "kind": "historia",
       "detail": "Abre a sequência brasileira de Rafael Calça e Jefferson Costa, que continua em Alma e Estrela.",
-      "source": "https://panini.com.br/jeremias-pele-graphic-msp-capa-dura-amshc001r5"
+      "source": "https://web.archive.org/web/20260828195635/https://panini.com.br/jeremias-pele-graphic-msp-capa-dura-amshc001r5"
     },
     "Jeremias: Alma": {
       "editionId": "obra:jeremias: alma|panini / graphic msp",
       "origin": "br",
       "kind": "historia",
       "detail": "Segundo título de Rafael Calça e Jefferson Costa com Jeremias, posterior a Pele e anterior a Estrela.",
-      "source": "https://panini.com.br/jeremias-alma-graphic-msp-capa-dura-agmje001r4"
+      "source": "https://pt.wikipedia.org/wiki/Jefferson_Costa"
     },
     "A Vida de acordo com meus gatos": {
       "editionId": "obra:a vida de acordo com meus gatos|",
@@ -3086,7 +3141,7 @@
           "role": "roteiro"
         }
       ],
-      "creditSource": "https://panini.com.br/a-historia-do-universo-marvel"
+      "creditSource": "https://web.archive.org/web/20260311161653/https://panini.com.br/a-historia-do-universo-marvel"
     },
     "Teenage Mutant Ninja Turtles: The Last Ronin – Training Day": {
       "editionId": "obra:teenage mutant ninja turtles: the last ronin – training day|idw publishing",
@@ -4160,7 +4215,7 @@
     },
     "Anjinho: Além": {
       "editionId": "obra:anjinho: alem|panini / graphic msp",
-      "creditSource": "https://panini.com.br/anjinho-alem-graphics-msp-capa-dura-aanjd001r",
+      "creditSource": "https://web.archive.org/web/20260828195638/https://panini.com.br/anjinho-alem-graphics-msp-capa-dura-aanjd001r",
       "contributors": [
         {
           "name": "Kaji Pato",
@@ -4170,7 +4225,7 @@
     },
     "Jovens Titãs: Robin": {
       "editionId": "obra:jovens titas: robin|panini / dc",
-      "creditSource": "https://panini.com.br/jovens-titas-robin",
+      "creditSource": "https://web.archive.org/web/20260811150557/https://panini.com.br/jovens-titas-robin",
       "contributors": [
         {
           "name": "Kami Garcia",
@@ -4180,7 +4235,7 @@
     },
     "Jovens Titãs: Mutano Ama Ravena": {
       "editionId": "obra:jovens titas: mutano ama ravena|panini / dc",
-      "creditSource": "https://panini.com.br/jovens-titas-mutano-ama-ravena",
+      "creditSource": "https://web.archive.org/web/20260608174857/https://panini.com.br/jovens-titas-mutano-ama-ravena",
       "contributors": [
         {
           "name": "Kami Garcia",
@@ -4190,7 +4245,7 @@
     },
     "Jovens Titãs: Mutano": {
       "editionId": "obra:jovens titas: mutano|panini / dc",
-      "creditSource": "https://panini.com.br/jovens-titas-mutano",
+      "creditSource": "https://web.archive.org/web/20260608014024/https://panini.com.br/jovens-titas-mutano",
       "contributors": [
         {
           "name": "Kami Garcia",
@@ -5540,7 +5595,7 @@
     },
     "Leon": {
       "handle": "oclubedacriacajunkie",
-      "source": "https://2020.butantagibicon.com.br/category/beco/charge/page/2/",
+      "source": "https://www.instagram.com/oclubedacriacajunkie/",
       "scope": "Perfil do quadrinho"
     },
     "Lil Curto": {

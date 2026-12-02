@@ -21,8 +21,8 @@ const wristbands=fair.events.filter(e=>e.accessKind==='pulseira').map(e=>e.id).s
 assert.deepEqual(wristbands,['grampa','heroisdc','matere','picolo','taropanini']);
 const doubleVenue=fair.events.find(e=>e.id==='heroisdc');
 assert.match(doubleVenue.accessSteps[0],/50 primeiros.*nota fiscal/);
-assert.match(doubleVenue.accessSteps[1],/18h.*Artists’ Valley.*mesa/);
-const spohr=fair.events.filter(e=>e.who.includes('Eduardo Spohr')).sort(Fair.ordered);
+assert.match(doubleVenue.accessSteps[1],/18h.*Artists’ Valley.*ponto exato/);
+const spohr=fair.events.filter(e=>e.who.includes('Eduardo Spohr')&&e.kind!=='Painel').sort(Fair.ordered);
 assert.deepEqual(spohr.map(e=>[e.date,e.time]),[['2026-12-03','17:00'],['2026-12-04','15:00']]);
 assert.match(spohr[1].who,/Róger Goulart/);
 const early=fair.events.filter(e=>e.accessKind==='entrada-antecipada');
