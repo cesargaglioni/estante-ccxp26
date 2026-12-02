@@ -425,3 +425,6 @@ footer{font-weight:650}
 @keyframes route-pin{from{opacity:0;transform:translateY(-8px) scale(.4)}to{opacity:1;transform:none}}
 @keyframes stamp{from{transform:rotate(-7deg) scale(1.45);box-shadow:6px 6px 0 var(--ink)}60%{transform:rotate(-2deg) scale(.96);box-shadow:0 0 0 var(--ink)}to{transform:none;box-shadow:2px 2px 0 var(--ink)}}
 .offline-promo{margin:.9rem 0;padding:.85rem 1rem;border:2px solid var(--ink);background:var(--surface);box-shadow:3px 3px 0 var(--ink)}.offline-promo p{margin:0 0 .6rem;max-width:60ch}.offline-promo .stop-actions{margin:0}
+/* Polish final: no celular, a barra inferior já leva ao Modo Feira; abas do catálogo em grade 2×2 em vez de uma aba sozinha na segunda linha. */
+@media(max-width:620px){.fair-mode .fair-entry{display:none}}
+@media(max-width:440px){.tabs{display:grid;grid-template-columns:1fr 1fr;gap:.25rem .6rem}.tabs button{text-align:left;margin:0}}

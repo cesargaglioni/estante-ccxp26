@@ -30,6 +30,12 @@ Ao publicar pelo [GitFlow](AGENTS.md), use o Markdown da versão como corpo da G
 
 Rode `sh check.sh` na raiz antes de publicar qualquer mudança, inclusive uma correção só de dados em `catalog.json` ou `feira.json`. O script confere a sintaxe de `dist/*.js`, roda `validate.mjs` e todos os `test-*.mjs` da raiz, instala as dependências de `qa/` e roda as jornadas. A suíte inclui dados guardados em versões anteriores e o carregamento do guia offline. O CI usa o mesmo comando. A publicação estática usa somente `dist/`.
 
+## Publicação na Vercel
+
+O `vercel.json` define o projeto sem framework: o build é `sh check.sh` e a saída é `dist/`. Se a verificação falhar, a Vercel não publica. A página, o service worker e os JSON saem com `Cache-Control: no-cache` e são revalidados a cada acesso; os demais arquivos ficam um dia no navegador, por isso uma release precisa trocar o `?v=` em `index.html`. Não ative `cleanUrls` nem `trailingSlash`: o service worker recusa respostas redirecionadas. Para conferir sem conta, rode `npx vercel build` e depois `node qa/vercel-output.mjs`, como o CI faz.
+
+Favoritos, lista pessoal e cópia offline ficam guardados por origem. Trocar o endereço público, inclusive de domínio `*.vercel.app` para um domínio próprio, faz o visitante recomeçar do zero. Escolha o endereço definitivo antes de divulgar o guia e não o troque durante a feira.
+
 Ao lançar uma geração do guia offline, atualize o marcador de geração e os endereços dos arquivos em `index.html`, a geração e o inventário em `offline-model.js` e a importação desse modelo em `feira-sw.js`. Valide o preparo da cópia pelo botão de Minhas paradas em localhost e recarregue a página sem rede.
 
 Em uma revisão parcial, preserve a data-base do catálogo e registre a data e o escopo da revisão. Para lançar um selo de estreia, atribua a fonte que identifica a edição e seu lançamento na CCXP. Descreva apresentação, venda e retirada separadamente quando houver anúncio específico. Nos eventos com pulseira, registre a condição para obtê-la e o local da atividade na ordem em que o visitante precisa agir.
