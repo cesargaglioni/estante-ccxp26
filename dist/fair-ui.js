@@ -197,6 +197,7 @@ const FairUI=(()=>{
   updateSaveButtons();
   if(screen==="paradas")stops();
   if(["mapa","rota"].includes(screen))drawMap();
+  firstUse();
  }
  function saveBtn(item){
   const b=text("button",undefined,"save-stop");b.type="button";b.dataset.saveId=item.id;
@@ -464,6 +465,36 @@ const FairUI=(()=>{
   }
  }
  function navLink(label,href){const a=text("a",label);a.href=href;return a;}
+ // O mapa também como lista: fileiras como títulos e mesas como itens, para teclado e leitor de tela.
+ let mapList=false;
+ const rowOrder="ABCDEFGHIJKLMN".split("");
+ function drawMapList(){
+  const box=$("map-list");box.replaceChildren();
+  $("map-list-toggle").setAttribute("aria-pressed",String(mapList));
+  $("map-list-toggle").textContent=mapList?"Ver como mapa":"Ver como lista";
+  box.hidden=!mapList;document.querySelector("#fair-map .map-frame").hidden=mapList;
+  if(!mapList)return;
+  if(!ready){add(box,text("p",initialized?"As mesas não carregaram.":"Carregando as mesas…","subtle"));return;}
+  const fav=new Set(savedTables().flatMap(Fair.tables)),selected=Fair.tables(mapTable);
+  add(box,text("p","Mesas com artista no catálogo, fileira por fileira, na ordem do esquema. Mesas vazias no catálogo ficam de fora.","subtle"));
+  for(const letter of rowOrder){
+   const codes=Object.keys(Fair.pos).filter(k=>k[0]===letter&&peopleAt(k).length).sort();
+   if(!codes.length)continue;
+   const sec=text("section",undefined,"map-list-row");
+   const h=text("h4","Fileira "+letter+" · "+codes.length+(codes.length===1?" mesa":" mesas"));h.id="map-list-"+letter;
+   sec.setAttribute("aria-labelledby",h.id);
+   const ul=text("ul");
+   for(const code of codes){
+    const li=text("li",undefined,"map-list-table"+(selected.includes(code)?" selected":""));
+    const a=internalLink("Mesa "+code,"mapa="+code);
+    if(selected.includes(code))a.setAttribute("aria-current","location");
+    const tags=[fav.has(code)&&"nas suas paradas",Object.hasOwn(visits,code)&&"visitada"].filter(Boolean);
+    add(li,a,text("span"," · "+peopleAt(code).map(p=>p.name).join(" · ")),tags.length?text("span"," · "+tags.join(" · "),"subtle"):null);
+    add(ul,li);
+   }
+   add(sec,h,ul);add(box,sec);
+  }
+ }
  const SVG="http://www.w3.org/2000/svg";
  function shape(el,attrs,content){
   const n=document.createElementNS(SVG,el);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));
@@ -494,6 +525,7 @@ const FairUI=(()=>{
   svg.append(...names);
   PocketUI.routeOverlay(svg,shape,true);
   svg.style.width=(zoom*1750)+"px";
+  if(mapList)drawMapList();
   const p=$("map-info");
   // Redesenhar depois de um Salvar não pode jogar a ficha para o topo nem tirar o foco do botão.
   const focused=p.contains(document.activeElement)?document.activeElement.dataset:undefined;
@@ -519,7 +551,10 @@ const FairUI=(()=>{
   const visit=text("button",been?"✓ Fui nesta mesa":"Fui nesta mesa","visit-toggle");visit.type="button";visit.dataset.visitTable=mapTable;
   visit.setAttribute("aria-pressed",String(been));
   const label=mapTable;visit.addEventListener("click",()=>toggleTableVisit(label));
-  add(actions,visit,addRoute,PocketUI.shareButton("mapa",mapTable));
+  const here=text("button","Estou aqui","route-here");here.type="button";
+  here.setAttribute("aria-label","Estou na mesa "+mapTable+": usar como partida da rota");
+  const startCode=selects[0];here.addEventListener("click",()=>{PocketUI.setStart(startCode);$("save-status").textContent="Mesa "+startCode+" é a partida da rota e o centro da lista Nesta fileira.";if(typeof Uso!=="undefined")Uso.acao("estou-aqui");});
+  add(actions,visit,addRoute,here,PocketUI.shareButton("mapa",mapTable));
   add(p,head,actions);
   const announced=new Map();
   for(const [title,places] of Object.entries(deck.locations??{})){
@@ -555,10 +590,38 @@ const FairUI=(()=>{
     add(p,card);
    }
   }
+  add(p,rowNeighbors(selects));
   p.querySelectorAll("details").forEach((d,i)=>{if(keep.open[i])d.open=true;});
   p.scrollTop=keep.scroll;
   if(keep.save)[...p.querySelectorAll("[data-save-id]")].find(b=>b.dataset.saveId===keep.save)?.focus({preventScroll:true});
   if(keep.visit)p.querySelector("[data-visit-table]")?.focus({preventScroll:true});
+ }
+ // Nesta fileira: as mesas vizinhas na ordem do esquema, com quem está lá e uma obra.
+ const peopleAt=code=>(data?.people??[]).filter(a=>Fair.tables(a.table).includes(code));
+ function neighbors(codes,reach=3){
+  if(!codes.length)return [];
+  const letter=codes[0][0],first=Number(codes[0].slice(1)),last=Number(codes.at(-1).slice(1));
+  return Object.keys(Fair.pos).filter(k=>k[0]===letter&&!codes.includes(k)&&Number(k.slice(1))>=first-reach&&Number(k.slice(1))<=last+reach).sort();
+ }
+ function rowNeighbors(codes){
+  const near=neighbors(codes);
+  if(!near.length)return null;
+  const box=text("section",undefined,"row-neighbors");box.setAttribute("aria-label","Nesta fileira");
+  add(box,text("p","Nesta fileira · "+near[0]+" a "+near.at(-1),"map-label"));
+  const ol=text("ol",undefined,"neighbor-list");
+  for(const code of near){
+   const li=text("li"),who=peopleAt(code);
+   if(Object.hasOwn(visits,code))li.className="visited";
+   add(li,internalLink("Mesa "+code,"mapa="+code));
+   if(who.length){
+    add(li,text("span"," · "+who.map(a=>a.name).join(" · ")));
+    const work=who.flatMap(a=>a.works)[0];
+    if(work)add(li,text("span"," · "+work.title,"subtle"));
+   }else add(li,text("span"," · sem artista no catálogo","subtle"));
+   add(ol,li);
+  }
+  add(box,ol);
+  return box;
  }
  function locate(raw){
   const codes=Fair.tables(raw);
@@ -574,6 +637,10 @@ const FairUI=(()=>{
   drawMap();
   setScreenLabel();
   frameTable(codes[0]);
+  // Leitor de tela: anuncia a mesa encontrada e quem está nela.
+  const who=[...new Set(codes.flatMap(peopleAt).map(a=>a.name))];
+  $("map-live").textContent="Mesa "+mapTable+" localizada"+(who.length?": "+who.join(", ")+".":", sem artista no catálogo.");
+  if(mapList)drawMapList();
   if(smallLayout.matches)$("map-info").focus({preventScroll:true});
   return true;
  }
@@ -670,7 +737,7 @@ const FairUI=(()=>{
   return groups;
  }
  function stops(){
-  const box=$("stops-items");box.replaceChildren();
+  const box=$("stops-items");box.replaceChildren();$("stops-suggestions").replaceChildren();
   const pinned=list(),active=activeItems(pinned);
   $("export-stops").hidden=!pinned.length;
   $("share-stops").hidden=!active.length;
@@ -678,9 +745,130 @@ const FairUI=(()=>{
   add(box,changesBanner(),visitProgress(),PocketUI.total(),PocketUI.alerts(active));
   const changed=changedIds();
   if(!pinned.length){add(box,text("p","Nenhuma parada salva ainda. Toque em Salvar numa obra, artista ou sessão para guardá-la aqui.","empty"),navLink("Buscar obras e artistas","#busca-feira"));return}
+  add(box,summaryCard(active));
   for(const [zone,items] of groupStops(pinned)){
    const sec=text("section",undefined,"stop-group");add(sec,text("h4",zone,"stop-group-title"),...items.map(item=>describeStop(item,changed)));add(box,sec)
   }
+  $("stops-suggestions").replaceChildren(...[suggestionBox(active)].filter(Boolean));
+ }
+ // Sugestões a partir das paradas: coautoria, editora e gênero do catálogo, mais perto das mesas salvas primeiro.
+ // Calculadas aqui; não dizem nada sobre venda ou lançamento.
+ const weakPublisher=s=>!s||/independente|catarse|apoia\.se|autoral/i.test(s);
+ function suggestions(items,max=5){
+  if(!data?.people)return [];
+  const seeds=new Map();
+  const seedOf=(person,via)=>{if(person&&!seeds.has(person.name))seeds.set(person.name,{person,via});};
+  for(const item of items){
+   if(item.id.startsWith("artista:"))seedOf(data.people.find(p=>Fair.personId(p)===Editions.id(item.id)),item.title);
+   else if(item.id.startsWith("obra:")){
+    const id=Editions.id(item.id);
+    for(const p of data.people)if(p.works.some(w=>Editions.id(Fair.workId(w))===id))seedOf(p,item.title);
+   }
+  }
+  if(!seeds.size)return [];
+  const savedIds=new Set(list().map(item=>Editions.id(item.id)));
+  const workIds=p=>new Set(p.works.map(w=>Editions.id(Fair.workId(w))));
+  const seedTables=Pocket.destinations(savedTables()).map(label=>Fair.tables(label)[0]);
+  const distance=p=>{const code=Fair.tables(p.table)[0];if(!code||!seedTables.length)return Infinity;return Math.min(...seedTables.map(t=>Pocket.leg(t,code).length));};
+  const out=[];
+  for(const p of data.people){
+   if(!p.table||seeds.has(p.name)||savedIds.has(Fair.personId(p)))continue;
+   let best=null;
+   const consider=(score,reason)=>{if(!best||score>best.score)best={score,reason};};
+   const mine=workIds(p);
+   for(const {person:seed} of seeds.values()){
+    const shared=seed.works.find(w=>mine.has(Editions.id(Fair.workId(w))));
+    if(shared){consider(5,"Coautoria com "+seed.name+" em "+shared.title);continue;}
+    const publisher=p.works.map(w=>w.publisher).find(pub=>!weakPublisher(pub)&&seed.works.some(w=>w.publisher===pub));
+    if(publisher)consider(3,"Mesma editora de "+seed.name+": "+publisher);
+    const genres=new Set(seed.works.flatMap(genresOf));
+    const genre=p.works.flatMap(genresOf).find(g=>genres.has(g));
+    if(genre)consider(1+p.works.flatMap(genresOf).filter(g=>genres.has(g)).length/10,"Mesmo gênero de "+seed.name+": "+genre);
+   }
+   if(best)out.push({person:p,...best,distance:distance(p)});
+  }
+  return out.sort((a,b)=>b.score-a.score||a.distance-b.distance||a.person.name.localeCompare(b.person.name,"pt-BR")).slice(0,max);
+ }
+ function suggestionBox(items){
+  const found=suggestions(items);
+  if(!found.length)return null;
+  const box=text("section",undefined,"suggestions");box.setAttribute("aria-labelledby","suggestions-title");
+  const h=text("h4","Você também pode gostar");h.id="suggestions-title";
+  add(box,h,text("p","A partir das suas paradas, pelo catálogo: coautoria, editora ou gênero. Venda na feira não confirmada.","subtle"));
+  for(const {person,reason} of found){
+   const card=text("article",undefined,"suggestion");
+   add(card,text("div","Artista","event-time"),text("h4",person.name),text("p",reason,"suggestion-reason"));
+   const work=person.works[0];if(work)add(card,text("p",work.title,"subtle"));
+   const row=text("div",undefined,"visit-row");add(row,tableBtn(person.table),saveBtn(itemPerson(person)));add(card,row);
+   add(box,card);
+  }
+  return box;
+ }
+ // Minha CCXP26: um resumo para guardar ou mostrar, a partir do último dia. A imagem nasce no aparelho.
+ const summaryFrom="2026-12-06";
+ function summaryStats(items){
+  const sessions=items.filter(item=>item.id.startsWith("evento:"));
+  const spend=PocketUI.spending();
+  return {tables:Object.keys(visits).filter(isTableCode).length,sessions:sessions.filter(stopVisited).length||sessions.length,sessionsVisited:sessions.some(stopVisited),bought:spend.count,spend};
+ }
+ const sessionLabel=stats=>stats.sessions+(stats.sessions===1?" sessão":" sessões")+(stats.sessionsVisited?" com Fui":stats.sessions===1?" salva":" salvas");
+ function summaryCard(items){
+  if(Fair.spDay()<summaryFrom)return null;
+  const stats=summaryStats(items);
+  if(!stats.tables&&!stats.sessions&&!stats.bought)return null;
+  const box=text("section",undefined,"summary-card");box.setAttribute("aria-labelledby","summary-title");
+  const h=text("h4","Minha CCXP26");h.id="summary-title";
+  const ul=text("ul",undefined,"summary-stats");
+  add(ul,text("li",stats.tables+(stats.tables===1?" mesa visitada":" mesas visitadas")),
+   text("li",sessionLabel(stats)),
+   text("li",stats.bought+(stats.bought===1?" obra comprada":" obras compradas")));
+  const spendLabel=text("label",undefined,"check");const spend=text("input");spend.type="checkbox";spend.id="summary-spend";
+  add(spendLabel,spend,text("span"," Mostrar o total gasto ("+stats.spend.label+")"));
+  const make=text("button","Gerar imagem para compartilhar","summary-make");make.type="button";
+  const out=text("div",undefined,"summary-out");out.setAttribute("role","status");
+  make.addEventListener("click",()=>summaryImage(stats,spend.checked,out));
+  add(box,h,ul,stats.bought?spendLabel:null,make,out);
+  return box;
+ }
+ function summaryImage(stats,withSpend,out){
+  const canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1920;
+  const g=canvas.getContext?.("2d");
+  out.replaceChildren();
+  if(!g){add(out,text("p","Este navegador não gera a imagem. A lista acima continua valendo.","subtle"));return;}
+  const ink="#211830",paper="#fff7df",lime="#ffe569",pink="#f9cfef",sky="#7dc9ef",face='"Arial Black","Helvetica Neue",Arial,sans-serif';
+  g.fillStyle=paper;g.fillRect(0,0,1080,1920);
+  g.fillStyle="rgba(33,24,48,.14)";for(let y=0;y<1920;y+=18)for(let x=(y/18%2)*9;x<1080;x+=18){g.beginPath();g.arc(x,y,2.2,0,7);g.fill();}
+  const panel=(x,y,w,h,fill)=>{g.fillStyle=ink;g.fillRect(x+14,y+14,w,h);g.fillStyle=fill;g.fillRect(x,y,w,h);g.lineWidth=8;g.strokeStyle=ink;g.strokeRect(x,y,w,h);};
+  panel(70,90,940,330,lime);
+  g.fillStyle=ink;g.font="italic 900 112px "+face;g.fillText("MINHA",110,230);g.fillText("CCXP26",110,360);
+  const rows=[[stats.tables,stats.tables===1?"mesa visitada":"mesas visitadas",pink],[stats.sessions,sessionLabel(stats).replace(/^\d+ /,""),sky],[stats.bought,stats.bought===1?"obra comprada":"obras compradas",lime]].filter(([n])=>n>0);
+  if(withSpend&&stats.bought)rows.push([stats.spend.label,"gastos na feira",pink]);
+  rows.forEach(([value,label,fill],i)=>{
+   const y=500+i*290;panel(70,y,940,240,fill);
+   g.fillStyle=ink;g.font="900 "+(typeof value==="number"?120:96)+"px "+face;g.fillText(String(value),110,y+140);
+   g.font="700 52px Arial,sans-serif";g.fillText(label,110,y+210);
+  });
+  g.fillStyle=ink;g.fillRect(0,1760,1080,160);g.fillStyle=lime;g.font="900 46px "+face;g.fillText("estante26.vercel.app",70,1850);
+  g.font="600 30px Arial,sans-serif";g.fillStyle=paper;g.fillText("Guia de quadrinhos da CCXP26 · feito no meu aparelho",70,1895);
+  if(typeof Uso!=="undefined")Uso.acao("resumo-imagem");
+  canvas.toBlob(blob=>{
+   if(!blob){add(out,text("p","Não deu para gerar a imagem neste navegador.","subtle"));return;}
+   const url=URL.createObjectURL(blob),file=new File([blob],"minha-ccxp26.png",{type:"image/png"});
+   const img=text("img");img.src=url;img.alt="Minha CCXP26: "+stats.tables+" mesas visitadas, "+stats.sessions+" sessões, "+stats.bought+" obras compradas"+(withSpend&&stats.bought?", "+stats.spend.label+" gastos":"")+".";img.className="summary-preview";
+   const row=text("div",undefined,"visit-row");
+   if(navigator.canShare?.({files:[file]})){
+    const share=text("button","Compartilhar imagem");share.type="button";
+    share.addEventListener("click",()=>navigator.share({files:[file],title:"Minha CCXP26"}).catch(()=>{}));add(row,share);
+   }
+   const a=text("a","Salvar imagem");a.href=url;a.download="minha-ccxp26.png";a.className="table-link";add(row,a);
+   add(out,img,row);
+  },"image/png");
+ }
+ // Primeiro uso: três caminhos, até a primeira parada salva.
+ const firstKey="estante26-primeiro-uso";
+ function firstUse(){
+  let dismissed=false;try{dismissed=localStorage.getItem(firstKey)==="1";}catch{}
+  $("first-use").hidden=dismissed||screen!=="hoje"||list().length>0||$("feira").hidden;
  }
  function visitProgress(){
   const goal=Pocket.destinations(savedTables());
@@ -800,6 +988,7 @@ const FairUI=(()=>{
   }
   if(screen==="paradas"){stops();redrawOffline();}
   if(screen==="lista")sharedList();
+  firstUse();
   setScreenLabel();
   updateSaveButtons();
   if(mode&&!initial)$("feira").scrollIntoView({block:"start"});
@@ -1019,6 +1208,17 @@ const FairUI=(()=>{
  $("offline-promo-close").addEventListener("click",()=>{promoDismissed=true;try{localStorage.setItem(promoKey,"1");}catch{}redrawPromo();});
  $("export-stops").addEventListener("click",exportStops);
  $("share-stops").addEventListener("click",shareStops);
+ $("map-list-toggle").addEventListener("click",()=>{mapList=!mapList;drawMapList();if(typeof Uso!=="undefined"&&mapList)Uso.acao("mapa-lista");});
+ for(const b of document.querySelectorAll("#first-use [data-path]"))b.addEventListener("click",()=>{
+  const path=b.dataset.path;
+  if(typeof Uso!=="undefined")Uso.acao("primeiro-uso-"+path);
+  if(path==="autografos"){location.hash="autografos";return;}
+  location.hash="busca-feira";
+  setTab(path==="lancamentos"?"launch":"person");
+  // A busca muda de lugar na troca de tela; o foco vem depois disso.
+  if(path==="artista")setTimeout(()=>$("query").focus(),0);
+ });
+ $("first-use-close").addEventListener("click",()=>{try{localStorage.setItem(firstKey,"1");}catch{}$("first-use").hidden=true;});
  $("calendar-stops").addEventListener("click",calendarStops);
  $("data-update-reload").addEventListener("click",()=>location.reload());
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)recheck();});
