@@ -24,8 +24,13 @@
       "who": "Rafael Grampá",
       "work": "Batman: A Gárgula de Gotham – Edição de Luxo",
       "place": "Estande Panini · nº 80 na planta geral",
-      "access": "Pulseira para os 50 primeiros compradores da HQ no estande neste dia. Apresente a nota fiscal na saída do estande.",
-      "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/"
+      "access": "Pegue a pulseira no estande Panini (nº 80). Ela é destinada aos 50 primeiros compradores deste título no sábado, 5/12. Apresente a nota fiscal na saída do estande. Vá ao autógrafo às 13h, no estande Panini, nº 80.",
+      "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
+      "accessKind": "pulseira",
+      "accessSteps": [
+        "Pegue a pulseira no estande Panini (nº 80). Ela é destinada aos 50 primeiros compradores deste título no sábado, 5/12. Apresente a nota fiscal na saída do estande.",
+        "Vá ao autógrafo às 13h, no estande Panini, nº 80."
+      ]
     },
     {
       "id": "heroisdc",
@@ -35,8 +40,13 @@
       "who": "Greg Tocchini e equipe brasileira",
       "work": "Heróis DC: Do Brasil para o Mundo",
       "place": "Artists’ Valley · mesa não informada",
-      "access": "Pulseira para os 50 primeiros compradores do título no estande Panini no sábado. Apresente a nota fiscal na saída do estande.",
-      "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/"
+      "access": "Pegue a pulseira no estande Panini (nº 80). Ela é destinada aos 50 primeiros compradores deste título no sábado, 5/12. Apresente a nota fiscal na saída do estande. Vá ao autógrafo às 18h, no Artists’ Valley. A mesa ainda não foi informada.",
+      "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
+      "accessKind": "pulseira",
+      "accessSteps": [
+        "Pegue a pulseira no estande Panini (nº 80). Ela é destinada aos 50 primeiros compradores deste título no sábado, 5/12. Apresente a nota fiscal na saída do estande.",
+        "Vá ao autógrafo às 18h, no Artists’ Valley. A mesa ainda não foi informada."
+      ]
     },
     {
       "id": "matere",
@@ -46,8 +56,13 @@
       "who": "Marcelo Matere",
       "work": "Transformers 03 (Universo Energon 10): capa variante",
       "place": "Estande Panini · nº 80 na planta geral",
-      "access": "Pulseira para os 50 primeiros compradores do título no estande neste dia. Apresente a nota fiscal na saída do estande.",
-      "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/"
+      "access": "Pegue a pulseira no estande Panini (nº 80). Ela é destinada aos 50 primeiros compradores deste título no domingo, 6/12. Apresente a nota fiscal na saída do estande. Vá ao autógrafo às 15h, no estande Panini, nº 80.",
+      "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
+      "accessKind": "pulseira",
+      "accessSteps": [
+        "Pegue a pulseira no estande Panini (nº 80). Ela é destinada aos 50 primeiros compradores deste título no domingo, 6/12. Apresente a nota fiscal na saída do estande.",
+        "Vá ao autógrafo às 15h, no estande Panini, nº 80."
+      ]
     },
     {
       "id": "picolo",
@@ -57,8 +72,13 @@
       "who": "Gabriel Picolo",
       "work": "Jovens Titãs: Unidos",
       "place": "Estande Panini · nº 80 na planta geral",
-      "access": "Pulseira para os 50 primeiros compradores da HQ no estande neste dia. Apresente a nota fiscal na saída do estande.",
-      "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/"
+      "access": "Pegue a pulseira no estande Panini (nº 80). Ela é destinada aos 50 primeiros compradores deste título no domingo, 6/12. Apresente a nota fiscal na saída do estande. Vá ao autógrafo às 17h30, no estande Panini, nº 80.",
+      "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
+      "accessKind": "pulseira",
+      "accessSteps": [
+        "Pegue a pulseira no estande Panini (nº 80). Ela é destinada aos 50 primeiros compradores deste título no domingo, 6/12. Apresente a nota fiscal na saída do estande.",
+        "Vá ao autógrafo às 17h30, no estande Panini, nº 80."
+      ]
     },
     {
       "id": "universopanini",
@@ -79,8 +99,13 @@
       "who": "Thiago Fernandes",
       "work": "Box Turma da Mônica Jovem com Tarot",
       "place": "Estande Panini · nº 80 na planta geral",
-      "access": "Distribuição de 30 pulseiras; horário de distribuição não informado na fonte.",
-      "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/"
+      "access": "Consulte o estande Panini sobre a distribuição das 30 pulseiras. O horário de retirada ainda não foi divulgado. A atividade acontece na sexta-feira, 4/12, às 15h, no estande Panini (nº 80).",
+      "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
+      "accessKind": "pulseira",
+      "accessSteps": [
+        "Consulte o estande Panini sobre a distribuição das 30 pulseiras. O horário de retirada ainda não foi divulgado.",
+        "A atividade acontece na sexta-feira, 4/12, às 15h, no estande Panini (nº 80)."
+      ]
     },
     {
       "id": "spohr",
@@ -244,9 +269,11 @@
       "who": "Bruno Büll, Edu Souza, Marcio Abreu, Cris Bolson",
       "work": "Sessão anunciada até 13h",
       "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
-      "access": "Fila por ordem de chegada. Não garante autógrafo individual. O primeiro bloco começa antes da abertura geral.",
+      "access": "O início coincide com a entrada antecipada do Epic Pass. Com ingresso de entrada geral, os portões abrem às 12h. Fila por ordem de chegada. O encontro não garante autógrafo individual.",
       "source": "https://ccxp.com.br/experiencias/",
-      "end": "13:00"
+      "end": "13:00",
+      "accessKind": "entrada-antecipada",
+      "gateSource": "https://ccxp.com.br/"
     },
     {
       "id": "chi-03-1",
@@ -292,9 +319,11 @@
       "who": "Magenta King, Jonas Trindade, Mauro Fodra, Rapha Lobosco",
       "work": "Sessão anunciada até 13h",
       "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
-      "access": "Fila por ordem de chegada. Não garante autógrafo individual. O primeiro bloco começa antes da abertura geral.",
+      "access": "O início coincide com a entrada antecipada do Epic Pass. Com ingresso de entrada geral, os portões abrem às 12h. Fila por ordem de chegada. O encontro não garante autógrafo individual.",
       "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara",
-      "end": "13:00"
+      "end": "13:00",
+      "accessKind": "entrada-antecipada",
+      "gateSource": "https://ccxp.com.br/"
     },
     {
       "id": "chi-04-1",
@@ -340,9 +369,11 @@
       "who": "Rafael Loureiro, Manny Clark, Ovelha, Jonas Trindade",
       "work": "Sessão anunciada até 12h",
       "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
-      "access": "Fila por ordem de chegada. Não garante autógrafo individual. O primeiro bloco começa antes da abertura geral.",
+      "access": "O início coincide com a entrada antecipada do Epic Pass. Com ingresso de entrada geral, os portões abrem às 11h. Fila por ordem de chegada. O encontro não garante autógrafo individual.",
       "source": "https://ccxp.com.br/experiencias/",
-      "end": "12:00"
+      "end": "12:00",
+      "accessKind": "entrada-antecipada",
+      "gateSource": "https://ccxp.com.br/"
     },
     {
       "id": "chi-05-1",
@@ -400,9 +431,11 @@
       "who": "Bruno Büll, Marcio Abreu, Edu Souza, Cris Bolson",
       "work": "Sessão anunciada até 12h",
       "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
-      "access": "Fila por ordem de chegada. Não garante autógrafo individual. O primeiro bloco começa antes da abertura geral.",
+      "access": "O início coincide com a entrada antecipada do Epic Pass. Com ingresso de entrada geral, os portões abrem às 11h. Fila por ordem de chegada. O encontro não garante autógrafo individual.",
       "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara",
-      "end": "12:00"
+      "end": "12:00",
+      "accessKind": "entrada-antecipada",
+      "gateSource": "https://ccxp.com.br/"
     },
     {
       "id": "chi-06-1",
@@ -451,6 +484,18 @@
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
       "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara",
       "end": "20:00"
+    },
+    {
+      "id": "spohr-04",
+      "date": "2026-12-04",
+      "time": "15:00",
+      "kind": "Autógrafos",
+      "who": "Eduardo Spohr e Róger Goulart",
+      "work": "",
+      "place": "Forge Geek · Magic Market",
+      "access": "A regra da fila ainda não foi informada.",
+      "source": "https://www.catarse.com.br/posts/eduardo-spohr-na-ccxp-2026-03-e-04-de-dezembro?from=profile_list",
+      "fromTime": true
     }
   ],
   "locations": {
@@ -539,9 +584,10 @@
     "Minski: Rolê no shopping": [
       {
         "place": "Artists’ Valley · M09-10",
-        "status": "Presença do título anunciada pelo autor",
-        "source": "https://talessak.com/news/2026/8/2/ccxp-2026",
-        "table": "M09-10"
+        "status": "Talessak incluiu esta HQ na lista de sua mesa para a CCXP26.",
+        "source": "https://www.talessak.com/news/2026/8/2/ccxp-2026",
+        "table": "M09-10",
+        "checkedOn": "2 dez 2026"
       }
     ],
     "A Revolução Felino-Brasileira": [
@@ -787,10 +833,36 @@
     ],
     "Mirabelem: Escolha": [
       {
-        "place": "CCXP",
-        "status": "Retirada da edição física anunciada para apoiadores",
+        "place": "CCXP26 · retirada de recompensa",
+        "status": "A retirada é para quem escolheu essa modalidade na campanha. Ponto de retirada a confirmar.",
         "source": "https://www.catarse.com.br/cdm_escolha",
-        "pickup": true
+        "pickup": true,
+        "checkedOn": "2 dez 2026"
+      }
+    ],
+    "Contos da Noite: Lendas da América Latina": [
+      {
+        "place": "CCXP · retirada de pedido da Bebel Books",
+        "status": "Ao comprar na loja da editora, selecione “a retirar” e escreva nos comentários que vai buscar na CCXP. Ponto de retirada a confirmar.",
+        "source": "https://bebelbooks.com.br/produtos/contosdanoite/",
+        "pickup": true,
+        "checkedOn": "2 dez 2026"
+      }
+    ],
+    "Macanudo vol. 12": [
+      {
+        "place": "Artists’ Valley",
+        "status": "Lançamento anunciado no Artists’ Valley. Ponto de venda a confirmar.",
+        "source": "https://www.terra.com.br/diversao/liniers-confirmado-na-ccxp-2026-lanca-dois-livros-no-brasil-e-sera-tema-de-mostra-em-sp,abcdf1ad3b0b04cf54b2bdf6fa114102ozoxo4fz.html",
+        "checkedOn": "2 dez 2026"
+      }
+    ],
+    "Minski: Piscou! Sonhou!": [
+      {
+        "place": "CCXP26",
+        "status": "Lançamento anunciado por Talessak para a feira. Ponto de venda a confirmar.",
+        "source": "https://www.talessak.com/news/2026/10/17/10-anos-de-minski",
+        "checkedOn": "2 dez 2026"
       }
     ]
   },
@@ -971,7 +1043,7 @@
             "table": "B37",
             "name": "Erica Linhares",
             "why": "Heterocromia mistura bruxaria e segredos numa ilha.",
-            "source": "https://new.ccxp.com.br/lineup-av/275578922/erica-linhares/"
+            "source": "https://ccxp.com.br/lineup-av/275578922/erica-linhares/"
           },
           {
             "table": "D25",
@@ -1039,6 +1111,8 @@
     "commissions": [
       {
         "artist": "Marcelo Matere",
+        "statusLabel": "Retirada de encomendas antecipadas",
+        "checkedAt": "1 dez 2026",
         "service": "Encomendas de desenho pela lista antecipada",
         "access": "O artista anunciou retirada presencial de 3 a 6/12. Atendimento pela Camargo Comic Art. Ponto exato e data-limite não divulgados.",
         "table": "",
@@ -1046,6 +1120,8 @@
       },
       {
         "artist": "Andrei Bressan",
+        "statusLabel": "Lista presencial por ordem de chegada",
+        "checkedAt": "1 dez 2026",
         "service": "Encomendas de desenho",
         "access": "Lista presencial anunciada para abrir no primeiro dia, após a abertura ao público geral. Ordem de chegada, sujeita a vagas.",
         "table": "K09-10",
@@ -1053,6 +1129,8 @@
       },
       {
         "artist": "Márcio Menyz",
+        "statusLabel": "Atendimento por ordem de chegada",
+        "checkedAt": "1 dez 2026",
         "service": "Encomendas de cor",
         "access": "Recebe por ordem de chegada após a abertura geral. Capacidade limitada.",
         "table": "L07-08",
@@ -1060,6 +1138,8 @@
       },
       {
         "artist": "Frank Martin",
+        "statusLabel": "Atendimento por ordem de chegada",
+        "checkedAt": "1 dez 2026",
         "service": "Cor para head sketches, capas em branco e peças A5",
         "access": "Atendimento presencial por ordem de chegada após a abertura geral. Não confundir o preço de assinatura com encomenda de cor.",
         "table": "C05-06",
@@ -1067,6 +1147,8 @@
       },
       {
         "artist": "Paolo Mottura",
+        "statusLabel": "Retirada de pedidos anteriores",
+        "checkedAt": "1 dez 2026",
         "service": "Encomendas anunciadas pela agência",
         "access": "Retirada no evento de 3 a 6/12 ou envio. Modalidades marcadas como indisponíveis na consulta; exemplo útil só para quem já encomendou.",
         "table": "J39-40",
@@ -1075,6 +1157,8 @@
       },
       {
         "artist": "Daniel HDR",
+        "statusLabel": "Lista antecipada encerrada. Consulte a mesa",
+        "checkedAt": "1 dez 2026",
         "service": "Encomendas de desenho",
         "access": "A lista antecipada encerrou por lotação. O artista orientou novos pedidos presencialmente na mesa; disponibilidade no dia não confirmada.",
         "table": "K01-02",
@@ -1082,6 +1166,8 @@
       },
       {
         "artist": "Ren Spiller",
+        "statusLabel": "Condições de retirada a confirmar",
+        "checkedAt": "1 dez 2026",
         "service": "Encomendas de cor e remarques coloridos",
         "access": "Serviço anunciado pela agência. Mesa e condições de retirada não localizadas.",
         "source": "https://echoesofnarratives.substack.com/p/os-ultimos-2-meses-de-2026"
@@ -1150,11 +1236,18 @@
       "detail": "Edição brasileira do mangá de Inio Asano. O distribuidor indica lançamento comercial em 17/12; o anúncio para a feira é separado.",
       "stage": "Edição brasileira anunciada"
     },
-    "Contos da Noite: Lendas da América Latina": {},
+    "Contos da Noite: Lendas da América Latina": {
+      "origin": "int",
+      "kind": "adaptacao",
+      "state": "anunciada",
+      "detail": "Liniers reconta três lendas latino-americanas em quadrinhos. Primeira edição da Bebel Books, com envios anunciados para dezembro.",
+      "source": "https://bebelbooks.com.br/produtos/contosdanoite/"
+    },
     "Macanudo vol. 12": {
       "origin": "int",
       "kind": "coletanea",
-      "detail": "Encadernado de tiras de Liniers na edição da Zarabatana."
+      "detail": "Décimo segundo volume das tiras de Liniers na edição brasileira da Zarabatana.",
+      "source": "https://www.zarabatana.com.br/macanudo-12"
     },
     "Tudo O Que Eu Fiz Sozinho, Eu Fiz Errado: nova edição": {
       "origin": "br",
@@ -1178,7 +1271,7 @@
       "kind": "historia",
       "state": "anunciada",
       "stage": "Edição anunciada",
-      "detail": "Novo volume da série. A campanha prevê retirada da edição física para apoiadores na CCXP26.",
+      "detail": "Terceiro volume de Crônicas de Mirabelem. A história de Sang pode ser lida de forma independente.",
       "source": "https://www.catarse.com.br/cdm_escolha"
     },
     "São Paulo dos Mortos vol. 6": {
@@ -1200,14 +1293,16 @@
     "Minski: Rolê no shopping": {
       "origin": "br",
       "kind": "historia",
-      "state": "anunciada",
-      "detail": "Nome listado pela autora no anúncio da feira. Não está confirmado se corresponde a Minski: Piscou! Sonhou!."
+      "state": "publicada",
+      "detail": "A Livraria da Vila anunciou uma sessão deste título em julho de 2018. A autora voltou a incluí-lo na programação da sua mesa em 2026.",
+      "source": "https://blog.livrariadavila.com.br/event/minski-um-role-no-shopping/"
     },
     "Minski: Piscou! Sonhou!": {
       "origin": "br",
       "kind": "historia",
       "state": "anunciada",
-      "detail": "Talessak anunciou aventuras novas de Minski na campanha de aniversário."
+      "detail": "HQ dos dez anos de Minski, com aventuras inéditas. A recompensa “Trilogia do Bolo” lista este livro e Um rolê no shopping em separado.",
+      "source": "https://www.catarse.com.br/minski-piscou"
     },
     "Jessica Jones: Alias #1": {
       "origin": "int",
@@ -1221,7 +1316,7 @@
       "origin": "br",
       "kind": "historia",
       "detail": "Novo título anunciado por Hyamara Ilustrações em colaboração com JururuArt. Não atribuímos à obra a editora mencionada para outro livro no perfil.",
-      "source": "https://new.ccxp.com.br/lineup-av/275578914/hyamara-ilustracoes/"
+      "source": "https://ccxp.com.br/lineup-av/275578914/hyamara-ilustracoes/"
     },
     "Espalhando sementes": {
       "state": "anunciada",
@@ -1261,7 +1356,8 @@
       "kind": "historia",
       "state": "anunciada",
       "stage": "Em pré-venda",
-      "detail": "HQ nacional de Felipe Pan e Akíla Gabriel, anunciada pela Taverna do Rei."
+      "detail": "Um ex-astro de tokusatsu volta à ação depois de passar anos longe da TV.",
+      "source": "https://editora.tavernadorei.com.br/product/pre-venda-metal-hero/"
     },
     "Através de Três Olhos": {
       "origin": "br",
@@ -1275,7 +1371,7 @@
       "kind": "adaptacao",
       "detail": "É a primeira adaptação literária em quadrinhos de Thiago Souto. Não confundir com a adaptação de Jiro Takahashi e Eloar Guazzelli.",
       "state": "anunciada",
-      "source": "https://new.ccxp.com.br/lineup-av/275579113/thiago-souto/"
+      "source": "https://ccxp.com.br/lineup-av/275579113/thiago-souto/"
     },
     "E Então Me Descobri": {
       "origin": "br",
@@ -3209,5 +3305,9 @@
       "handle": "priscilla_petraites",
       "source": "https://tjacomics.medium.com/under-the-hood-of-chariot-the-art-of-priscilla-petraites-1c2dc62f9f1f"
     }
+  },
+  "review": {
+    "date": "2 de dezembro de 2026",
+    "scope": "Revisão parcial das sessões, das orientações de retirada e das fontes de algumas edições."
   }
 }

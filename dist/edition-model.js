@@ -20,6 +20,17 @@ const Editions=(()=>{
   }
   return {...r,state,kind,originLabel:origins[r.origin]||"",typeLabel:types[kind]||"",stage:r.stage||override||labels[state]};
  }
- return {types,labels,origins,profile};
+ function creditNote(w){
+  const note=(w.note||"").trim();
+  const match=/^(Roteiro e arte|Desenho e arte-final|Corroteiro e ilustração|Edição e desenho|Arte interna|Arte-final|Roteiro|Arte|Cores|Cor|Desenho|Ilustração|Texto)\.(?:\s+|$)/i.exec(note);
+  return {role:w.role||(match?match[1].toLocaleLowerCase("pt-BR"):""),note:match?note.slice(match[0].length):note};
+ }
+ function priceLabel(raw){
+  if(!raw)return "";
+  // Retain dates, currency, bundles, discounts and edition-specific prices from the source.
+  const clean=raw.replace(/\s*[;,]\s*não (?:é |é o )?(?:preço (?:de feira|da CCXP26)|da feira|na feira)(?=\)|$)/gi,"").replace(/\s*\(fonte consultada\)/gi,"").trim();
+  return "Preço de referência · "+clean;
+ }
+ return {types,labels,origins,profile,creditNote,priceLabel};
 })();
 if(typeof module!=="undefined")module.exports=Editions;

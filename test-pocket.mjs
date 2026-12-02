@@ -14,6 +14,18 @@ assert.ok(!h.exact&&h.length<=h.baseline);
 assert.equal(new Set(h.stops).size,h.stops.length);
 assert.ok(!h.stops.includes('N08')&&!h.stops.includes('B00'));
 assert.deepEqual(Pocket.plan('A25',['A25']).stops,[]);
+// Preserve an old browser's single-table selections, and keep a shared table as one visit.
+const legacy={start:'entrada',choices:['N08','B39','N08'],optimized:true};
+assert.deepEqual(Pocket.restoreRoute(legacy).choices,['N08','B39']);
+assert.deepEqual(Pocket.restoreRoute(legacy).result.stops,Pocket.plan('entrada',['N08','B39']).stops);
+const shared={start:'entrada',choices:['M09','M09-10','M10','B39'],optimized:true};
+const restored=Pocket.restoreRoute(JSON.parse(JSON.stringify(shared)));
+assert.deepEqual(restored.choices,['M09-10','B39']);
+assert.deepEqual(new Set(restored.result.stops),new Set(['M09','B39']));
+assert.deepEqual(Pocket.plan('M10',restored.choices).stops,['B39']);
+assert.deepEqual(Pocket.destinations(['c00','M09-N10','B09-03',' N8 ','C07-10']),['N08']);
+assert.deepEqual(Pocket.restoreRoute({start:'U01',choices:[],optimized:true}),{choices:[],start:'entrada',result:null});
+assert.equal(Pocket.restoreRoute({...shared,optimized:false}).result,null);
 assert.equal(Pocket.cents('1.234,56'),123456);
 assert.equal(Pocket.cents('49,90'),4990);
 assert.equal(Pocket.cents(''),null);

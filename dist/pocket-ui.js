@@ -4,45 +4,77 @@ const PocketUI=(()=>{
  const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
  const pathKey="estante26-rota-v1",bookKey="estante26-compras-v1";
  const startField=$("route-start"),routeField=$("route-table");
- const prior=load(pathKey)||{};
- let choices=[...new Set(Array.isArray(prior.choices)?prior.choices:[])].filter(x=>Fair.pos[x]);
- let start=Pocket.xy(prior.start)?prior.start:Pocket.entrance;
- let result=prior.optimized&&choices.some(x=>x!==start)?Pocket.plan(start,choices):null, purchases=load(bookKey)||{}, deck={}, lens="descobrir";
+ let {choices,start,result}=Pocket.restoreRoute(load(pathKey));
+ let purchases=load(bookKey)||{},deck={},lens="descobrir",routeStored=true;
  const BR=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
  startField.value=start===Pocket.entrance?"Entrada":start;
  function elButton(label,fn){const b=text("button",label);b.type="button";b.addEventListener("click",fn);return b}
  function internal(label,route){const a=text("a",label);a.href="#"+route;return a}
  function mesa(code){return internal("Mesa "+code,"mapa="+encodeURIComponent(code))}
- function writeRoute(){save(pathKey,{start,choices,optimized:Boolean(result)});}
- const notice=t=>$("route-notice").textContent=t;
- function touchRoute(next){result=null;choices=[...new Set(next)];writeRoute();renderRoute();if(["mapa","rota"].includes(lens))FairUI.redrawMap();}
- function routeAdd(v){const codes=Fair.tables(v);if(!codes.length){notice("Não encontrei esse código. Use, por exemplo, N08.");return;}
-  if(codes.every(k=>choices.includes(k))){notice("Essa mesa já está na rota.");return;}
-  touchRoute([...choices,...codes]);notice(codes.length===1?"Mesa "+codes[0]+" adicionada.":"Mesas "+codes.join(" e ")+" adicionadas.");
+ function writeRoute(){routeStored=save(pathKey,{start,choices,optimized:Boolean(result)});}
+ const notice=t=>$("route-notice").textContent=t+(routeStored?"":" O navegador só manteve a rota nesta visita.");
+ function touchRoute(next){
+  result=null;choices=Pocket.destinations(next);writeRoute();renderRoute();
+  if(["mapa","rota"].includes(lens))FairUI.redrawMap();
+ }
+ function routeAdd(v){
+  const [label]=Pocket.destinations([v]);
+  if(!label){notice("Mesa não encontrada. Use um código como N08 ou M09-10.");return false;}
+  const updated=Pocket.destinations([...choices,label]);
+  if(updated.join()===choices.join()){notice("Essa mesa já está na rota.");return false;}
+  touchRoute(updated);notice("Mesa "+label+" adicionada à rota.");return true;
  }
  function buildRoute(){
-  const raw=startField.value.trim(), codes=Fair.tables(raw);
-  if(raw&&norm(raw)!=="entrada"&&codes.length!==1){notice("Digite “Entrada” ou o código de uma única mesa para começar.");startField.focus();return;}
+  const raw=startField.value.trim(),codes=Pocket.destinations([raw]);
+  if(raw&&norm(raw)!=="entrada"&&(codes.length!==1||!Fair.pos[codes[0]])){notice("Digite Entrada ou uma única mesa, como N08, para começar.");startField.focus();return;}
   start=codes[0]||Pocket.entrance;
-  if(!choices.some(x=>x!==start)){notice("Adicione pelo menos uma mesa diferente da partida.");return;}
-  result=Pocket.plan(start,choices);writeRoute();renderRoute();FairUI.redrawMap();
-  const gain=result.baseline>0?Math.round((1-result.length/result.baseline)*100):0;
-  notice(gain>0?"Distância estimada "+gain+"% menor que na ordem em que você adicionou as mesas.":"A ordem sugerida já é tão curta quanto a seleção original.");
+  result=Pocket.plan(start,choices);
+  if(!result.stops.length){result=null;writeRoute();renderRoute();FairUI.redrawMap();notice("Adicione pelo menos uma mesa diferente da partida.");return;}
+  writeRoute();renderRoute();FairUI.redrawMap();
+  notice("Rota traçada. Consulte a sequência aqui ou em Minhas paradas.");
+ }
+ function destination(k){
+  const label=choices.find(c=>Fair.tables(c).includes(k))||k;
+  const codes=Fair.tables(label);
+  const artists=(typeof data!=="undefined"&&data?.people||[]).filter(p=>Fair.tables(p.table).some(t=>codes.includes(t))).map(p=>p.name);
+  return {label,artists};
+ }
+ const routeNote="O percurso segue os corredores do esquema. Filas, bloqueios e condições de acesso podem mudar o trajeto no pavilhão.";
+ const departure=()=>result.start===Pocket.entrance?"Entrada do Artists’ Valley":"Mesa "+result.start;
+ function downloadText(name,lines){
+  const url=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ }
+ function exportRoute(){
+  if(!result)return;
+  const lines=result.stops.map((k,i)=>{const {label,artists}=destination(k);return (i+1)+". Mesa "+label+(artists.length?" · "+artists.join(" · "):"");});
+  downloadText("rota-mesas-ccxp26.txt",["ROTA DE MESAS · ESTANTE CCXP26","Partida: "+departure(),"",...lines,"",routeNote]);
+ }
+ function routeList(out,inStops){
+  add(out,text("p","Partida: "+departure(),"event-place"));
+  const ol=text("ol",undefined,"route-order");
+  for(const k of result.stops){
+   const {label,artists}=destination(k),li=text("li");
+   add(li,inStops?mesa(label):elButton("Mesa "+label,()=>FairUI.locateTable(label)),artists.length?text("span",artists.join(" · "),"subtle"):null);add(ol,li);
+  }
+  add(out,ol,text("p",routeNote,"subtle"),elButton("Baixar rota em ordem de visita (.txt)",exportRoute));
  }
  function renderRoute(){
   const area=$("route-selection");area.replaceChildren();
-  for(const k of choices){const b=elButton(k+" ×",()=>touchRoute(choices.filter(x=>x!==k)));b.setAttribute("aria-label","Remover mesa "+k+" da rota");add(area,b);}
-  const out=$("route-result");out.replaceChildren();
-  if(!result)return;
-  add(out,text("p","Partida: "+(result.start===Pocket.entrance?"entrada do Artists’ Valley":"mesa "+result.start),"event-place"));
-  const ol=text("ol",undefined,"route-order");
-  for(const k of result.stops){
-   const li=text("li");
-   const b=elButton("Mesa "+k,()=>FairUI.locateTable(k));
-   const artists=(typeof data!=="undefined"&&data?.people||[]).filter(p=>Fair.tables(p.table).includes(k)).map(p=>p.name);
-   add(li,b,artists.length?text("span",artists.join(" · "),"subtle"):null);add(ol,li);
+  for(const k of choices){
+   const b=elButton(k+" ×",()=>{touchRoute(choices.filter(x=>x!==k));notice("Mesa "+k+" removida da rota.");});
+   b.setAttribute("aria-label","Remover mesa "+k+" da rota");add(area,b);
   }
-  add(out,ol,text("p",result.exact?"Menor trajeto calculado para os corredores do esquema.":"Estimativa otimizada para uma lista longa de mesas.","subtle"));
+  const out=$("route-result");out.replaceChildren();
+  if(result)routeList(out,false);
+ }
+ function routeInStops(){
+  const area=$("stops-route");area.replaceChildren();
+  if(!choices.length)return;
+  add(area,text("h4","Minha rota de mesas"));
+  if(result)routeList(area,true);
+  else add(area,text("p","Mesas escolhidas: "+choices.join(", ")+". Trace a rota para ver a ordem de visita."));
+  add(area,internal(result?"Editar rota":"Traçar rota","rota"));
  }
  function routeAddBtn(t){return elButton("Adicionar à rota",()=>{$("route-box").open=true;routeAdd(t);$("route-box").scrollIntoView({block:"nearest"});});}
  function routeOverlay(svg,shape,top){
@@ -58,17 +90,19 @@ const PocketUI=(()=>{
   }
  }
  function shareButton(kind,id){
+  const group=text("span",undefined,"copy-link");
+  const feedback=text("span",undefined,"copy-feedback");feedback.setAttribute("role","status");
   const b=elButton("Copiar link",async()=>{
    const url=Pocket.url(location.href,kind,id);
-   try{await navigator.clipboard.writeText(url);b.textContent="Link copiado";setTimeout(()=>{b.textContent="Copiar link"},2500);}
+   const privacy="Quem abrir precisa ter acesso à Estante.";
+   try{await navigator.clipboard.writeText(url);feedback.textContent="Link copiado. "+privacy;}
    catch{
-    let group=b.nextElementSibling;
-    if(!group||!group.classList.contains("copy-field")){
-     group=text("label","Copie o link ","copy-field");const f=text("input");f.value=url;f.readOnly=true;group.append(f);b.after(group);
-    }
-    const f=group.querySelector("input");f.focus();f.select();
+    feedback.textContent="Copie o endereço abaixo. "+privacy;
+    let f=group.querySelector("input");
+    if(!f){const label=text("label","Endereço da ficha","copy-field");f=text("input");f.readOnly=true;f.value=url;add(label,f);add(group,label);}
+    f.focus();f.select();
    }
-  });b.className="share-btn";b.title="O site continua privado";return b;
+  });b.className="share-btn";add(group,b,feedback);return group;
  }
  function shared(type,value){
   const box=$("share-item");box.replaceChildren();
@@ -90,12 +124,12 @@ const PocketUI=(()=>{
   const checked=Object.hasOwn(purchases,item.id);
   const toggle=elButton(checked?"✓ Comprei":"Marcar como comprado",()=>{
    if(checked)delete purchases[item.id];else purchases[item.id]=null;
-   save(bookKey,purchases);refresh();
+   const stored=save(bookKey,purchases);refresh();if(!stored)$("save-status").textContent="O navegador só manteve a compra nesta visita.";
   });toggle.setAttribute("aria-pressed",String(checked));add(outer,toggle);
   if(checked){
    const l=text("label","Gasto real em R$ (opcional)");const input=text("input");input.inputMode="decimal";input.placeholder="Ex.: 45,90";input.value=purchases[item.id]===null?"":(purchases[item.id]/100).toFixed(2).replace(".",",");add(l,input,elButton("Salvar valor",()=>{
     const v=Pocket.cents(input.value);if(v===undefined){input.setCustomValidity("Use um valor como 45,90.");input.reportValidity();return}
-    input.setCustomValidity("");purchases[item.id]=v;save(bookKey,purchases);refresh();
+    input.setCustomValidity("");purchases[item.id]=v;const stored=save(bookKey,purchases);refresh();if(!stored)$("save-status").textContent="O navegador só manteve a compra nesta visita.";
    }));input.addEventListener("input",()=>input.setCustomValidity(""));add(outer,l);
   }
   return outer;
@@ -106,11 +140,11 @@ const PocketUI=(()=>{
   return costs.length?text("p",costs.length+" "+(costs.length===1?"compra marcada":"compras marcadas")+" · Gasto informado: "+BR.format(known.reduce((a,b)=>a+b,0)/100)+(costs.length>known.length?" · "+(costs.length-known.length)+" sem valor registrado":""),"spend-total"):null;
  }
  function alerts(items){
-  const rows=items.filter(i=>i.date).map(i=>({...i,end:deck.events?.find(e=>"evento:"+e.id===i.id)?.end||i.end}));
+  const rows=items.filter(i=>i.date);
   const out=text("div",undefined,"route-alerts");
   for(const [a,b] of Pocket.conflicts(rows))add(out,text("p","Conflito em "+a.date.slice(8)+"/"+a.date.slice(5,7)+": "+a.title+" × "+b.title+"."));
-  for(const i of rows.filter(i=>/pulseira|senha|entrada geral/.test(i.access||""))){
-   add(out,text("p","Confira antes: "+i.title+". "+i.access));
+  for(const i of rows.filter(i=>i.accessKind||/pulseira|senha|abertura geral|entrada geral/i.test(i.access||""))){
+   add(out,text("p","Confira antes: "+i.title+". "+(i.accessSteps?.[0]||i.access)));
   }
   return out.children.length?out:null;
  }
@@ -122,7 +156,7 @@ const PocketUI=(()=>{
    const sec=text("section",undefined,"discovery-section");sec.id=id;add(sec,text("h4",heading),text("p",intro,"subtle"));add(box,sec);return sec;
   }
   const nav=text("nav",undefined,"discovery-nav");
-  for(const [title,id] of [["Por onde começar","leituras"],["Commissions","comissoes"],["Roteiros de descoberta","curadorias"]]){
+  for(const [title,id] of [["Por onde começar","leituras"],["Encomendas de arte","comissoes"],["Roteiros de descoberta","curadorias"]]){
    const b=elButton(title,()=>$(id).scrollIntoView({block:"start"}));add(nav,b);
   }
   add(box,nav);
@@ -132,10 +166,11 @@ const PocketUI=(()=>{
    const c=text("article",undefined,"event-card");add(c,text("p",e.artist,"event-time"),text("h5",e.title),text("p",e.why),e.edition?text("p",e.edition,"subtle"):null,e.table?mesa(e.table):null,link("Fonte da edição",e.source),e.extraSource?link("Fonte do artista",e.extraSource):null);add(grid,c);
   }
   add(a,grid);
-  const co=block("comissoes","Commissions anunciadas","Encomendas de arte, não autógrafos. Sem garantia de vaga; confirme direto na fonte.");
+  const archived=Fair.spDay()>"2026-12-06";
+  const co=block("comissoes","Encomendas de arte",archived?"Arquivo da CCXP26. Estas eram as condições anunciadas para a edição de 2026.":"Veja como pedir ou retirar desenhos e cores na CCXP26. Cada artista define o atendimento.");
   const cg=text("div",undefined,"event-list");
   for(const c of comm){
-   const card=text("article",undefined,"event-card");add(card,text("h5",c.artist),text("p",c.service),text("p",c.access,"subtle"),text("p",c.price||"Preço não confirmado.","price-kind"),c.table?mesa(c.table):null,link("Anúncio",c.source));add(cg,card);
+   const card=text("article",undefined,"event-card");add(card,text("h5",c.artist),text("p",archived?"Encerrado · CCXP26":c.statusLabel,"event-time"),text("p",c.service),text("p",c.access,"subtle"),text("p",c.price||"Preço não confirmado.","price-kind"),c.table?mesa(c.table):null,text("p","Anúncio consultado em "+(c.checkedAt||deck.asOf),"subtle"),link("Ver anúncio de "+c.artist,c.source));add(cg,card);
   }
   add(co,cg);
   const ro=block("curadorias","Roteiros para descobrir mesas","Um motivo para passar em cada mesa. A presença de um título no catálogo não garante que estará à venda.");
@@ -143,7 +178,7 @@ const PocketUI=(()=>{
    const card=text("article",undefined,"event-card discover-route");add(card,text("h5",r.title),text("p",r.intro));
    const ul=text("ul");for(const p of r.stops){const li=text("li");add(li,mesa(p.table),text("span"," "+p.name+": "+p.why+" "),link("Fonte",p.source));add(ul,li);}
    add(card,ul,elButton("Adicionar mesas à minha rota",()=>{
-    const n=r.stops.flatMap(p=>Fair.tables(p.table));touchRoute([...choices,...n]);
+    const n=r.stops.map(p=>p.table);touchRoute([...choices,...n]);
     location.hash="rota";
    }));add(ro,card);
   }
@@ -156,9 +191,10 @@ const PocketUI=(()=>{
   if(screen==="descobrir")discovery();
   if(share){const i=screen.indexOf("=");try{shared(screen.slice(0,i),decodeURIComponent(screen.slice(i+1)));}catch{$("share-item").textContent="Link inválido.";}}
   if(screen==="rota")$("route-box").open=true;
+  if(screen==="paradas")routeInStops();
   if(["mapa","rota"].includes(screen))renderRoute();
  }
- $("route-add").addEventListener("submit",e=>{e.preventDefault();routeAdd(routeField.value);routeField.value="";routeField.focus();});
+ $("route-add").addEventListener("submit",e=>{e.preventDefault();if(routeAdd(routeField.value))routeField.value="";routeField.focus();});
  $("route-import").addEventListener("click",()=>{
   const codes=FairUI.savedTables();if(!codes.length){notice("Você ainda não salvou itens com mesa no Artists’ Valley.");return;}
   touchRoute([...choices,...codes]);notice("Mesas salvas adicionadas.");
@@ -168,5 +204,5 @@ const PocketUI=(()=>{
  const options=document.createDocumentFragment();
  for(const code of Object.keys(Fair.pos)){const opt=text("option");opt.value=code;options.append(opt);}
  $("map-table-codes").append(options);
- return {setPage,shareButton,routeAddBtn,routeOverlay,bought,total,stopPurchase,alerts};
+ return {setPage,shareButton,routeAddBtn,routeOverlay,bought,total,stopPurchase,alerts,downloadText};
 })();

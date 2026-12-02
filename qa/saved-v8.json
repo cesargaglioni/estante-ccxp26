@@ -1,0 +1,43 @@
+{
+  "estante26-roteiro-v1": {
+    "obra:metal hero|taverna do rei": {
+      "id": "obra:metal hero|taverna do rei",
+      "type": "Obra",
+      "title": "Metal Hero",
+      "who": "Akíla Gabriel",
+      "table": "M05",
+      "tables": [
+        "M05"
+      ],
+      "tableProof": "Mesa do artista · venda não confirmada",
+      "place": "",
+      "price": "R$ 47,90 (pré-venda, não preço de feira)",
+      "priceKind": "Pré-venda · não é preço de feira",
+      "source": "https://editora.tavernadorei.com.br/product/pre-venda-metal-hero/"
+    },
+    "evento:heroisdc": {
+      "id": "evento:heroisdc",
+      "type": "Autógrafos",
+      "title": "Greg Tocchini e equipe brasileira",
+      "who": "Heróis DC: Do Brasil para o Mundo",
+      "date": "2026-12-05",
+      "time": "18:00",
+      "place": "Artists’ Valley · mesa não informada",
+      "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
+      "access": "Pulseira para os 50 primeiros compradores do título no estande Panini no sábado. Apresente a nota fiscal na saída do estande."
+    }
+  },
+  "estante26-compras-v1": {
+    "obra:metal hero|taverna do rei": 4590
+  },
+  "estante26-rota-v1": {
+    "start": "entrada",
+    "choices": [
+      "B39",
+      "N08",
+      "M09",
+      "M10"
+    ],
+    "optimized": true
+  }
+}

@@ -18,9 +18,34 @@ const Pocket = (() => {
   const points=[from,aa,...mid,bb,to];
   return {points,length:points.slice(1).reduce((s,[x,y],i)=>s+Math.abs(x-points[i][0])+Math.abs(y-points[i][1]),0)};
  }
+ // Keep a double table as one destination while retaining its printed range.
+ function destinations(selection){
+  if(!Array.isArray(selection))return [];
+  const groups=[];
+  for(const raw of selection){
+   const value=String(raw??"").trim().toUpperCase();
+   const match=/^([A-N])\s*(\d{1,2})(?:\s*[-–]\s*([A-N])?(\d{1,2}))?$/.exec(value);
+   if(!match||(match[3]&&match[3]!==match[1]))continue;
+   const codes=F.tables(value);
+   if(!codes.length||codes.length!==Number(match[4]||match[2])-Number(match[2])+1)continue;
+   const overlap=groups.filter(group=>group.some(k=>codes.includes(k)));
+   if(!overlap.length){groups.push(codes);continue;}
+   const first=groups.indexOf(overlap[0]);
+   const merged=[...new Set([...codes,...overlap.flat()])].sort();
+   for(const group of overlap)groups.splice(groups.indexOf(group),1);
+   groups.splice(first,0,merged);
+  }
+  return groups.map(codes=>codes.length===1?codes[0]:codes[0]+"-"+codes.at(-1).slice(1));
+ }
+ function restoreRoute(saved){
+  const choices=destinations(saved?.choices), start=saved?.start===entrance||F.pos[saved?.start]?saved.start:entrance;
+  const result=saved?.optimized?plan(start,choices):null;
+  return {choices,start,result:result?.stops.length?result:null};
+ }
  function plan(start,selection){
   if(!xy(start))start=entrance;
-  const stops=[...new Set(selection)].filter(k=>k!==start&&F.pos[k]);
+  const groups=destinations(selection).map(k=>F.tables(k));
+  const stops=groups.filter(codes=>!codes.includes(start)).map(codes=>codes[0]);
   const n=stops.length, costs=stops.map(a=>stops.map(b=>leg(a,b).length)), first=stops.map(a=>leg(start,a).length);
   const measure=order=>order.reduce((s,j,i)=>s+(i?costs[order[i-1]][j]:first[j]),0);
   let order=[];
@@ -72,6 +97,6 @@ const Pocket = (() => {
   return Math.round(Number(fmt)*100);
  }
  const url=(base,kind,id)=>{const u=new URL(base);u.search="";u.hash=kind+"="+encodeURIComponent(id);return u.href;};
- return {entrance,xy,leg,plan,conflicts,cents,url};
+ return {entrance,xy,leg,plan,destinations,restoreRoute,conflicts,cents,url};
 })();
 if(typeof module!=="undefined")module.exports=Pocket;

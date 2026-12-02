@@ -15,3 +15,9 @@ Os campos de `editions` em `dist/feira.json` separam a origem da obra, o tipo da
 
 ## Instagram
 `instagram` em `dist/feira.json` guarda o @ e a fonte pública por nome exato da ficha. O pareamento em lote exige correspondência do nome e da mesa no guia; contas de coletivos, editoras ou projetos não são tratadas como contas individuais. Em caso de dúvida, deixar o link em branco. A ausência de @ indica só que não houve confirmação.
+
+## Verificação antes de publicar
+
+Rode `node validate.mjs`, `node test-editions.mjs`, `node test-fair.mjs`, `node test-pocket.mjs` e `node test-ig.mjs` na raiz. Para os testes de jornada, instale as dependências de desenvolvimento com `npm ci --prefix qa` e rode `npm test --prefix qa`. A suíte inclui a migração de dados salvos e o carregamento do guia offline. A publicação estática usa somente `dist/`.
+
+Em uma revisão parcial, preserve a data-base do catálogo e registre a data e o escopo da revisão. Para lançar um selo de estreia, atribua a fonte que identifica a edição e seu lançamento na CCXP. Descreva apresentação, venda e retirada separadamente quando houver anúncio específico. Nos eventos com pulseira, registre a condição para obtê-la e o local da atividade na ordem em que o visitante precisa agir.

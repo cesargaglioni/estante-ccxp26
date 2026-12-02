@@ -17,6 +17,11 @@ assert.equal(ed('Jessica Jones: Alias #1').state,'prevista');
 assert.equal(ed('Mujina into the Deep vol. 01').kind,'traducao');
 assert.equal(Edition.profile({title:'Obra sem data',status:'inedita',country:'Brasil'}).state,'incerta');
 assert.equal(Edition.profile({title:'Work by a Brazilian colorist',status:'publicada',country:'Brasil'}).originLabel,'');
+assert.deepEqual(Edition.creditNote({note:"Arte. Preço da variante não divulgado."}),{role:"arte",note:"Preço da variante não divulgado."});
+assert.deepEqual(Edition.creditNote({note:"Arte de Miguel e roteiro de Luis."}),{role:"",note:"Arte de Miguel e roteiro de Luis."});
+assert.equal(Edition.priceLabel("R$ 47,90 (pré-venda, não preço de feira)"),"Preço de referência · R$ 47,90 (pré-venda)");
+assert.equal(Edition.priceLabel("R$ 131,90 (tabela); R$ 105,52 online"),"Preço de referência · R$ 131,90 (tabela); R$ 105,52 online");
+assert.equal(Edition.priceLabel(""),"");
 for(const w of rows){
  const f=Edition.profile(w,fair.editions);
  assert.ok(f.stage,w.title);
