@@ -37,6 +37,7 @@ const Fair = (()=> {
  const personId=p=>itemId("artista",p.name);
  const eventId=e=>"evento:"+e.id;
  const spDay=(date=new Date())=>{const parts=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{year:"numeric",month:"2-digit",day:"2-digit",timeZone:"America/Sao_Paulo"}).formatToParts(date).map(x=>[x.type,x.value]));return [parts.year,parts.month,parts.day].join("-");};
+ const spHour=(date=new Date())=>Number(new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hourCycle:"h23",timeZone:"America/Sao_Paulo"}).format(date));
  function priceKind(price=""){
   const t=normalize(price);if(!t)return "Não divulgado na ficha";
   if(/pre.venda/.test(t))return "Pré-venda · não é preço de feira";
@@ -46,6 +47,6 @@ const Fair = (()=> {
  }
  const when=(e)=>[e.date.split("-").slice(1).reverse().join("/"),e.time?e.time.replace(":00","h").replace(":", "h"):"horário não publicado"].join(" · ");
  const ordered=(a,b)=>(a.date??"9999").localeCompare(b.date??"9999")||(a.time||"99:99").localeCompare(b.time||"99:99");
- return {pos,tables,tableLabel,workId,personId,eventId,spDay,when,ordered,priceKind};
+ return {pos,tables,tableLabel,workId,personId,eventId,spDay,spHour,when,ordered,priceKind};
 })();
 if(typeof module!=="undefined")module.exports=Fair;

@@ -27,6 +27,9 @@ const genresOf=w=>Array.isArray(w.genres)?w.genres:[];
 const profileType=p=>p.country==="Coletivo / marca"?"Coletivo / marca":"Artista";
 const profileCountry=p=>!p.country||p.country==="Coletivo / marca"||p.country==="Origem a confirmar"?"País não informado":p.country;
 const filterIds=["query","country","profile-type","status","genre","edition-type","work-origin"];
+function otherCredits(w){
+ return (w.editorial?.contributors??[]).map(({name,role})=>name+" ("+role+")").join(" · ");
+}
 function workCredits(w){
  const rows=w.credits||[w];
  const people=new Map(),notes=new Map();
@@ -39,7 +42,8 @@ function workCredits(w){
    notes.get(note).add(row.author);
   }
  }
- const byline=[...people].map(([name,roles])=>roles.size?name+" ("+[...roles].join(", ")+")":name).join(" · ");
+ const creditedProfiles=[...people].map(([name,roles])=>roles.size?name+" ("+[...roles].join(", ")+")":name);
+ const byline=[...creditedProfiles,otherCredits(w)].filter(Boolean).join(" · ");
  return {byline,notes:[...notes].map(([note,names])=>names.size===people.size?note:[...names].join(" · ")+" — "+note)};
 }
 const state=()=>({query:norm($("query").value.trim()),country:$("country").value,profile:$("profile-type").value,status:$("status").value,genre:$("genre").value,editionType:$("edition-type").value,origin:$("work-origin").value});
@@ -64,7 +68,7 @@ function recommendation(entry,showTitle){
  return box;
 }
 function workBlock(w,asCard){
- const box=text(asCard?"article":"div",undefined,asCard?"card "+w.event:"item");
+ const box=text(asCard?"article":"div",undefined,asCard?"card "+(w.event==="lancamento"?"launch":w.event):"item");
  const ed=w.editorial??Editions.profile(w), credits=workCredits(w);
  add(box,text(asCard?"h3":"h4",w.title),text("p",credits.byline,"byline"));
  const markers=text("div",undefined,"badges");
@@ -96,6 +100,7 @@ function workBlock(w,asCard){
  const refs=text("div",undefined,"sources"),seen=new Set();
  function source(label,url){if(url&&!seen.has(url)){seen.add(url);add(refs,link(label,url));}}
  source("Consultar a edição",ed.source);
+ source("Conferir os créditos da edição",ed.creditSource);
  for(const credit of w.credits||[w]){
   source("Consultar a obra",credit.url);source("Conferir o anúncio da feira",credit.eventUrl);source("Consultar o gênero",credit.genreSource);
  }
@@ -213,8 +218,9 @@ function render(){
   $("results").textContent=[countLabel(directPeople.length,"perfil","perfis"),countLabel(titles.length,"obra","obras"),countLabel(tableRows.length,"mesa","mesas")].join(" · ");
  }else{
   const isPerson=tab==="person",isCredit=tab==="work";
-  current=isPerson?persons:isCredit?workHits:editionIndex.select(workHits.filter(w=>w.event==="lancamento"));
-  const unit=isPerson?["perfil de artista ou coletivo","perfis de artistas e coletivos"]:isCredit?["crédito de obra","créditos de obras"]:["lançamento anunciado","lançamentos anunciados"];
+  const isAll=tab==="all";
+  current=isPerson?persons:isCredit?workHits:editionIndex.select(isAll?workHits:workHits.filter(w=>w.event==="lancamento"));
+  const unit=isPerson?["perfil de artista ou coletivo","perfis de artistas e coletivos"]:isCredit?["crédito de obra","créditos de obras"]:isAll?["obra, lançamentos primeiro","obras, lançamentos primeiro"]:["lançamento anunciado","lançamentos anunciados"];
   $("results").textContent=countLabel(current.length,...unit);
   for(const v of current.slice(0,limit))grid.append(isPerson?personBlock(v,v.works.filter(workFacet)):workBlock(v,true));
   $("more").hidden=current.length<=limit;
@@ -236,9 +242,9 @@ function render(){
  }
 }
 function csv(){
- const rows=[["Artista","Instagram","País do artista","Mesa do artista","Título","Ano","Editora","Formato","Gênero","Preço de referência e condição","Origem da obra","Tipo de edição","Status da edição","O que há de novo","Fonte da edição","CCXP26","Fonte","Fonte CCXP","Notas","Função no crédito","Na feira","Fontes dos locais","Fonte do preço"],...all.map(w=>{
+ const rows=[["Artista","Instagram","País do artista","Mesa do artista","Título","Ano","Editora","Formato","Gênero","Preço de referência e condição","Origem da obra","Tipo de edição","Status da edição","O que há de novo","Fonte da edição","CCXP26","Fonte","Fonte CCXP","Notas","Função no crédito","Na feira","Fontes dos locais","Fonte do preço","Demais créditos da edição","Fonte dos demais créditos"],...all.map(w=>{
   const visit=FairUI.itemWork(w),credit=Editions.creditNote(w);
-  return [w.author,igOf(w.author)?"@"+igOf(w.author).handle:"",w.country==="Coletivo / marca"||w.country==="Origem a confirmar"?"":w.country,w.table,w.title,w.year,w.publisher,w.format,genresOf(w).join(", ")||"Sem classificação",visit.price,w.editorial.originLabel,w.editorial.typeLabel,w.editorial.stage,w.editorial.detail,w.editorial.source,events[w.event],w.url,w.eventUrl,credit.note,credit.role,visit.placeSummary,visit.places.map(loc=>loc.source).join(" | "),visit.priceSource];
+  return [w.author,igOf(w.author)?"@"+igOf(w.author).handle:"",w.country==="Coletivo / marca"||w.country==="Origem a confirmar"?"":w.country,w.table,w.title,w.year,w.publisher,w.format,genresOf(w).join(", ")||"Sem classificação",visit.price,w.editorial.originLabel,w.editorial.typeLabel,w.editorial.stage,w.editorial.detail,w.editorial.source,events[w.event],w.url,w.eventUrl,credit.note,credit.role,visit.placeSummary,visit.places.map(loc=>loc.source).join(" | "),visit.priceSource,otherCredits(w),w.editorial.creditSource];
  })];
  const clean=v=>{let a=String(v??"");if(/^[=+\-@\t\r]/.test(a))a="'"+a;return '"'+a.replaceAll('"','""')+'"'};
  const url=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(clean).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="estante-ccxp26.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
@@ -251,7 +257,7 @@ function clearFacets(){
 $("clear").addEventListener("click",clearFacets);
 const smallLayout=matchMedia("(max-width: 620px)");
 function positionSearch(){
- const searchInFair=smallLayout.matches&&["","#busca-feira","#feira"].includes(location.hash);
+ const searchInFair=smallLayout.matches&&["#busca-feira","#feira"].includes(location.hash);
  document.body.classList.toggle("fair-search",searchInFair);
  const dest=$(searchInFair?"fair-search-slot":"catalog-search-slot");
  if($("catalog-search").parentNode!==dest)dest.append($("catalog-search"));
@@ -260,25 +266,38 @@ function applyMedia(){
  $("filter-panel").open=!smallLayout.matches;
  positionSearch();
 }
-$("nav-toggle").addEventListener("click",e=>{
- const button=e.currentTarget;
- const open=button.getAttribute("aria-expanded")!=="true";
- button.setAttribute("aria-expanded",String(open));button.textContent=open?"Menos atalhos":"Mais atalhos";
-});
+const navToggle=$("nav-toggle");
+function setMore(open){navToggle.setAttribute("aria-expanded",String(open));}
+navToggle.addEventListener("click",()=>setMore(navToggle.getAttribute("aria-expanded")!=="true"));
+$("extra-navigation").addEventListener("click",e=>{if(e.target.closest("a,button"))setMore(false);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&navToggle.getAttribute("aria-expanded")==="true"){setMore(false);navToggle.focus();}});
+document.addEventListener("click",e=>{if(!e.target.closest(".fair-nav"))setMore(false);});
 window.addEventListener("hashchange",positionSearch);
 smallLayout.addEventListener("change",applyMedia);
 applyMedia();
 for(const id of filterIds)$(id).addEventListener(id==="query"?"input":"change",()=>{limit=24;render()});
 $("more").addEventListener("click",()=>{limit+=24;render()});
 $("download").addEventListener("click",()=>{if(data)csv()});
+// Data edits keep the same ?v=, so always revalidate; give up on a stalled network.
 async function readJSON(kind){
+ const stop=new AbortController(), timer=setTimeout(()=>stop.abort(),15000);
  try{
-  const response=await fetch(OfflineGuide.dataPaths[kind]);
+  const response=await fetch(OfflineGuide.dataPaths[kind],{cache:"no-cache",signal:stop.signal});
   if(response.ok){
    const json=await response.json();
-   if(OfflineGuide.validData(kind,json))return {json,state:OfflineGuide.fromCache(response)?"cached":"current"};
+   if(OfflineGuide.validData(kind,json)){
+    // One hand-edited session without a usable date must not break the agenda.
+    if(kind==="fair")json.events=json.events.filter(e=>{
+     const ok=/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&(!e.time||/^\d{1,2}:\d{2}$/.test(e.time));
+     if(!ok)console.error("Sessão ignorada por data ou horário inválido: "+e.id);
+     return ok;
+    });
+    return {json,state:OfflineGuide.fromCache(response)?"cached":"current"};
+   }
+   console.error("Dados inválidos em "+kind);
   }
- }catch{}
+ }catch(e){console.error(e)}
+ finally{clearTimeout(timer)}
  return {json:null,state:"unavailable"};
 }
 // Both deferred UI scripts must be available before the catalog is rendered.
@@ -306,10 +325,11 @@ Promise.all([readJSON("catalog"),readJSON("fair")]).then(([catalogResponse,fairR
   w.editorial=editionIndex.profile(w);
   const handle=igOf(w.author)?.handle;
   w.search=norm([w.author,w.country,w.table,handle,handle&&"@"+handle,w.title,w.publisher,w.note,
-   w.editorial.detail,w.editorial.originLabel,w.editorial.typeLabel,...editionIndex.locations(w).map(l=>l.place),
+   w.editorial.detail,w.editorial.originLabel,w.editorial.typeLabel,otherCredits(w),...editionIndex.locations(w).map(l=>l.place),
    ...editionIndex.appointments(w).map(e=>e.place),...genresOf(w)].join(" "));
  }
- FairUI.init(fair,sources);
+ // A broken fair entry must not take the catalog down with it.
+ try{FairUI.init(fair,sources)}catch(e){console.error(e);FairUI.init(null,{...sources,fair:"unavailable"})}
  for(const p of data.people)p.works.sort(order);
  const countries=[...new Set(data.people.map(profileCountry))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
  for(const c of countries){const opt=text("option",c);opt.value=c;$("country").append(opt)}
@@ -322,5 +342,25 @@ Promise.all([readJSON("catalog"),readJSON("fair")]).then(([catalogResponse,fairR
  $("coverage").textContent="Recorte em "+data.asOf+". "+withWorks+" de "+data.people.length+" perfis têm pelo menos uma obra verificada. A meta é de até cinco registros recentes por autor; quando a cronologia ou o catálogo não são públicos, a seleção é parcial. Perfis sem obra permanecem no índice. Uma obra com coautores pode aparecer mais de uma vez na visão por créditos. Instagram: "+Object.keys(instagram).length+" fichas com perfil identificado. Sem @ não significa ausência de conta.";
  if(data.review?.scope)$("coverage").append(" Revisão de "+data.review.date+": "+data.review.scope);
  render();FairUI.update();
-}).catch(()=>{$("results").textContent="Não foi possível carregar o catálogo. Recarregue a página para tentar de novo."});
+}).catch(e=>{console.error(e);$("results").textContent="Não foi possível carregar o catálogo. Recarregue a página para tentar de novo."});
 }, {once:true});
+
+/* Atalhos de busca e buscas recentes (ficam só neste navegador) */
+const recentKey="estante26-recentes";
+const readRecents=()=>{try{const v=JSON.parse(localStorage.getItem(recentKey));return Array.isArray(v)?v.filter(x=>typeof x==="string").slice(0,5):[]}catch{return []}};
+const writeRecents=list=>{try{localStorage.setItem(recentKey,JSON.stringify(list.slice(0,5)))}catch{}};
+function paintRecents(){
+ const list=readRecents(),box=$("recent-searches");
+ box.hidden=!list.length||Boolean($("query").value.trim());
+ $("recent-list").replaceChildren(...list.map(q=>{const b=text("button",q);b.type="button";b.className="chip";b.addEventListener("click",()=>{$("query").value=q;limit=24;render();$("query").focus();paintRecents();});return b;}));
+}
+function rememberQuery(){
+ const q=$("query").value.trim();
+ if(q.length<2)return;
+ writeRecents([q,...readRecents().filter(x=>norm(x)!==norm(q))]);
+}
+$("query").addEventListener("change",()=>{rememberQuery();paintRecents();});
+$("query").addEventListener("input",paintRecents);
+$("recent-clear").addEventListener("click",()=>{writeRecents([]);paintRecents();});
+document.querySelector('[data-chip="launch"]').addEventListener("click",()=>{setTab("launch");$("tabs").scrollIntoView({block:"nearest"});});
+paintRecents();

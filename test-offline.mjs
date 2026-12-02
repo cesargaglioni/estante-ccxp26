@@ -47,13 +47,16 @@ const realm = createContext({
     assert.ok(OfflineGuide.inventory(scope).some(entry=>entry.url===url(path)));
     runInContext(modelSource,realm);
   },
-  caches,fetch:fetchLocal,URL,Response,Headers,Date
+  caches,fetch:fetchLocal,URL,Response,Headers,Date,
+  // Worker timers run ten times faster here.
+  setTimeout:(fn,ms)=>setTimeout(fn,ms/10)
 });
 runInContext(workerSource,realm);
 
+const background = [];
 function serve(path,mode='cors',method='GET') {
   let response;
-  listeners.get('fetch')({request:{url:url(path),method,mode},respondWith:p=>{response=p;}});
+  listeners.get('fetch')({request:{url:url(path),method,mode},respondWith:p=>{response=p;},waitUntil:p=>{background.push(p);}});
   return response;
 }
 async function prepare() {
@@ -70,6 +73,7 @@ async function seed(name,files) {
   for (const [path,body] of files) await cache.put(url(path),new Response(body));
 }
 const home = './';
+const history = './changelog.html';
 const legacy = 'estante26-offline-feira4';
 const v9 = 'estante26-offline-v9-100';
 const olderV9 = 'estante26-offline-v9-99';
@@ -83,6 +87,7 @@ assert.equal(downloads.length,0,'checking availability never initiates a downloa
 await assert.rejects(index(),error=>error===lost);
 connected=true;reply=()=>unavailable;
 assert.equal(await index(),unavailable,'a miss returns the original HTTP response');
+assert.equal(await serve(OfflineGuide.dataPaths.catalog),unavailable);
 connected=false;
 await seed(legacy,[[home,'index v8'],['./app.js?v=feira4','script v8'],['./feira.json?v=4','{"generation":8}']]);
 assert.equal(await OfflineGuide.status(caches,scope),undefined,'v8 could write its index before a failed asset write');
@@ -100,8 +105,19 @@ assert.equal(await (await index()).text(),'index v9','sort generations and dates
 assert.equal((await serve('./catalog.json')).headers.get(OfflineGuide.cacheHeader),'9');
 await assert.rejects(serve('./app.js?v=absent'),error=>error===lost,'keep the asset query');
 assert.deepEqual(await OfflineGuide.status(caches,scope),{current:false,savedAt:100});
+const ready10=OfflineGuide.nameFor(scope,9);
+await seed(ready10,[[home,'index v10']]);
+assert.equal(await (await index()).text(),'index v10','the newer generation wins even when the old timestamp is larger');
+await caches.delete(ready10);
 
 connected=true;
+reply=address=>address===url('index.html')?unavailable:new Response('content from the latest deployment');
+assert.equal(await (await index()).text(),'index v9');
+assert.equal(await (await serve('./catalog.json')).text(),'{"generation":9}','a fallback index loads the data from its own release');
+assert.equal(await (await serve('./app.js?v=feira4')).text(),'script v8','legacy cache-busting URL must not receive the current script');
+assert.equal(await (await serve('./app.js?v=absent')).text(),'content from the latest deployment','without an exact copy preserve HTTP 200');
+const removed=new Response('removed',{status:404});reply=()=>removed;
+assert.equal(await serve('./app.js?v=feira4'),removed);
 const fairURL = url(OfflineGuide.dataPaths.fair);
 const wasSaved = async () => {
   const copy = await OfflineGuide.status(caches,scope);
@@ -120,6 +136,27 @@ assert.equal((await prepare()).ok,false);
 await wasSaved();
 assert.deepEqual(new Set(await caches.keys()),new Set([legacy,v9,olderV9,incomplete,otherScope]),'discard staging after a write failure');
 
+// A guide saved before the changelog has a usable home and versioned assets, but no history page.
+beforePut=async () => {};
+const v10 = 'estante26-offline-v10-200@' + encodeURIComponent(new URL(scope).pathname);
+await seed(v10,[[home,'index v10'],['./style.css?v=10','v10 styles']]);
+connected=false;
+assert.equal(await (await serve('./style.css?v=10')).text(),'v10 styles');
+await assert.rejects(serve(history,'navigate'),error=>error===lost);
+
+connected=true;
+const homeBody = await readFile(new URL('index.html',root),'utf8');
+const historyBody = await readFile(new URL('changelog.html',root),'utf8');
+const previousHistory = historyBody.replace('data-guide-generation="' + OfflineGuide.generation + '"','data-guide-generation="10"');
+const releaseId = historyBody.match(/\bid="(v\d+-\d+-\d+)"/)?.[1];
+assert.ok(releaseId,'the distributed changelog contains a release permalink');
+for (const wrongPage of [homeBody,previousHistory]) {
+  reply=address=>address===url(history)?new Response(wrongPage):undefined;
+  assert.equal((await prepare()).ok,false,'reject home fallback HTML and a changelog from a different generation');
+  assert.deepEqual(await OfflineGuide.status(caches,scope),{current:false,savedAt:200});
+}
+reply=()=>undefined;
+
 // Stop immediately before publication and check the previous copy during the update.
 const writing = Promise.withResolvers(), unblock = Promise.withResolvers();
 beforePut=async address=>{
@@ -128,23 +165,26 @@ beforePut=async address=>{
 downloads.length=0;
 const first=prepare(), second=prepare();
 await writing.promise;
-await wasSaved();
+assert.deepEqual(await OfflineGuide.status(caches,scope),{current:false,savedAt:200});
 assert.equal(downloads.length,new Set(downloads).size,'simultaneous requests share the download');
 reply=()=>unavailable;
-assert.equal(await (await index()).text(),'index v9');
+assert.equal(await (await index()).text(),'index v10');
 unblock.resolve();
 const [one,two]=await Promise.all([first,second]);
 assert.equal(one.ok,true);assert.equal(one.generation,OfflineGuide.generation);
 assert.equal(one.savedAt,two.savedAt);
 assert.deepEqual(await OfflineGuide.status(caches,scope),{current:true,savedAt:one.savedAt});
-assert.ok(!stores.has(v9)&&!stores.has(legacy),'previous complete copies retire after publication');
+assert.ok(!stores.has(v10)&&!stores.has(v9)&&!stores.has(legacy),'previous complete copies retire after publication');
 assert.ok(stores.has(otherScope),'another guide on the same origin retains its copy');
 
 for (const state of ['unavailable','disconnected']) {
   connected=state==='unavailable';reply=()=>unavailable;
   const body=await (await index()).text();
   assert.match(body,/id="fair-stops"/);
-  const assets=Array.from(body.matchAll(/<(?:script|link|img)\b[^>]*?\s(?:src|href)="([^"]+)"/g),match=>match[1])
+  assert.ok(body.includes('href="' + history + '"'),'the home links to the cached changelog');
+  const release = await serve(history + '#' + releaseId,'navigate');
+  assert.equal(await release.text(),historyBody,'a direct release permalink returns the changelog under the guide scope');
+  const assets=Array.from((body+historyBody).matchAll(/<(?:script|link|img)\b[^>]*?\s(?:src|href)="([^"]+)"/g),match=>match[1])
     .filter(path=>new URL(path,scope).origin===new URL(scope).origin);
   assert.ok(assets.some(path=>path.includes('app.js')));
   for (const path of assets) {
@@ -179,4 +219,20 @@ assert.equal(serve(OfflineGuide.dataPaths.catalog,'cors','POST'),undefined);
 const restored=new Response('fresh');reply=()=>restored;
 assert.equal(await serve(OfflineGuide.dataPaths.catalog),restored);
 assert.equal(OfflineGuide.fromCache(restored),false);
-console.log('Guia offline: publicação atômica, gerações antigas, atualização concorrente, escopo, dados e recuperação após falhas.');
+
+// A network that accepts the connection but never answers must not hide a ready copy.
+const stalled = Promise.withResolvers();
+reply=()=>stalled.promise;background.length=0;
+assert.match(await (await index()).text(),/id="fair-stops"/,'a stalled network falls back to the saved home');
+const stalledData=await serve(OfflineGuide.dataPaths.catalog);
+assert.ok(OfflineGuide.fromCache(stalledData),'stalled data comes from the copy and is marked as cached');
+assert.ok(background.length>0,'the network request keeps running in the background');
+let settled=false;
+const noCopy=serve('./catalog.json?v=absent').then(response=>{settled=true;return response;});
+await new Promise(resolve=>setTimeout(resolve,600));
+assert.equal(settled,false,'without a matching copy keep waiting for the network');
+const late=new Response('late but current');stalled.resolve(late);
+assert.equal(await noCopy,late);
+await Promise.all(background);
+
+console.log('Guia offline: rede travada, publicação atômica, gerações antigas, atualização concorrente, escopo, dados e recuperação após falhas.');
