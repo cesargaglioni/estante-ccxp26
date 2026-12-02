@@ -322,5 +322,6 @@ Promise.all([readJSON("catalog"),readJSON("fair")]).then(([catalogResponse,fairR
  $("coverage").textContent="Recorte em "+data.asOf+". "+withWorks+" de "+data.people.length+" perfis têm pelo menos uma obra verificada. A meta é de até cinco registros recentes por autor; quando a cronologia ou o catálogo não são públicos, a seleção é parcial. Perfis sem obra permanecem no índice. Uma obra com coautores pode aparecer mais de uma vez na visão por créditos. Instagram: "+Object.keys(instagram).length+" fichas com perfil identificado. Sem @ não significa ausência de conta.";
  if(data.review?.scope)$("coverage").append(" Revisão de "+data.review.date+": "+data.review.scope);
  render();FairUI.update();
+ if(location.hash==="#criterios")$("criterios").scrollIntoView();
 }).catch(()=>{$("results").textContent="Não foi possível carregar o catálogo. Recarregue a página para tentar de novo."});
 }, {once:true});

@@ -32,7 +32,7 @@
   <div class="route-controls"><label>Partida <input id="route-start" list="map-table-codes" value="Entrada" maxlength="12"></label><datalist id="map-table-codes"></datalist>
   <form id="route-add"><label>Adicionar mesa <input id="route-table" placeholder="Ex.: N08" list="map-table-codes" maxlength="8"></label><button>Adicionar</button></form>
   <button type="button" id="route-import">Usar minhas mesas salvas</button></div>
-  <div id="route-selection" class="route-selection" aria-label="Mesas escolhidas"></div>
+  <div id="route-selection" class="route-selection" role="group" aria-label="Mesas escolhidas"></div>
   <p class="subtle" role="status" id="route-notice"></p>
   <div class="stop-actions"><button id="route-optimize" type="button">Traçar rota</button><button id="route-clear" type="button">Limpar rota</button></div>
   <div id="route-result"></div></details>
@@ -44,7 +44,7 @@
  <section class="fair-area" id="fair-stops" hidden><div class="fair-title"><h3>Minhas paradas</h3><div class="stop-actions"><button id="offline-save" type="button">Disponibilizar guia offline neste aparelho</button><button id="export-stops" type="button">Baixar lista de paradas (.txt)</button></div></div>
  <p class="subtle">Suas paradas e seus gastos ficam neste navegador. Prepare o guia enquanto estiver com internet. O arquivo de texto serve para consulta e não restaura os dados no site.</p><p id="offline-note" role="status" class="subtle"></p><div id="stops-route"></div><div id="stops-items"></div></section>
 </section>
-<section class="wrap catalog" aria-labelledby="catalogo"><div class="section-title"><div><h2 id="catalogo">Explore o catálogo</h2></div><p class="date">Preços publicados, não garantidos na feira.</p></div>
+<script>(function(){var h=location.hash,s=matchMedia("(max-width: 620px)").matches;if((h==="#busca-feira"||h==="#feira"||(s&&!h))){document.body.classList.add("fair-mode");document.getElementById("feira").hidden=false;if(s)document.body.classList.add("fair-search")}})()</script><section class="wrap catalog" aria-labelledby="catalogo"><div class="section-title"><div><h2 id="catalogo">Explore o catálogo</h2></div><p class="date">Preços publicados, não garantidos na feira.</p></div>
 <div id="catalog-search-slot"><label id="catalog-search" for="query">Quem ou o que você procura?
  <input id="query" type="search" placeholder="Artista, @, obra, editora ou mesa" autocomplete="off"></label></div>
 <div class="tabs" id="tabs" role="group" aria-label="Visão do catálogo"><button data-tab="all" type="button" aria-pressed="true">Tudo</button><button data-tab="launch" type="button" aria-pressed="false">Lançamentos</button><button data-tab="work" type="button" aria-pressed="false">Obras</button><button data-tab="person" type="button" aria-pressed="false">Artistas e coletivos</button></div>

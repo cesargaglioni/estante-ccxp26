@@ -259,3 +259,8 @@ footer{font-weight:650}
 /* Modo Feira: a faixa de abertura sai da vista mas o h1 permanece para leitores de tela. */
 .fair-mode .hero{display:block;position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .methods,.fair-entry{display:inline-flex;align-items:center;min-height:44px}
+/* Links soltos em blocos de leitura: alvo de toque confortável. */
+.reading-tip a{display:inline-flex;align-items:center;min-height:44px}
+/* Reserva a altura do catálogo antes dos dados chegarem, para o rodapé não pular. */
+#grid:empty{min-height:70vh}
+.visit-location a:not(.table-link),.save-stop{display:inline-flex;align-items:center;min-height:44px}
