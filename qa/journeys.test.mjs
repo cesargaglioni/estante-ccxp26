@@ -192,7 +192,7 @@ test('os autógrafos de Spohr de quinta e sexta podem ser guardados separadament
     const changed=app.nextHash();
     app.input('#agenda-day',day,'change');
     await changed;
-    const row=app.many('#agenda-items article').find(el=>el.textContent.includes('Eduardo Spohr'));
+    const row=app.many('#agenda-items article').find(el=>el.textContent.includes('Eduardo Spohr')&&!el.textContent.includes('Multiversos'));
     assert.ok(row,day);
     assert.match(row.textContent,new RegExp(time));
     row.querySelector('[data-save-id]').click();

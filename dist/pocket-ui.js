@@ -44,7 +44,7 @@ const PocketUI=(()=>{
   result=Pocket.plan(start,choices);
   if(!result.stops.length){result=null;writeRoute();renderRoute();FairUI.redrawMap();notice("Adicione pelo menos uma mesa diferente da partida.");return;}
   writeRoute();renderRoute();drawRoute=true;FairUI.redrawMap();drawRoute=false;
-  notice("Rota traçada: "+result.stops.length+(result.stops.length===1?" mesa":" mesas")+", saindo de "+(result.start===Pocket.entrance?"a Entrada":"Mesa "+result.start)+". Consulte a sequência aqui ou em Minhas paradas.");
+  notice("Rota traçada: "+result.stops.length+(result.stops.length===1?" mesa":" mesas")+", saindo "+(result.start===Pocket.entrance?"da Entrada":"da mesa "+result.start)+". Consulte a sequência aqui ou em Minhas paradas.");
  }
  function destination(k){
   const label=choices.find(c=>Fair.tables(c).includes(k))||k;
@@ -192,7 +192,7 @@ const PocketUI=(()=>{
    const sec=text("section",undefined,"discovery-section");sec.id=id;add(sec,text("h4",heading),text("p",intro,"subtle"));add(box,sec);return sec;
   }
   const nav=text("nav",undefined,"discovery-nav");
-  for(const [title,id] of [["Por onde começar","leituras"],["Encomendas de arte","comissoes"],["Roteiros de descoberta","curadorias"]]){
+  for(const [title,id] of [["Por onde começar","leituras"],["Encomendas de arte","comissoes"],["Roteiros para descobrir mesas","curadorias"]]){
    const b=elButton(title,()=>$(id).scrollIntoView({block:"start"}));add(nav,b);
   }
   add(box,nav);
