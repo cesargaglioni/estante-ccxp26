@@ -1,6 +1,6 @@
 "use strict";
 const OfflineGuide = (() => {
-  const generation = 14;
+  const generation = 15;
   const prefix = "estante26-offline-";
   const cacheHeader = "X-Estante-Offline-Generation";
   const versioned = file => "./" + file + "?v=" + generation;
