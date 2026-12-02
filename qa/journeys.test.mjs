@@ -484,3 +484,10 @@ test('uma sessão sem data é ignorada e o catálogo e a agenda continuam',async
   assert.ok(app.many('#agenda-items > *').length>0);
   assert.ok(dropped);
 });
+
+test('mapa só avisa falha depois que o carregamento termina sem as mesas',async t=>{
+  const app=await openGuide(t,{route:'#mapa',noAgenda:true});
+  assert.match(app.one('#map-message').textContent,/As mesas não carregaram/);
+  const ok=await openGuide(t,{route:'#mapa'});
+  assert.doesNotMatch(ok.one('#map-message').textContent,/não carregaram|Carregando/);
+});
