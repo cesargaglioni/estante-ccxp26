@@ -85,6 +85,9 @@ footer{font-weight:650}
 .visit-row{margin-bottom:.28rem}
 .visit-location strong{font-size:1rem}
 .visit-location a:not(.table-link){font-size:.875rem}
+.artist-tables{display:grid;justify-items:start;gap:.35rem;margin-block:.36rem}
+.visit-location+.artist-tables{margin-top:.65rem}
+.artist-table-links{display:flex;flex-wrap:wrap;gap:.35rem .6rem}
 .visit-time{font-weight:700;font-size:.93rem;margin:.35rem 0}
 .table-link{min-height:36px;font-size:.875rem;padding:.2rem .4rem;background:#d9effc}
 .price-kind{display:block;font-size:.875rem;line-height:1.25;color:var(--muted);margin:.2rem 0}
@@ -128,7 +131,7 @@ footer{font-weight:650}
  .fair-mode .section-title h2{font-size:1.6rem}
  .fair-mode .top{gap:.35rem}
  .fair-mode .methods{display:none}
- .visit-location .table-link{min-height:44px}
+ .work-places .table-link{min-height:44px}
 }
 
 /* Roteiros, descobertas e ficha compartilhável */

@@ -26,6 +26,7 @@ const OfflineGuide = (() => {
       ["./", "index"], ["./changelog.html", "changelog"],
       [dataPaths.catalog, "catalog"], [dataPaths.fair, "fair"],
       [versioned("style.css"), "style"], ["./capa-gibi.svg", "image"],
+      [versioned("catalog-layout.css"), "style"],
       ...scripts.map(name => [versioned(name + ".js"), "script"])
     ];
     return paths.map(([path, kind]) => ({url:new URL(path, scope).href, kind}));
