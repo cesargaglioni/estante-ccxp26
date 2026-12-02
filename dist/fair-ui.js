@@ -59,9 +59,12 @@ const FairUI=(()=>{
   const tables=workTables.length?workTables:places.some(loc=>loc.place.startsWith("Estande"))?[]:artistTables;
   const priceRefs=new Map();
   for(const loc of places)if(loc.price)priceRefs.set(Editions.priceLabel(loc.price),loc.priceSource||loc.source);
-  if(w.price){
-   const label=Editions.priceLabel(w.price);
-   if(!priceRefs.has(label))priceRefs.set(label,w.priceSource||"");
+  for(const credit of w.credits||[w]){
+   const references=credit.priceRefs?.length?credit.priceRefs:[{label:credit.price,source:credit.priceSource}];
+   for(const reference of references){
+    const label=Editions.priceLabel(reference.label);
+    if(label&&!priceRefs.get(label))priceRefs.set(label,reference.source||"");
+   }
   }
   const price=[...priceRefs.keys()].join(" / ");
   const rows=places.map(loc=>[loc.place,loc.status].filter(Boolean).join(" · "));

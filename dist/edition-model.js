@@ -8,7 +8,23 @@ const Editions=(()=>{
  // The first published ID in each row is the permanent target of every spelling in that row.
  const publicIds=new Map();
  for(const [canonical,...aliases] of [
-  ["obra:braba – antologia brasileira de quadrinhos|mino","obra:braba: antologia brasileira de quadrinhos|mino"]
+  ["obra:rocky?|independente","obra:rocky? ta me ouvindo?|independente"],
+  ["obra:death of silver surfer #5|marvel","obra:death of the silver surfer #5|marvel"],
+  ["obra:onde dormem os gritos|independente","obra:onde dormem os gritos – parte 1|independente"],
+  ["obra:braba – antologia brasileira de quadrinhos|mino","obra:braba: antologia brasileira de quadrinhos|mino"],
+  ["obra:minski: role no shopping|","obra:minski - um role no shopping|"],
+  ["obra:mirabelem: escolha|","obra:cronicas de mirabelem: escolha|"],
+  ["obra:frauzio (integral) vol. 1|tabula","obra:omnibus do frauzio (volume 01)|tabula"],
+  ["obra:ordem paranormal: desconjuracao — parte 2|jambo","obra:ordem paranormal vol. 5 — desconjuracao parte 2|jambo"],
+  ["obra:caixa de quadrinhos – reescrevendo historias|","obra:caixa de quadrinhos – reescrevendo contos|"],
+  ["obra:contos da mao invisivel|estudio molotov hq / ruptura editorial","obra:contos da mao invisivel: horrores do capital|estudio molotov hq / ruptura editorial"],
+  ["obra:o espetacular homem-aranha (2025) 10|panini / marvel","obra:o espetacular homem-aranha (2025) #10|panini brasil"],
+  ["obra:o espetacular homem-aranha (2025) 11|panini / marvel","obra:o espetacular homem-aranha (2025) #11|panini brasil"],
+  ["obra:o livro das almas perdidas|tabula","obra:o livro das almas perdidas e o farol dos condenados|tabula"],
+  ["obra:gibi de menininha: damas da noite|","obra:gibi de menininha 4: damas da noite|"],
+  ["obra:sketchbook (processo de piqo-piqo)|independente","obra:sketchbook (versao digital)|independente"],
+  ["obra:defensores – 3ª serie nº 2|panini brasil","obra:os defensores (2022) vol. 2|panini brasil"],
+  ["obra:powers #1|mythos","obra:powers vol. 1|mythos"]
  ]){
   for(const key of [canonical,...aliases]){
    if(publicIds.has(key))throw Error("ID de edição repetido: "+key);
@@ -31,7 +47,11 @@ const Editions=(()=>{
   // A cached guide from v9 only names titles. It can identify an edition only when unique.
   function reference(title,entry){
    if(entry.editionId)return id(entry.editionId);
-   if(!fair?.editionLinks&&titleIds.get(title)?.size===1)return [...titleIds.get(title)][0];
+   if(fair?.editionLinks)return;
+   const matches=titleIds.get(title);
+   if(matches)return matches.size===1?[...matches][0]:undefined;
+   const oldId=fairModel.workId({title,publisher:""});
+   if(publicIds.has(oldId))return id(oldId);
   }
   const notes=new Map(),places=new Map(),sessions=new Map();
   function append(map,key,entry){
