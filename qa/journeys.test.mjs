@@ -3,6 +3,8 @@ import {readFile} from 'node:fs/promises';
 import {runInContext} from 'node:vm';
 import {test} from 'node:test';
 import {JSDOM,VirtualConsole} from 'jsdom';
+import {createRequire} from 'node:module';
+const {generation:offlineGeneration} = createRequire(import.meta.url)('../dist/offline-model.js');
 
 const base = new URL('../dist/',import.meta.url);
 const read = filename => readFile(new URL(filename,base),'utf8');
@@ -498,7 +500,7 @@ test('mapa só avisa falha depois que o carregamento termina sem as mesas',async
 // Service worker e Cache Storage de mentira: registram o pedido e respondem como o feira-sw.js.
 function fakeOffline(window,{saveData=false,copies=[],fail=false}={}){
   const calls={register:0,prepare:0};
-  const generation=15;
+  const generation=offlineGeneration;
   window.caches={keys:async()=>copies.map(c=>c.name),match:async(url,{cacheName})=>copies.some(c=>c.name===cacheName)?{ok:true}:undefined,open:async()=>({keys:async()=>[]})};
   window.MessageChannel=class{constructor(){const a={onmessage:null,close(){}},b={postMessage:data=>setTimeout(()=>a.onmessage?.({data}))};this.port1=a;this.port2=b;}};
   const worker={state:'activated',addEventListener(){},removeEventListener(){},postMessage(message,[port]){calls.prepare++;port.postMessage(fail?{ok:false}:{ok:true,generation,savedAt:Date.now()});}};
@@ -538,7 +540,7 @@ test('em economia de dados, sem rede completa ou com cópia recente o guia não 
   assert.equal(fromCopy.register,0,'dados vindos da cópia offline não disparam um novo preparo');
 
   let recent;
-  const name='estante26-offline-v15-'+Date.parse('2026-12-02T13:00:00-03:00')+'@%2F';
+  const name='estante26-offline-v'+offlineGeneration+'-'+Date.parse('2026-12-02T13:00:00-03:00')+'@%2F';
   await openGuide(t,{route:'#hoje',before:w=>{recent=fakeOffline(w,{copies:[{name}]});}});
   await autoDelay();await settle();
   assert.equal(recent.register,0,'uma cópia desta versão com menos de seis horas é mantida');
