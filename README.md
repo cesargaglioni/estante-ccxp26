@@ -1,7 +1,7 @@
 # Estante CCXP26
 Site estático. `dist/catalog.json` é a base exibida. Contagem de créditos não é de obras únicas: coautores e variantes são preservados. Preços são de loja ou catálogo salvo identificação expressa em contrário. A presença do artista não implica que suas obras sejam vendidas ou lançadas no evento.
 Pesquisas combinam perfis oficiais da CCXP, catálogos editoriais, páginas dos autores e anúncios datados. Sem data ou edição local verificada, a informação fica em aberto. O painel de artistas preserva o cadastro integral e marca quem ainda está sem biblioteca.
-Validação: `node --check dist/app.js && node validate.mjs`.
+Validação: `sh check.sh`.
 Gêneros: `genres` é um array de categorias editoriais por crédito; vazio ou ausente significa “Sem classificação”. `genreSource` é uma fonte específica opcional. Ao enriquecer o catálogo, conservar as classificações existentes e deixar vazio quando a sinopse ou a classificação não estiverem disponíveis. O CSV exporta os gêneros; gênero não é formato nem status de publicação.
 
 ## Modo Feira
@@ -28,7 +28,7 @@ Ao publicar pelo [GitFlow](AGENTS.md), use o Markdown da versão como corpo da G
 
 ## Verificação antes de publicar
 
-Rode `node validate.mjs`, `node test-editions.mjs`, `node test-fair.mjs`, `node test-pocket.mjs`, `node test-stops.mjs` e `node test-ig.mjs` na raiz. Para os testes de jornada, instale as dependências de desenvolvimento com `npm ci --prefix qa` e rode `npm test --prefix qa`. A suíte inclui dados guardados em versões anteriores e o carregamento do guia offline. A publicação estática usa somente `dist/`.
+Rode `sh check.sh` na raiz antes de publicar qualquer mudança, inclusive uma correção só de dados em `catalog.json` ou `feira.json`. O script confere a sintaxe de `dist/*.js`, roda `validate.mjs` e todos os `test-*.mjs` da raiz, instala as dependências de `qa/` e roda as jornadas. A suíte inclui dados guardados em versões anteriores e o carregamento do guia offline. O CI usa o mesmo comando. A publicação estática usa somente `dist/`.
 
 Ao lançar uma geração do guia offline, atualize o marcador de geração e os endereços dos arquivos em `index.html`, a geração e o inventário em `offline-model.js` e a importação desse modelo em `feira-sw.js`. Valide o preparo da cópia pelo botão de Minhas paradas em localhost e recarregue a página sem rede.
 
