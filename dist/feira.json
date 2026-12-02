@@ -41,7 +41,7 @@
       "date": "2026-12-05",
       "time": "18:00",
       "kind": "Autógrafos",
-      "who": "Greg Tocchini e equipe brasileira",
+      "who": "Greg Tocchini, Carlos Estefan, Pedro Mauro, Fabi Marques, Felipe Castilho, Tainan Rocha, Mariane Gusmão, Jefferson Costa e Fernanda Chiella",
       "work": "Heróis DC: Do Brasil para o Mundo",
       "place": "Artists’ Valley · mesa não informada",
       "access": "Pegue a pulseira no estande Panini (nº 80). Ela é destinada aos 50 primeiros compradores deste título no sábado, 5/12. Apresente a nota fiscal na saída do estande. Vá ao autógrafo às 18h, no Artists’ Valley. A mesa ainda não foi informada.",
@@ -119,7 +119,7 @@
       "time": "17:00",
       "kind": "Autógrafos",
       "who": "Eduardo Spohr",
-      "work": "Livros e pôster, não a HQ em produção",
+      "work": "Livros e pôster de Ablon, ilustrado por Róger Goulart e Marcelo Amaral",
       "place": "Forge Geek · Magic Market",
       "access": "O autor anuncia o encontro e confirma que levará pôster e livros; regra de fila não informada.",
       "source": "https://www.catarse.com.br/posts/eduardo-spohr-na-ccxp-2026-03-e-04-de-dezembro?from=profile_list"
@@ -597,7 +597,7 @@
         "table": "M09-10"
       }
     ],
-    "Minski: Rolê no shopping": [
+    "Minski - Um rolê no shopping": [
       {
         "editionId": "obra:minski: role no shopping|",
         "place": "Artists’ Valley · M09-10",
@@ -614,8 +614,8 @@
         "status": "Apresentação anunciada pela editora",
         "source": "https://www.mistiforio.com/ccxp",
         "table": "N39-40",
-        "price": "R$ 49,90 · loja online, não preço de feira",
-        "priceSource": "https://www.mistiforio.com/"
+        "price": "R$ 49,90 na loja online da Mistifório.",
+        "priceSource": "https://www.mistiforio.com/product-page/a-revolu%C3%A7%C3%A3o-felino-brasileira-pr%C3%A9-venda"
       }
     ],
     "Testemunhos da Ira": [
@@ -625,8 +625,8 @@
         "status": "Apresentação anunciada pela editora",
         "source": "https://www.mistiforio.com/ccxp",
         "table": "N39-40",
-        "price": "R$ 64,90 · loja online, não preço de feira",
-        "priceSource": "https://www.mistiforio.com/"
+        "price": "R$ 64,90 na loja online da Mistifório.",
+        "priceSource": "https://www.mistiforio.com/product-page/testemunhos-da-ira-pr%C3%A9-venda"
       }
     ],
     "E Então Me Descobri": [
@@ -636,7 +636,8 @@
         "status": "Retirada anunciada na campanha. Consulte o ponto com a autora.",
         "source": "https://www.catarse.com.br/eentaomedescobri",
         "pickup": true,
-        "price": "R$ 40 · aporte na campanha, não preço de feira"
+        "price": "R$ 40,00 pelo exemplar como recompensa do Catarse, encerrado em 17/11/2026.",
+        "priceSource": "https://www.catarse.com.br/eentaomedescobri"
       },
       {
         "editionId": "obra:e entao me descobri|independente",
@@ -875,7 +876,7 @@
         "pickup": true
       }
     ],
-    "Mirabelem: Escolha": [
+    "Crônicas de Mirabelem: Escolha": [
       {
         "editionId": "obra:mirabelem: escolha|",
         "place": "CCXP26 · retirada de recompensa",
@@ -991,16 +992,17 @@
         "artist": "Jefferson Costa",
         "title": "Jeremias: Pele",
         "edition": "Panini / Graphic MSP · edição brasileira",
-        "why": "Abre a trilogia e funciona por si: Jeremias deixa de ser coadjuvante e encara o racismo.",
+        "why": "Rafael Calça assina o roteiro e Jefferson Costa, a arte. O primeiro volume da trilogia acompanha Jeremias diante do racismo.",
         "source": "https://panini.com.br/jeremias-pele-graphic-msp-capa-dura-amshc001r5",
-        "table": "E09-10"
+        "table": "E09-10",
+        "extraSource": "https://aner.org.br/noticias/jeremias-pele-ganha-o-premio-jabuti-na-categoria-historias-em-quadrinhos-2"
       },
       {
         "artist": "John Romita Jr.",
         "title": "Demolidor: O Homem Sem Medo",
-        "edition": "Panini · edição brasileira",
+        "edition": "Panini · edição brasileira, Marvel de Bolso",
         "why": "A origem do herói num arco fechado de Frank Miller e Romita Jr.",
-        "source": "https://panini.com.br/demolidor-o-homem-sem-medo",
+        "source": "https://venda.panini.com.br/demolidor-o-homem-sem-medo-marvel-de-bolso",
         "table": "L01-02"
       },
       {
@@ -1008,7 +1010,7 @@
         "title": "Reino do Amanhã",
         "edition": "Panini · edição brasileira, DC de Bolso",
         "why": "Minissérie fechada escrita por Waid e pintada por Alex Ross. Não precisa acompanhar as mensais.",
-        "source": "https://panini.com.br/reino-do-amanha-dc-de-bolso",
+        "source": "https://panini.com.br/reino-do-amanha-dc-de-bolso1",
         "table": "J01-02"
       },
       {
@@ -1070,7 +1072,7 @@
         "artist": "Paolo Mottura",
         "title": "Moby Dick",
         "edition": "Panini · edição brasileira",
-        "why": "Adaptação em história fechada, boa para conhecer a arte de Mottura fora das séries mensais.",
+        "why": "Francesco Artibani adapta o romance de Herman Melville, com desenhos de Paolo Mottura. A aventura da Disney cabe em um volume.",
         "source": "https://ppgletras.furg.br/images/DOCUMENTOS/LIVRO.pdf#page=169",
         "table": "J39-40",
         "extraSource": "https://elite-creator.com/en/artists/paolo-mottura/"
@@ -1195,13 +1197,14 @@
       },
       {
         "artist": "Paolo Mottura",
-        "statusLabel": "Retirada de pedidos anteriores",
+        "statusLabel": "Retirada de encomendas anunciada pela agência",
         "checkedAt": "1 dez 2026",
         "service": "Encomendas anunciadas pela agência",
-        "access": "Retirada no evento de 3 a 6/12 ou envio. Modalidades marcadas como indisponíveis na consulta; exemplo útil só para quem já encomendou.",
+        "access": "A agência anuncia retirada no evento de 3 a 6/12 ou envio. Consulte a agência sobre vagas para novas encomendas.",
         "table": "J39-40",
         "source": "https://elite-creator.com/en/artists/paolo-mottura/",
-        "price": "€100 a €2.000 publicados pela agência; sem vagas indicadas."
+        "price": "€ 100 a € 2.000 conforme técnica e formato na tabela da agência. Consultar disponibilidade.",
+        "priceSource": "https://elite-creator.com/en/artists/paolo-mottura/"
       },
       {
         "artist": "Daniel HDR",
@@ -1230,7 +1233,14 @@
       "state": "anunciada",
       "stage": "Em pré-venda",
       "detail": "Reúne os álbuns já publicados Entropia, Parallax e Convergência. A novidade na história é a aventura extra Eclosão, apresentada pela Panini como inédita.",
-      "source": "https://panini.com.br/astronauta-integral-vol-2"
+      "source": "https://panini.com.br/astronauta-integral-vol-2",
+      "creditSource": "https://www.planocritico.com/especial-graphic-msp-cronologia-de-publicacoes/",
+      "contributors": [
+        {
+          "name": "Cris Peter",
+          "role": "cores em Entropia, Parallax e Convergência"
+        }
+      ]
     },
     "A Fábrica – edição integral": {
       "editionId": "obra:a fabrica – edicao integral|trem fantasma",
@@ -1245,7 +1255,14 @@
       "kind": "integral",
       "state": "anunciada",
       "detail": "Reúne pela primeira vez os cinco álbuns da L&PM, de 1985 a 1990. A Cyberpulp acrescenta 18 tiras restauradas que ficaram fora dos álbuns, 12 dominicais coloridas, textos inéditos e prefácio de Miguel Paiva.",
-      "source": "https://www.cyberpulp.com.br/ed-mort-integral"
+      "source": "https://www.cyberpulp.com.br/ed-mort-integral",
+      "contributors": [
+        {
+          "name": "Luis Fernando Verissimo",
+          "role": "roteiro"
+        }
+      ],
+      "creditSource": "https://www.cyberpulp.com.br/ed-mort-integral"
     },
     "Batman: A Gárgula de Gotham – Edição de Luxo": {
       "editionId": "obra:batman: a gargula de gotham – edicao de luxo|panini",
@@ -1273,7 +1290,14 @@
       "state": "anunciada",
       "stage": "Em pré-venda",
       "detail": "Primeira edição brasileira de Teen Titans: Together, acompanhando a publicação original da DC em 2026. Arte de Gabriel Picolo, roteiro de Kami Garcia; não há extra inédito anunciado.",
-      "source": "https://panini.com.br/jovens-titas-unidos"
+      "source": "https://panini.com.br/jovens-titas-unidos",
+      "contributors": [
+        {
+          "name": "Kami Garcia",
+          "role": "roteiro"
+        }
+      ],
+      "creditSource": "https://panini.com.br/jovens-titas-unidos"
     },
     "Spawn #1: Edição Comemorativa de 35 Anos": {
       "editionId": "obra:spawn #1: edicao comemorativa de 35 anos|panini",
@@ -1329,7 +1353,7 @@
       "kind": "variante",
       "detail": "Já saiu de forma independente em 2023 e pela MPEG em 2025. A CCXP26 recebe a capa variante."
     },
-    "Mirabelem: Escolha": {
+    "Crônicas de Mirabelem: Escolha": {
       "editionId": "obra:mirabelem: escolha|",
       "origin": "br",
       "kind": "historia",
@@ -1345,7 +1369,13 @@
       "state": "anunciada",
       "stage": "Edição anunciada",
       "detail": "O volume reúne três histórias novas. A campanha prevê entrega de recompensas na CCXP; não confirma venda aberta.",
-      "source": "https://www.catarse.com.br/spm6"
+      "source": "https://www.catarse.com.br/spm6",
+      "contributors": [
+        {
+          "name": "Samuel Bono",
+          "role": "arte"
+        }
+      ]
     },
     "Ira dos Ventos: Kami Kaze": {
       "editionId": "obra:ira dos ventos: kami kaze|",
@@ -1356,7 +1386,7 @@
       "detail": "Talessak lista o título entre seus lançamentos na mesa M09-10.",
       "source": "https://www.talessak.com/news/2026/8/2/ccxp-2026"
     },
-    "Minski: Rolê no shopping": {
+    "Minski - Um rolê no shopping": {
       "editionId": "obra:minski: role no shopping|",
       "origin": "br",
       "kind": "historia",
@@ -1378,7 +1408,19 @@
       "kind": "historia",
       "state": "prevista",
       "stage": "Edição original prevista",
-      "detail": "A série nova foi anunciada nos EUA. Não confundir com Alias, de 2001, já publicado no Brasil."
+      "detail": "A série nova foi anunciada nos EUA. Não confundir com Alias, de 2001, já publicado no Brasil.",
+      "source": "https://prhcomics.com/book/?isbn=75960621746500111",
+      "contributors": [
+        {
+          "name": "Michael Gaydos",
+          "role": "ilustração"
+        },
+        {
+          "name": "David Mack",
+          "role": "capa"
+        }
+      ],
+      "creditSource": "https://prhcomics.com/book/?isbn=75960621746500111"
     },
     "Zezé Butiá na Capital do Passado": {
       "editionId": "obra:zeze butia na capital do passado|",
@@ -1386,7 +1428,13 @@
       "origin": "br",
       "kind": "historia",
       "detail": "Novo título anunciado por Hyamara Ilustrações em colaboração com JururuArt. Não atribuímos à obra a editora mencionada para outro livro no perfil.",
-      "source": "https://ccxp.com.br/lineup-av/275578914/hyamara-ilustracoes/"
+      "source": "https://ccxp.com.br/lineup-av/275578914/hyamara-ilustracoes/",
+      "contributors": [
+        {
+          "name": "JururuArt",
+          "role": "colaboração"
+        }
+      ]
     },
     "Espalhando sementes": {
       "editionId": "obra:espalhando sementes|independente",
@@ -1410,14 +1458,29 @@
       "origin": "br",
       "kind": "historia",
       "detail": "Primeiro título do universo de fantasia sombria de Israel Subirá e Guilherme Match. É mangá brasileiro, não tradução de série japonesa; a presença na CCXP não implica exclusividade.",
-      "source": "https://mukogawa.com/autores/"
+      "source": "https://mukogawa.com/autores/",
+      "creditSource": "https://foradoplastico.com.br/muko-gawa-bleeding-light-manga-brasileiro-de-dark-fantasy-sera-lancado-em-dezembro/",
+      "contributors": [
+        {
+          "name": "Israel Subira",
+          "role": "roteiro"
+        }
+      ]
     },
     "The Ensenada Fish Taco Experience": {
       "editionId": "obra:the ensenada fish taco experience|independente",
       "kind": "traducao",
       "state": "anunciada",
       "stage": "Edição em português anunciada",
-      "detail": "A versão impressa em português foi anunciada para 2027. A história já circula em inglês."
+      "detail": "A versão impressa em português foi anunciada para 2027. A história já circula em inglês.",
+      "source": "https://foradoplastico.com.br/janaina-luna-e-pedro-cobiaco-lancam-hq-e-revelam-novos-projetos-para-2027/",
+      "contributors": [
+        {
+          "name": "Janaína Luna",
+          "role": "roteiro"
+        }
+      ],
+      "creditSource": "https://foradoplastico.com.br/janaina-luna-e-pedro-cobiaco-lancam-hq-e-revelam-novos-projetos-para-2027/"
     },
     "HQ-Repórter: Reportagens em Quadrinhos de Carol Ito": {
       "editionId": "obra:hq-reporter: reportagens em quadrinhos de carol ito|independente",
@@ -1449,7 +1512,13 @@
       "kind": "adaptacao",
       "detail": "É a primeira adaptação literária em quadrinhos de Thiago Souto. Não confundir com a adaptação de Jiro Takahashi e Eloar Guazzelli.",
       "state": "anunciada",
-      "source": "https://ccxp.com.br/lineup-av/275579113/thiago-souto/"
+      "source": "https://ccxp.com.br/lineup-av/275579113/thiago-souto/",
+      "contributors": [
+        {
+          "name": "Machado de Assis",
+          "role": "autor do romance"
+        }
+      ]
     },
     "E Então Me Descobri": {
       "editionId": "obra:e entao me descobri|independente",
@@ -1462,14 +1531,38 @@
       "origin": "br",
       "kind": "historia",
       "detail": "HQ brasileira de Mistifório com roteiro de Alexandre Esquitini e Tiago Santineli e arte de Janis.",
-      "source": "https://www.mistiforio.com/santineli"
+      "source": "https://www.mistiforio.com/ccxp",
+      "contributors": [
+        {
+          "name": "Tiago Santineli",
+          "role": "corroteiro"
+        }
+      ]
     },
     "Testemunhos da Ira": {
       "editionId": "obra:testemunhos da ira|mistiforio",
       "origin": "br",
       "kind": "historia",
       "detail": "História com roteiro de Alexandre Esquitini e arte de Maurício Owada. É uma HQ do universo da editora, não uma nova edição do Bestiário da Ira.",
-      "source": "https://www.mistiforio.com/testemunhosdaira"
+      "source": "https://www.mistiforio.com/ccxp",
+      "contributors": [
+        {
+          "name": "Maurício Owada",
+          "role": "desenho"
+        },
+        {
+          "name": "P.R. Soliver",
+          "role": "cores"
+        },
+        {
+          "name": "Cauê Moura",
+          "role": "curadoria"
+        },
+        {
+          "name": "Bulba",
+          "role": "curadoria"
+        }
+      ]
     },
     "Cara-Unicórnio: Baile do Pirulito e Outras Histórias": {
       "editionId": "obra:cara-unicornio: baile do pirulito e outras historias|independente",
@@ -1491,12 +1584,20 @@
     "O Soldado e a Bruma": {
       "editionId": "obra:o soldado e a bruma|",
       "origin": "br",
-      "kind": "historia"
+      "kind": "historia",
+      "creditSource": "https://www.bnews.com.br/noticias/bnews-pop/ccxp-26-tera-12-quadrinistas-e-ilustradores-baianos-na-artists-valley-conheca.html",
+      "contributors": [
+        {
+          "name": "Lillo Parra",
+          "role": "roteiro"
+        }
+      ]
     },
     "Nem Um Dia de Sossego 3": {
       "editionId": "obra:nem um dia de sossego 3|",
       "origin": "br",
-      "kind": "coletanea"
+      "kind": "coletanea",
+      "creditSource": "https://www.catarse.com.br/nemumdia3"
     },
     "Arte Original": {
       "editionId": "obra:arte original|risco editora",
@@ -1515,7 +1616,7 @@
       "kind": "historia",
       "state": "publicada",
       "detail": "A CCXP anuncia a apresentação do segundo volume. O próprio autor já havia anunciado lançamento em Salvador em 26/07/2026.",
-      "source": "https://www.catarse.com.br/murago_hq"
+      "source": "https://new.ccxp.com.br/lineup-av/275579490/rafa-kachec/"
     },
     "Uma Viagem ao Japão": {
       "editionId": "obra:uma viagem ao japao|independente / sapos voadores",
@@ -1526,7 +1627,13 @@
       "origin": "br",
       "kind": "historia",
       "detail": "HQ autobiográfica de Jéssica Góes. Reúne quatro episódios e tiras sobre a mudança do Rio para Belo Horizonte. O título já constava na vitrine do FIQ; a estreia na CCXP não foi estabelecida.",
-      "source": "https://quadrinhos.art/hq/koe-ze/"
+      "source": "https://quadrinhos.art/hq/koe-ze/",
+      "contributors": [
+        {
+          "name": "Anderson Shon",
+          "role": "edição"
+        }
+      ]
     },
     "Favela Mágica": {
       "editionId": "obra:favela magica|",
@@ -1541,51 +1648,100 @@
       "origin": "br",
       "kind": "historia",
       "detail": "Quarto álbum da série, lançado originalmente em 2018. A edição em capa dura de 2022 é posterior.",
-      "source": "https://panini.com.br/astronauta-entropia-graphic-msp-capa-cartao"
+      "source": "https://panini.com.br/astronauta-entropia-graphic-msp-capa-cartao",
+      "creditSource": "https://www.guiadosquadrinhos.com/edicao/graphic-msp-n-21/gr011104/142709",
+      "contributors": [
+        {
+          "name": "Cris Peter",
+          "role": "cores"
+        }
+      ]
     },
     "Astronauta: Parallax": {
       "editionId": "obra:astronauta: parallax|panini",
       "origin": "br",
       "kind": "historia",
       "detail": "Quinto álbum, publicado originalmente em 2020. As reimpressões não mudam a data de estreia da história.",
-      "source": "https://venda.panini.com.br/astronauta-parallax-graphic-msp-capa-cartao"
+      "source": "https://venda.panini.com.br/astronauta-parallax-graphic-msp-capa-cartao",
+      "creditSource": "https://www.planocritico.com/critica-astronauta-parallax/",
+      "contributors": [
+        {
+          "name": "Cris Peter",
+          "role": "cores"
+        }
+      ]
     },
     "Astronauta: Convergência": {
       "editionId": "obra:astronauta: convergencia|panini",
       "origin": "br",
       "kind": "historia",
       "detail": "Sexto álbum, de 2022. Conclui o arco principal e já existia antes da coletânea com a história extra Eclosão.",
-      "source": "https://panini.com.br/astronauta-convergencia-graphic-msp-capa-dura"
+      "source": "https://panini.com.br/astronauta-convergencia-graphic-msp-capa-dura",
+      "creditSource": "https://guiadosquadrinhos.com/edicao/graphic-msp-n-35/gr011104/169409",
+      "contributors": [
+        {
+          "name": "Cris Peter",
+          "role": "cores"
+        }
+      ]
     },
     "Ed Mort: O Sequestro do Zagueiro Central": {
       "editionId": "obra:ed mort: o sequestro do zagueiro central|l&pm",
       "origin": "br",
       "kind": "historia",
       "detail": "Álbum da série original da L&PM, posteriormente reunido em Ed Mort Integral.",
-      "source": "https://www.cyberpulp.com.br/ed-mort-integral"
+      "source": "https://www.cyberpulp.com.br/ed-mort-integral",
+      "contributors": [
+        {
+          "name": "Luis Fernando Verissimo",
+          "role": "roteiro"
+        }
+      ],
+      "creditSource": "https://www.cyberpulp.com.br/ed-mort-integral"
     },
     "Ed Mort: Conexão Nazista": {
       "editionId": "obra:ed mort: conexao nazista|l&pm",
       "origin": "br",
       "kind": "historia",
       "detail": "Álbum da série original da L&PM, posteriormente reunido em Ed Mort Integral.",
-      "source": "https://www.cyberpulp.com.br/ed-mort-integral"
+      "source": "https://www.cyberpulp.com.br/ed-mort-integral",
+      "contributors": [
+        {
+          "name": "Luis Fernando Verissimo",
+          "role": "roteiro"
+        }
+      ],
+      "creditSource": "https://www.cyberpulp.com.br/ed-mort-integral"
     },
     "Ed Mort: Com a Mão no Milhão": {
       "editionId": "obra:ed mort: com a mao no milhao|l&pm",
       "origin": "br",
       "kind": "historia",
       "detail": "Álbum da série original da L&PM, posteriormente reunido em Ed Mort Integral.",
-      "source": "https://www.cyberpulp.com.br/ed-mort-integral"
+      "source": "https://www.cyberpulp.com.br/ed-mort-integral",
+      "contributors": [
+        {
+          "name": "Luis Fernando Verissimo",
+          "role": "roteiro"
+        }
+      ],
+      "creditSource": "https://www.cyberpulp.com.br/ed-mort-integral"
     },
     "Ed Mort: Disneyworld Blues": {
       "editionId": "obra:ed mort: disneyworld blues|l&pm",
       "origin": "br",
       "kind": "historia",
       "detail": "Álbum da série original da L&PM, posteriormente reunido em Ed Mort Integral.",
-      "source": "https://www.cyberpulp.com.br/ed-mort-integral"
+      "source": "https://www.cyberpulp.com.br/ed-mort-integral",
+      "contributors": [
+        {
+          "name": "Luis Fernando Verissimo",
+          "role": "roteiro"
+        }
+      ],
+      "creditSource": "https://www.cyberpulp.com.br/ed-mort-integral"
     },
-    "Frauzio (integral) vol. 1": {
+    "Omnibus do Frauzio (Volume 01)": {
       "editionId": "obra:frauzio (integral) vol. 1|tabula",
       "origin": "br",
       "kind": "integral",
@@ -1628,7 +1784,7 @@
       "editionId": "obra:labirinto|mino (2017); darkside (2022)",
       "origin": "br",
       "kind": "reedicao",
-      "detail": "Já publicado pela Mino em 2017. A edição da DarkSide de 2022 é uma republicação da HQ, não estreia da história.",
+      "detail": "A HQ de Thiago Souto saiu pela Mino em 2017 e ganhou nova edição pela DarkSide em 2022. Esta ficha reúne as duas publicações.",
       "source": "https://darkside.blog.br/lancamento-labirinto-por-thiago-souto/"
     },
     "Mikrokosmos": {
@@ -1650,28 +1806,70 @@
       "origin": "br",
       "kind": "adaptacao",
       "detail": "Adaptação de Lima Barreto por Davi Calil. Abriu a coleção Clássicos ao Quadrado da Via Lúdica em 2025, não em 2026.",
-      "source": "https://editoravialudica.com.br/livro/o-homem-que-sabia-javanes/"
+      "source": "https://editoravialudica.com.br/livro/o-homem-que-sabia-javanes/",
+      "contributors": [
+        {
+          "name": "Lima Barreto",
+          "role": "autor do conto"
+        }
+      ],
+      "creditSource": "https://editoravialudica.com.br/livro/o-homem-que-sabia-javanes/"
     },
     "Ordem Paranormal Vol. 1 — Iniciação": {
       "editionId": "obra:ordem paranormal vol. 1 — iniciacao|jambo",
       "origin": "br",
       "kind": "adaptacao",
       "detail": "Roteiro de Fábio Yabu e arte de Akila na adaptação da primeira temporada da série de RPG de Cellbit.",
-      "source": "https://jamboeditora.com.br/produto/ordem-paranormal-iniciacao/"
+      "source": "https://jamboeditora.com.br/produto/ordem-paranormal-iniciacao/",
+      "contributors": [
+        {
+          "name": "Akila",
+          "role": "arte"
+        },
+        {
+          "name": "Rafael “Cellbit” Lange",
+          "role": "criação do RPG"
+        },
+        {
+          "name": "Caio Pegado",
+          "role": "arte-final"
+        },
+        {
+          "name": "Renan Lino",
+          "role": "cores"
+        },
+        {
+          "name": "Davi Pinheiro",
+          "role": "cores"
+        }
+      ],
+      "creditSource": "https://jamboeditora.com.br/produto/ordem-paranormal-iniciacao/"
     },
-    "Ordem Paranormal: Desconjuração — Parte 2": {
+    "Ordem Paranormal Vol. 5 — Desconjuração Parte 2": {
       "editionId": "obra:ordem paranormal: desconjuracao — parte 2|jambo",
       "origin": "br",
       "kind": "adaptacao",
       "detail": "Quinto volume das HQs de Ordem Paranormal: adapta a segunda metade de Desconjuração. Não é uma reimpressão da Parte 1.",
-      "source": "https://jamboeditora.com.br/produto/pre-venda-ordem-paranormal-vol-5-desconjuracao-parte-2/"
+      "source": "https://jamboeditora.com.br/produto/pre-venda-ordem-paranormal-vol-5-desconjuracao-parte-2/",
+      "contributors": [
+        {
+          "name": "Akila",
+          "role": "arte"
+        },
+        {
+          "name": "Rafael “Cellbit” Lange",
+          "role": "criação do RPG"
+        }
+      ],
+      "creditSource": "https://jamboeditora.com.br/produto/pre-venda-ordem-paranormal-vol-5-desconjuracao-parte-2/"
     },
     "Pipa: Voo": {
       "editionId": "obra:pipa: voo|panini / graphic msp",
       "origin": "br",
       "kind": "historia",
       "detail": "História da Graphic MSP em que Helô D’Angelo reinterpreta Pipa. A Panini lista versões em capa dura e capa cartão do mesmo título.",
-      "source": "https://panini.com.br/pipa-graphic-msp-capa-dura"
+      "source": "https://panini.com.br/pipa-graphic-msp-capa-dura",
+      "creditSource": "https://www.correiodocidadao.com.br/curta/helo-dangelo-aborda-jornada-de-autodescoberta-de-pipa-em-nova-graphic-msp/"
     },
     "Turma da Mata: Muralha": {
       "editionId": "obra:turma da mata: muralha|panini / graphic msp",
@@ -1744,7 +1942,13 @@
       "kind": "historia",
       "state": "publicada",
       "detail": "Segundo volume da fase iniciada em 2021. A edição da Zapata é de 2025 e traz uma HQ curta de Daniel Esteves. A mesa E35 o destaca em 2026, sem nova edição confirmada.",
-      "source": "https://zapataedicoes.com.br/produto/homem-grilo-volume-02/"
+      "source": "https://zapataedicoes.com.br/produto/homem-grilo-volume-02/",
+      "contributors": [
+        {
+          "name": "Fred Hildebrand",
+          "role": "arte e capa"
+        }
+      ]
     },
     "Mayara & Annabelle: Conflitos Internos — Parte 1": {
       "editionId": "obra:mayara & annabelle: conflitos internos — parte 1|conrad",
@@ -1786,7 +1990,7 @@
     "Horário de Verão vol. 4 [DEMO]": {
       "editionId": "obra:horario de verao vol. 4 [demo]|",
       "origin": "br",
-      "detail": "O item do guia é uma amostra. O volume 4 completo é o último da série brasileira, com lançamento e retirada para apoiadores anunciados na feira.",
+      "detail": "O item do guia é uma amostra. O volume 4 completo é o último da série brasileira, com lançamento e retirada para apoiadores anunciados na feira. Na amostra digital, Hayde assina roteiro, desenho e diagramação.",
       "source": "https://catarse.com.br/horario_de_verao_vol_4"
     },
     "Sebastian Macabro #1": {
@@ -1817,7 +2021,13 @@
       "kind": "historia",
       "state": "publicada",
       "detail": "HQ de Anderson Shon e Daniel Cesart. A Malê anunciou o lançamento em abril, na Bienal da Bahia; não há prova de nova edição na CCXP.",
-      "source": "https://www.editoramale.com.br/single-post/editora-mal%C3%AA-participa-da-bienal-do-livro-bahia-2026-com-estande-individual-e-lan%C3%A7amentos-de-livros"
+      "source": "https://www.editoramale.com.br/single-post/editora-mal%C3%AA-participa-da-bienal-do-livro-bahia-2026-com-estande-individual-e-lan%C3%A7amentos-de-livros",
+      "contributors": [
+        {
+          "name": "Daniel Cesart",
+          "role": "coautoria"
+        }
+      ]
     },
     "Lápis Cor de Melanina": {
       "editionId": "obra:lapis cor de melanina|",
@@ -1833,14 +2043,16 @@
       "state": "prevista",
       "stage": "Edição prevista para 2027",
       "detail": "Em novembro, Hugo Canuto disse que a HQ ainda estava em produção, com edição prevista para o início de 2027. Não há confirmação de venda na CCXP26.",
-      "source": "https://www.bahianoticias.com.br/bnhall/noticia/11269-hugo-canuto-leva-quadrinhos-sobre-os-orixas-a-china-e-anuncia-novo-livro-em-homenagem-a-yemanja"
+      "source": "https://www.bahianoticias.com.br/bnhall/noticia/11269-hugo-canuto-leva-quadrinhos-sobre-os-orixas-a-china-e-anuncia-novo-livro-em-homenagem-a-yemanja",
+      "creditSource": "https://www.bahianoticias.com.br/bnhall/noticia/11269-hugo-canuto-leva-quadrinhos-sobre-os-orixas-a-china-e-anuncia-novo-livro-em-homenagem-a-yemanja"
     },
     "MSP 90": {
       "editionId": "obra:msp 90|panini",
       "origin": "br",
       "kind": "coletanea",
-      "detail": "Antologia de 2025 com releituras em homenagem a Mauricio de Sousa. Capa dura e cartão são formatos da mesma seleção.",
-      "source": "https://panini.com.br/msp-90-capa-cartao"
+      "detail": "A antologia homenageia os 90 anos de Mauricio de Sousa. A Panini publicou versões em capa dura e capa cartão. A lista de participantes documenta a equipe da coletânea.",
+      "source": "https://panini.com.br/msp-90-capa-cartao",
+      "creditSource": "https://blog.catarse.com.br/post/mais-da-metade-dos-artistas-selecionados-para-a-msp90-passou-pelo-catarse"
     },
     "MSP 90 – Mauricio de Sousa por 90 artistas": {
       "editionId": "obra:msp 90 – mauricio de sousa por 90 artistas|",
@@ -1855,6 +2067,2214 @@
       "kind": "reedicao",
       "detail": "A edição da Mino de 2019 retoma a obra já lançada no Brasil em 2008. Adiciona prefácio, entrevista e material de processo, não uma nova história.",
       "source": "https://universohq.com/noticias/mesmo-delivery-de-rafael-grampa-ganha-especial-de-10-anos-pela-mino-com-bookplate-autografado/"
+    },
+    "Torto arado: Romance em quadrinhos – Vol. 1": {
+      "editionId": "obra:torto arado: romance em quadrinhos – vol. 1|todavia",
+      "kind": "adaptacao",
+      "state": "publicada",
+      "detail": "A adaptação do romance de Itamar Vieira Junior foi lançada no Festival Internacional de Quadrinhos de Belo Horizonte em novembro de 2026.",
+      "source": "https://www.ufmg.br/comunicacao/radio-ufmg-educativa/publicacoes/noticias-externas/da-prosa-aos-tracos-benne-oliveira-detalha-a-adaptacao-de-torto-arado-em-quadrinhos/",
+      "contributors": [
+        {
+          "name": "Itamar Vieira Junior",
+          "role": "autor do romance"
+        },
+        {
+          "name": "Elisa v. Randow",
+          "role": "capa"
+        }
+      ],
+      "creditSource": "https://todavialivros.com.br/livros/torto-arado-romance-em-quadrinhos-vol-1"
+    },
+    "Braba – Antologia Brasileira de Quadrinhos": {
+      "editionId": "obra:braba – antologia brasileira de quadrinhos|mino",
+      "kind": "coletanea",
+      "detail": "A edição da Mino reúne 13 histórias. A Fantagraphics publicou a versão em inglês. A ficha brasileira tem ISBN 9786589737551.",
+      "source": "https://premiojabuti.microsoftcrmportals.com/jabuti/catalogo-0nline-jabuti-2o25.pdf#page=18",
+      "creditSource": "https://www.fantagraphics.com/products/braba-a-brazilian-comics-anthology",
+      "contributors": [
+        {
+          "name": "Janaína de Luna",
+          "role": "curadoria"
+        },
+        {
+          "name": "Amanda Miranda",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "Bruno Seelig",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "Diego Sanchez",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "Gabriel Goes",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "Jefferson Costa",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "Jéssica Groke",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "Sirlene Barbosa",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "João Pinheiro",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "Cris Eiko",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "Paulo Crumbim",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "Pedro Cobiaco",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "Pedro Franz",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "Rafael Coutinho",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "Shiko",
+          "role": "participação na antologia"
+        }
+      ]
+    },
+    "Como Fazer Amigos e Enfrentar Fantasmas": {
+      "editionId": "obra:como fazer amigos e enfrentar fantasmas|jbc",
+      "kind": "reedicao",
+      "state": "publicada",
+      "detail": "A JBC reeditou em 2024 a HQ independente de 2019, com capa nova e extras. O impresso tem ISBN 9786555947236 e o e-book tem ISBN 9786555948134.",
+      "source": "https://editorajbc.com.br/2024/10/10/lancamento-como-fazer-amigos-e-enfrentar-fantasmas/",
+      "creditSource": "https://editorajbc.com.br/start/colecao/como-fazer-amigos/vol/como-fazer-amigos-e-enfrentar-fantasmas/",
+      "contributors": [
+        {
+          "name": "Eric Peleias",
+          "role": "roteiro"
+        },
+        {
+          "name": "Edi Carlos Rodrigues",
+          "role": "produção executiva"
+        },
+        {
+          "name": "Marcelo Del Greco",
+          "role": "edição"
+        }
+      ]
+    },
+    "Panorama": {
+      "editionId": "obra:panorama|selo outside.co",
+      "source": "https://quadrinhos.art/hq/panorama/",
+      "contributors": [
+        {
+          "name": "Natália Sierpinski",
+          "role": "roteiro"
+        },
+        {
+          "name": "Caru Moutsopoulos",
+          "role": "colaboração"
+        },
+        {
+          "name": "Karina Okamoto",
+          "role": "revisão"
+        }
+      ]
+    },
+    "O Livro das Almas Perdidas e O Farol dos Condenados": {
+      "editionId": "obra:o livro das almas perdidas|tabula",
+      "kind": "coletanea",
+      "detail": "Edição da Tábula que reúne duas histórias desenhadas por Enrique Breccia.",
+      "source": "https://www.tabulaeditora.com.br/o-livro-das-almas-perdidas-e-o-farol-dos-condenados",
+      "contributors": [
+        {
+          "name": "Eduardo Mazzitelli",
+          "role": "roteiro de O Livro das Almas Perdidas"
+        },
+        {
+          "name": "Walter Slavich",
+          "role": "roteiro de O Farol dos Condenados"
+        }
+      ],
+      "creditSource": "https://www.tabulaeditora.com.br/o-livro-das-almas-perdidas-e-o-farol-dos-condenados"
+    },
+    "O Espetacular Homem-Aranha (2025) 10": {
+      "editionId": "obra:o espetacular homem-aranha (2025) 10|panini / marvel",
+      "state": "publicada",
+      "detail": "A revista brasileira reúne os números 6 e 7 de The Amazing Spider-Man (2025).",
+      "source": "https://panini.com.br/o-espetacular-homem-aranha-2025-10",
+      "creditSource": "https://www.comics.org/issue/2747787/?display=grid",
+      "contributors": [
+        {
+          "name": "Joe Kelly",
+          "role": "roteiro"
+        },
+        {
+          "name": "Erick Arciniega",
+          "role": "cores"
+        },
+        {
+          "name": "John Romita Jr.",
+          "role": "desenho"
+        }
+      ]
+    },
+    "O Espetacular Homem-Aranha (2025) 11": {
+      "editionId": "obra:o espetacular homem-aranha (2025) 11|panini / marvel",
+      "state": "publicada",
+      "detail": "A revista brasileira reúne os números 8 e 9 de The Amazing Spider-Man (2025).",
+      "source": "https://panini.com.br/o-espetacular-homem-aranha-2025-11",
+      "creditSource": "https://www.comics.org/issue/2757436/?issue_detail=2",
+      "contributors": [
+        {
+          "name": "Joe Kelly",
+          "role": "roteiro"
+        },
+        {
+          "name": "Erick Arciniega",
+          "role": "cores"
+        },
+        {
+          "name": "Todd Nauck",
+          "role": "desenho e arte-final"
+        }
+      ]
+    },
+    "O Prédio": {
+      "editionId": "obra:o predio|yosemite",
+      "source": "https://felipefolgosi.com/livros/",
+      "creditSource": "https://felipefolgosi.com/livros/",
+      "contributors": [
+        {
+          "name": "Rafael Oliveira",
+          "role": "desenho e arte-final"
+        },
+        {
+          "name": "Gabriel Ângelo",
+          "role": "cores"
+        }
+      ]
+    },
+    "Lambo": {
+      "editionId": "obra:lambo|yosemite",
+      "source": "https://felipefolgosi.com/livros/",
+      "creditSource": "https://felipefolgosi.com/livros/",
+      "contributors": [
+        {
+          "name": "Adalberto Gonçalves",
+          "role": "arte"
+        },
+        {
+          "name": "Marco Pelandra",
+          "role": "cores"
+        }
+      ]
+    },
+    "Knock Me Out": {
+      "editionId": "obra:knock me out|yosemite",
+      "source": "https://felipefolgosi.com/livros/",
+      "creditSource": "https://felipefolgosi.com/livros/",
+      "contributors": [
+        {
+          "name": "Henrique Pereira",
+          "role": "desenho"
+        },
+        {
+          "name": "Téo Pinheiro",
+          "role": "arte-final"
+        },
+        {
+          "name": "Vinicius Towsend",
+          "role": "cores"
+        }
+      ]
+    },
+    "Omega": {
+      "editionId": "obra:omega|yosemite",
+      "source": "https://felipefolgosi.com/livros/",
+      "creditSource": "https://felipefolgosi.com/livros/",
+      "contributors": [
+        {
+          "name": "Chris Ciuffi",
+          "role": "desenho e arte-final"
+        },
+        {
+          "name": "Vinicius Towsend",
+          "role": "cores"
+        }
+      ]
+    },
+    "Um Outro Dia": {
+      "editionId": "obra:um outro dia|yosemite",
+      "source": "https://felipefolgosi.com/livros/",
+      "creditSource": "https://felipefolgosi.com/livros/",
+      "contributors": [
+        {
+          "name": "Leandro Casco",
+          "role": "arte"
+        },
+        {
+          "name": "Victor Uchoa",
+          "role": "cores"
+        }
+      ]
+    },
+    "Birthright vol. 1": {
+      "editionId": "obra:birthright vol. 1|comix zone",
+      "source": "https://comixzone.com.br/produto/birthright/",
+      "creditSource": "https://comixzone.com.br/produto/birthright/",
+      "contributors": [
+        {
+          "name": "Joshua Williamson",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "Dark Ride: Parque de Horrores": {
+      "editionId": "obra:dark ride: parque de horrores|devir",
+      "source": "https://devir.com.br/dark-ride-parque-dos-horrores/",
+      "creditSource": "https://devir.com.br/dark-ride-parque-dos-horrores/",
+      "contributors": [
+        {
+          "name": "Joshua Williamson",
+          "role": "roteiro"
+        },
+        {
+          "name": "Marquito Maia",
+          "role": "tradução"
+        }
+      ]
+    },
+    "Hoje Eu Quero Voltar Sozinho": {
+      "editionId": "obra:hoje eu quero voltar sozinho|seguinte",
+      "source": "https://www.bnews.com.br/noticias/bnews-pop/ccxp-26-tera-12-quadrinistas-e-ilustradores-baianos-na-artists-valley-conheca.html",
+      "creditSource": "https://www.bnews.com.br/noticias/bnews-pop/ccxp-26-tera-12-quadrinistas-e-ilustradores-baianos-na-artists-valley-conheca.html",
+      "contributors": [
+        {
+          "name": "Daniel Ribeiro",
+          "role": "roteiro e filme original"
+        }
+      ]
+    },
+    "Quimera #0": {
+      "editionId": "obra:quimera #0|ltg press",
+      "source": "https://ltgpress.com.br/produto/quimera-0/",
+      "creditSource": "https://ltgpress.com.br/produto/quimera-0/",
+      "contributors": [
+        {
+          "name": "Rafael Lobo",
+          "role": "coautoria"
+        }
+      ]
+    },
+    "Dóris – Gibi de Menininha Apresenta": {
+      "editionId": "obra:doris – gibi de menininha apresenta|",
+      "source": "https://sombrasdorecife.com.br/portfolio-online-roberta-cirne/",
+      "creditSource": "https://sombrasdorecife.com.br/portfolio-online-roberta-cirne/",
+      "contributors": [
+        {
+          "name": "Dane Taranha",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "Soundtrack": {
+      "editionId": "obra:soundtrack|jbc / jbstudios",
+      "source": "https://editorajbc.com.br/2023/11/14/anuncio-jbc-soundtrack-hq-de-rashid-e-guilherme-match/",
+      "creditSource": "https://editorajbc.com.br/2023/11/14/anuncio-jbc-soundtrack-hq-de-rashid-e-guilherme-match/",
+      "contributors": [
+        {
+          "name": "Rashid",
+          "role": "coautoria"
+        }
+      ]
+    },
+    "Oblivion": {
+      "editionId": "obra:oblivion|",
+      "source": "https://www.laurajardim.art/contato",
+      "creditSource": "https://www.laurajardim.art/contato",
+      "contributors": [
+        {
+          "name": "Fabrício Martins",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "João Cândido: Narrativas da Resistência": {
+      "editionId": "obra:joao candido: narrativas da resistencia|mdhc / ufrrj",
+      "source": "https://www.gov.br/mdh/pt-br/assuntos/noticias/2026/novembro/historia-de-joao-candido-ganha-versao-em-quadrinhos-para-aproximar-novas-geracoes-da-luta-contra-o-racismo",
+      "creditSource": "https://www.gov.br/mdh/pt-br/assuntos/noticias/2026/novembro/historia-de-joao-candido-ganha-versao-em-quadrinhos-para-aproximar-novas-geracoes-da-luta-contra-o-racismo",
+      "contributors": [
+        {
+          "name": "Gabriel Mário",
+          "role": "ilustração"
+        }
+      ]
+    },
+    "O Menino no Espelho: Como Deixei de Voar": {
+      "editionId": "obra:o menino no espelho: como deixei de voar|crivo",
+      "source": "https://www.ufmg.br/comunicacao/radio-ufmg-educativa/publicacoes/noticias-externas/fernando-sabino-em-quadrinhos-fabricio-martins-fala-da-adaptacao-de-o-menino-no-espelho/",
+      "creditSource": "https://www.ufmg.br/comunicacao/radio-ufmg-educativa/publicacoes/noticias-externas/fernando-sabino-em-quadrinhos-fabricio-martins-fala-da-adaptacao-de-o-menino-no-espelho/",
+      "contributors": [
+        {
+          "name": "Fabrício Martins",
+          "role": "roteiro"
+        },
+        {
+          "name": "Fernando Sabino",
+          "role": "autor do romance"
+        }
+      ]
+    },
+    "Avengers: Armageddon #5": {
+      "editionId": "obra:avengers: armageddon #5|marvel",
+      "source": "https://prhcomics.com/book/?isbn=75960621563800541",
+      "creditSource": "https://prhcomics.com/book/?isbn=75960621563800541",
+      "contributors": [
+        {
+          "name": "Chip Zdarsky",
+          "role": "roteiro"
+        },
+        {
+          "name": "Delio Diaz",
+          "role": "ilustração"
+        },
+        {
+          "name": "Frank Alpizar",
+          "role": "ilustração"
+        },
+        {
+          "name": "Ario Anindito",
+          "role": "ilustração"
+        }
+      ]
+    },
+    "Venom #1": {
+      "editionId": "obra:venom #1|marvel",
+      "source": "https://prhcomics.com/book/?isbn=75960621682600121",
+      "creditSource": "https://prhcomics.com/book/?isbn=75960621682600121",
+      "contributors": [
+        {
+          "name": "Charles Soule",
+          "role": "roteiro"
+        },
+        {
+          "name": "Tommaso Bianchi",
+          "role": "ilustração"
+        }
+      ]
+    },
+    "Marvel Gold ’76 #1": {
+      "editionId": "obra:marvel gold ’76 #1|marvel",
+      "source": "https://prhcomics.com/book/?isbn=75960621688800116",
+      "creditSource": "https://prhcomics.com/book/?isbn=75960621688800116",
+      "contributors": [
+        {
+          "name": "Stephanie Phillips",
+          "role": "roteiro"
+        },
+        {
+          "name": "Madibek Musabekov",
+          "role": "ilustração"
+        }
+      ]
+    },
+    "Queen in Black #1": {
+      "editionId": "obra:queen in black #1|marvel",
+      "source": "https://prhcomics.com/book/?isbn=75960621498300138",
+      "creditSource": "https://prhcomics.com/book/?isbn=75960621498300138",
+      "contributors": [
+        {
+          "name": "Al Ewing",
+          "role": "roteiro"
+        },
+        {
+          "name": "Iban Coello",
+          "role": "ilustração"
+        }
+      ]
+    },
+    "Shaolin Cowboy: Staying A.I.Live #2": {
+      "editionId": "obra:shaolin cowboy: staying a.i.live #2|dark horse",
+      "source": "https://prhcomics.com/book/?isbn=76156801595900231",
+      "creditSource": "https://prhcomics.com/book/?isbn=76156801595900231",
+      "contributors": [
+        {
+          "name": "Geof Darrow",
+          "role": "roteiro e ilustração"
+        },
+        {
+          "name": "Ian Herring",
+          "role": "cores"
+        },
+        {
+          "name": "Nate Piekos",
+          "role": "letras"
+        }
+      ]
+    },
+    "Dawnrunner": {
+      "editionId": "obra:dawnrunner|dark horse",
+      "source": "https://digital.darkhorse.com/books/7582392feb7b41d9b749b057f702c1e4/dawnrunner",
+      "creditSource": "https://digital.darkhorse.com/books/7582392feb7b41d9b749b057f702c1e4/dawnrunner",
+      "contributors": [
+        {
+          "name": "David Stewart",
+          "role": "cores"
+        },
+        {
+          "name": "Francesco Segala",
+          "role": "cores"
+        },
+        {
+          "name": "Aditya Bidikar",
+          "role": "letras"
+        }
+      ]
+    },
+    "X-Men: Age of Krakoa by Kieron Gillen Omnibus": {
+      "editionId": "obra:x-men: age of krakoa by kieron gillen omnibus|marvel",
+      "source": "https://prhcomics.com/book/?isbn=9781302966713",
+      "creditSource": "https://prhcomics.com/book/?isbn=9781302966713",
+      "contributors": [
+        {
+          "name": "Kieron Gillen",
+          "role": "autoria"
+        },
+        {
+          "name": "Lucas Werneck",
+          "role": "ilustração"
+        },
+        {
+          "name": "Michele Bandini",
+          "role": "ilustração"
+        },
+        {
+          "name": "Paco Medina",
+          "role": "ilustração"
+        }
+      ]
+    },
+    "X-Men of Apocalypse Omega #1": {
+      "editionId": "obra:x-men of apocalypse omega #1|marvel",
+      "source": "https://prhcomics.com/book/?isbn=75960621273600141",
+      "creditSource": "https://prhcomics.com/book/?isbn=75960621273600141",
+      "contributors": [
+        {
+          "name": "Jeph Loeb",
+          "role": "roteiro"
+        },
+        {
+          "name": "Simone Di Meo",
+          "role": "ilustração"
+        }
+      ]
+    },
+    "X-Men of Apocalypse #4": {
+      "editionId": "obra:x-men of apocalypse #4|marvel",
+      "source": "https://prhcomics.com/book/?isbn=75960621272900441",
+      "creditSource": "https://prhcomics.com/book/?isbn=75960621272900441",
+      "contributors": [
+        {
+          "name": "Jeph Loeb",
+          "role": "roteiro"
+        },
+        {
+          "name": "Simone Di Meo",
+          "role": "ilustração"
+        }
+      ]
+    },
+    "Arcbound vol. 1": {
+      "editionId": "obra:arcbound vol. 1|dark horse",
+      "source": "https://prhcomics.com/book/?isbn=9781506748146",
+      "creditSource": "https://icv2.com/articles/news/view/55417/tom-hardy-collaborates-arcbound",
+      "contributors": [
+        {
+          "name": "Tom Hardy",
+          "role": "colaboração criativa"
+        },
+        {
+          "name": "Scott Snyder",
+          "role": "roteiro"
+        },
+        {
+          "name": "Frank Tieri",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "Teenage Mutant Ninja Turtles: Shredder #10": {
+      "editionId": "obra:teenage mutant ninja turtles: shredder #10|idw publishing",
+      "source": "https://prhcomics.com/book/?isbn=82771403435601031",
+      "creditSource": "https://prhcomics.com/book/?isbn=82771403435601031",
+      "contributors": [
+        {
+          "name": "Dan Watters",
+          "role": "autoria"
+        },
+        {
+          "name": "Giona Zefiro",
+          "role": "ilustração"
+        }
+      ]
+    },
+    "Star Trek: Lower Decks vol. 3 – Second Second Contact": {
+      "editionId": "obra:star trek: lower decks vol. 3 – second second contact|idw publishing",
+      "source": "https://prhcomics.com/book/?isbn=9798887245027",
+      "creditSource": "https://prhcomics.com/book/?isbn=9798887245027",
+      "contributors": [
+        {
+          "name": "Vernon Smith",
+          "role": "ilustração"
+        }
+      ]
+    },
+    "Star Trek: Lower Decks vol. 2 – Mixed Signals": {
+      "editionId": "obra:star trek: lower decks vol. 2 – mixed signals|idw publishing",
+      "source": "https://prhcomics.com/book/?isbn=9798887243917",
+      "creditSource": "https://prhcomics.com/book/?isbn=9798887243917",
+      "contributors": [
+        {
+          "name": "Robby Cook",
+          "role": "ilustração"
+        },
+        {
+          "name": "Vernon Smith",
+          "role": "ilustração"
+        },
+        {
+          "name": "Jack Lawrence",
+          "role": "ilustração"
+        },
+        {
+          "name": "Philip Murphy",
+          "role": "ilustração"
+        }
+      ]
+    },
+    "Cobra Commander #3": {
+      "editionId": "obra:cobra commander #3|image comics / skybound",
+      "source": "https://comicpreviews.com/creators/priscilla-petraites/covers",
+      "creditSource": "https://comicpreviews.com/creators/priscilla-petraites/covers",
+      "contributors": [
+        {
+          "name": "Frank Martin",
+          "role": "capa variante"
+        }
+      ]
+    },
+    "Duke #3": {
+      "editionId": "obra:duke #3|image comics / skybound",
+      "source": "https://www.midtowncomics.com/product/2281670",
+      "creditSource": "https://www.midtowncomics.com/product/2281670",
+      "contributors": [
+        {
+          "name": "Frank Martin",
+          "role": "capa variante"
+        }
+      ]
+    },
+    "Guia Culinário do Falido": {
+      "editionId": "obra:guia culinario do falido|balao editorial",
+      "source": "https://balaoeditorial.com.br/produtos/guia-culinario-do-falido/",
+      "creditSource": "https://balaoeditorial.com.br/produtos/guia-culinario-do-falido/",
+      "contributors": [
+        {
+          "name": "Marília Bruno",
+          "role": "coautoria"
+        },
+        {
+          "name": "Samanta Flôor",
+          "role": "coautoria"
+        },
+        {
+          "name": "Felipe 5Horas",
+          "role": "coautoria"
+        },
+        {
+          "name": "Fernanda Chiella",
+          "role": "coautoria"
+        }
+      ]
+    },
+    "Não Nasci Sabendo": {
+      "editionId": "obra:nao nasci sabendo|selo harvi",
+      "source": "https://revistahumanos.com.br/quadrinhando/quadrinhando/",
+      "creditSource": "https://revistahumanos.com.br/quadrinhando/quadrinhando/"
+    },
+    "Tradução Simultânea": {
+      "editionId": "obra:traducao simultanea|sapatapress",
+      "source": "https://revistahumanos.com.br/quadrinhando/quadrinhando/",
+      "creditSource": "https://revistahumanos.com.br/quadrinhando/quadrinhando/"
+    },
+    "Pão Francês": {
+      "editionId": "obra:pao frances|incompleta",
+      "source": "https://revistahumanos.com.br/quadrinhando/quadrinhando/",
+      "creditSource": "https://revistahumanos.com.br/quadrinhando/quadrinhando/"
+    },
+    "Óleo Sobre Tela": {
+      "editionId": "obra:oleo sobre tela|ugrapress",
+      "source": "https://revistahumanos.com.br/quadrinhando/quadrinhando/",
+      "creditSource": "https://revistahumanos.com.br/quadrinhando/quadrinhando/"
+    },
+    "Caixa de Quadrinhos – Reescrevendo Contos": {
+      "editionId": "obra:caixa de quadrinhos – reescrevendo historias|",
+      "source": "https://www.catarse.com.br/caixadequadrinhos",
+      "contributors": [
+        {
+          "name": "Carlos Ruas",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "Cecília Cartumante",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "Emilio Garcia",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "Mila",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "Gustavo Borges",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "Guilherme Infante",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "Jefferson Costa",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "Orlandeli",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "Rafa Fritzen",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "Wesley Mercês",
+          "role": "participação na antologia"
+        },
+        {
+          "name": "Will Leite",
+          "role": "participação na antologia"
+        }
+      ]
+    },
+    "Contos da Mão Invisível: Horrores do Capital": {
+      "editionId": "obra:contos da mao invisivel|estudio molotov hq / ruptura editorial",
+      "source": "https://rupturaeditorial.com/product/contos-da-mao-invisivel-horrores-do-capital",
+      "contributors": [
+        {
+          "name": "Victor Zanellato",
+          "role": "roteiro"
+        },
+        {
+          "name": "Gabriel Barros",
+          "role": "arte"
+        },
+        {
+          "name": "Lalo Bizarro",
+          "role": "arte"
+        },
+        {
+          "name": "Murilo Fernandes",
+          "role": "arte"
+        },
+        {
+          "name": "Renata C B Lzz",
+          "role": "arte"
+        },
+        {
+          "name": "Fernando Dias",
+          "role": "arte"
+        },
+        {
+          "name": "Ruptura Editorial",
+          "role": "parceria editorial"
+        }
+      ]
+    },
+    "The One Hand and the Six Fingers": {
+      "editionId": "obra:the one hand and the six fingers|image comics",
+      "source": "https://imagecomics.com/comics/releases/one-hand-and-the-six-fingers-tp-vol-1",
+      "contributors": [
+        {
+          "name": "Dan Watters",
+          "role": "roteiro de The Six Fingers"
+        },
+        {
+          "name": "Laurence Campbell",
+          "role": "arte de The One Hand"
+        },
+        {
+          "name": "Sumit Kumar",
+          "role": "arte de The Six Fingers"
+        }
+      ]
+    },
+    "Caracuz": {
+      "editionId": "obra:caracuz|independente",
+      "source": "https://ccxp.com.br/lineup-av/275578751/andrei-bressan/",
+      "contributors": [
+        {
+          "name": "Adriano Lucas",
+          "role": "cores"
+        }
+      ]
+    },
+    "Amarras": {
+      "editionId": "obra:amarras|",
+      "source": "https://foradoplastico.com.br/amarras/",
+      "contributors": [
+        {
+          "name": "Barbara Teisseire",
+          "role": "apuração"
+        },
+        {
+          "name": "Giulia Tartarotti",
+          "role": "apuração"
+        }
+      ]
+    },
+    "100 Discos para Conhecer Aguardela": {
+      "editionId": "obra:100 discos para conhecer aguardela|pipoca & nanquim",
+      "source": "https://ccxp.com.br/lineup-av/275579537/daniel-lopes/",
+      "contributors": [
+        {
+          "name": "Raphael Salimena",
+          "role": "coautoria"
+        }
+      ]
+    },
+    "Quaisqualigundum": {
+      "editionId": "obra:quaisqualigundum|dead hamster",
+      "source": "https://www.fabricadecultura.org.br/davi-calil-seminario",
+      "contributors": [
+        {
+          "name": "Roger Cruz",
+          "role": "coautoria"
+        }
+      ]
+    },
+    "Max Medroso": {
+      "editionId": "obra:max medroso|vr editora",
+      "source": "https://ccxp.com.br/lineup-av/275579390/felipe-nunes/",
+      "contributors": [
+        {
+          "name": "André Catarinacho",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "A Máquina de Goldberg": {
+      "editionId": "obra:a maquina de goldberg|quadrinhos na cia.",
+      "source": "https://www.companhiadasletras.com.br/livro/9788535921809/a-maquina-de-goldberg",
+      "contributors": [
+        {
+          "name": "Vanessa Barbara",
+          "role": "texto"
+        }
+      ]
+    },
+    "2 Apartamentos, 1 Gatinho": {
+      "editionId": "obra:2 apartamentos, 1 gatinho|independente",
+      "source": "https://ccxp.com.br/lineup-av/275579489/manda/",
+      "contributors": [
+        {
+          "name": "Barbara de Aguiar",
+          "role": "colaboração"
+        }
+      ]
+    },
+    "Sunrise Boy": {
+      "editionId": "obra:sunrise boy|independente",
+      "source": "https://ccxp.com.br/lineup-av/275579489/manda/",
+      "contributors": [
+        {
+          "name": "Barbara de Aguiar",
+          "role": "colaboração"
+        }
+      ]
+    },
+    "Amarelo Seletivo": {
+      "editionId": "obra:amarelo seletivo|",
+      "source": "https://ccxp.com.br/lineup-av/275578921/ricardo-tayra/",
+      "contributors": [
+        {
+          "name": "Talessak",
+          "role": "ilustração"
+        }
+      ]
+    },
+    "Turma do Castanho: A lata do infinito": {
+      "editionId": "obra:turma do castanho: a lata do infinito|",
+      "source": "https://ccxp.com.br/lineup-av/275579145/rodrigo-motta/",
+      "contributors": [
+        {
+          "name": "Leonardo Finocchi",
+          "role": "desenho"
+        },
+        {
+          "name": "Wagner Willian",
+          "role": "cores"
+        }
+      ]
+    },
+    "Batatinha Fantasma: aventuras da vida a dois": {
+      "editionId": "obra:batatinha fantasma: aventuras da vida a dois|independente",
+      "source": "https://ccxp.com.br/lineup-av/275579039/batatinha-fantasma/",
+      "contributors": [
+        {
+          "name": "Carol Borges",
+          "role": "coautoria"
+        },
+        {
+          "name": "Filipe Remedios",
+          "role": "coautoria"
+        }
+      ]
+    },
+    "Batatinha Fantasma, amor em quadrinhos": {
+      "editionId": "obra:batatinha fantasma, amor em quadrinhos|",
+      "source": "https://ccxp.com.br/lineup-av/275579039/batatinha-fantasma/",
+      "contributors": [
+        {
+          "name": "Carol Borges",
+          "role": "coautoria"
+        },
+        {
+          "name": "Filipe Remedios",
+          "role": "coautoria"
+        }
+      ]
+    },
+    "Crônicas de Mirabelem: O Clã": {
+      "editionId": "obra:cronicas de mirabelem: o cla|",
+      "source": "https://ccxp.com.br/lineup-av/275579613/izadora-lima/",
+      "contributors": [
+        {
+          "name": "Sasyk",
+          "role": "coautoria"
+        }
+      ]
+    },
+    "O Pássaro Sob A Colina": {
+      "editionId": "obra:o passaro sob a colina|independente",
+      "source": "https://ccxp.com.br/lineup-av/275579528/mary/",
+      "contributors": [
+        {
+          "name": "Laura Farias",
+          "role": "ilustração"
+        }
+      ]
+    },
+    "Briar: Night’s Terror": {
+      "editionId": "obra:briar: night’s terror|boom! studios (eua)",
+      "creditSource": "https://brunobull.wixsite.com/brunobull",
+      "contributors": [
+        {
+          "name": "Alex Lins",
+          "role": "desenho"
+        }
+      ]
+    },
+    "Superman: Chains of Love Special #1": {
+      "editionId": "obra:superman: chains of love special #1|dc",
+      "creditSource": "https://www.supermanhomepage.com/comics/2026-comic-reviews/c-review-2026.php?topic=SupermanChainsofLove01",
+      "contributors": [
+        {
+          "name": "Leah Williams",
+          "role": "roteiro de “Creepers”"
+        },
+        {
+          "name": "Rosi Kampe",
+          "role": "arte de “Bill Zarro’s World”"
+        },
+        {
+          "name": "Dan Slott",
+          "role": "roteiro de “Bill Zarro’s World”"
+        }
+      ]
+    },
+    "Guia de Viagem do Perdido": {
+      "editionId": "obra:guia de viagem do perdido|balao editorial",
+      "creditSource": "https://balaoeditorial.com.br/produtos/guia-de-viagem-do-perdido/",
+      "contributors": [
+        {
+          "name": "Marília Bruno",
+          "role": "coautoria"
+        },
+        {
+          "name": "Samanta Flôor",
+          "role": "coautoria"
+        },
+        {
+          "name": "Felipe 5Horas",
+          "role": "coautoria"
+        },
+        {
+          "name": "Fernanda Chiella",
+          "role": "coautoria"
+        }
+      ]
+    },
+    "James Bond 007: Your Cold, Cold Heart": {
+      "editionId": "obra:james bond 007: your cold, cold heart|dynamite entertainment",
+      "creditSource": "https://ianfleming.com/book/james-bond-your-cold-cold-heart/",
+      "contributors": [
+        {
+          "name": "Garth Ennis",
+          "role": "roteiro"
+        },
+        {
+          "name": "Dave Johnson",
+          "role": "capas da série reunidas no encadernado"
+        }
+      ]
+    },
+    "O Tesouro do Olonês": {
+      "editionId": "obra:o tesouro do olones|tabula",
+      "contributors": [
+        {
+          "name": "Antonio Valerii",
+          "role": "roteiro"
+        }
+      ],
+      "creditSource": "https://foradoplastico.com.br/o-tesouro-do-olones-hq-de-pirata-de-enrique-breccia-chega-ao-brasil-em-dezembro/"
+    },
+    "Che": {
+      "editionId": "obra:che|comix zone",
+      "contributors": [
+        {
+          "name": "Alberto Breccia",
+          "role": "arte"
+        },
+        {
+          "name": "Héctor Germán Oesterheld",
+          "role": "roteiro"
+        }
+      ],
+      "creditSource": "https://guiadosquadrinhos.com/edicao/che/ch194810/160957"
+    },
+    "A História do Universo Marvel": {
+      "editionId": "obra:a historia do universo marvel|panini brasil",
+      "contributors": [
+        {
+          "name": "Mark Waid",
+          "role": "roteiro"
+        }
+      ],
+      "creditSource": "https://panini.com.br/a-historia-do-universo-marvel"
+    },
+    "Teenage Mutant Ninja Turtles: The Last Ronin – Training Day": {
+      "editionId": "obra:teenage mutant ninja turtles: the last ronin – training day|idw publishing",
+      "contributors": [
+        {
+          "name": "Kevin Eastman",
+          "role": "roteiro e arte"
+        },
+        {
+          "name": "Tom Waltz",
+          "role": "roteiro"
+        },
+        {
+          "name": "Esau Escorza",
+          "role": "arte"
+        },
+        {
+          "name": "Isaac Escorza",
+          "role": "arte"
+        }
+      ],
+      "creditSource": "https://prhcomics.com/wp-content/uploads/2026/04/2026_May_PRH-IDW-Catalog.pdf#page=19"
+    },
+    "Powers vol. 1": {
+      "editionId": "obra:powers #1|mythos",
+      "contributors": [
+        {
+          "name": "Michael Avon Oeming",
+          "role": "arte"
+        }
+      ],
+      "creditSource": "https://digital.darkhorse.com/books/45e1b9c77e81475d84c09a6c21c338e0/powers-volume-1"
+    },
+    "100 Bullets: The US of Anger": {
+      "editionId": "obra:100 bullets: the us of anger|dc vertigo",
+      "contributors": [
+        {
+          "name": "Brian Azzarello",
+          "role": "roteiro"
+        },
+        {
+          "name": "Eduardo Risso",
+          "role": "arte"
+        }
+      ],
+      "creditSource": "https://www.dc.com/blog/2026-04-14/dc-announces-100-bullets-the-us-of-anger"
+    },
+    "Black Tower: The Raven Conspiracy #1": {
+      "editionId": "obra:black tower: the raven conspiracy #1|dc vertigo",
+      "contributors": [
+        {
+          "name": "Ram V",
+          "role": "roteiro"
+        },
+        {
+          "name": "Mike Perkins",
+          "role": "arte e capa principal"
+        },
+        {
+          "name": "Mike Spicer",
+          "role": "cores"
+        },
+        {
+          "name": "AndWorld Design",
+          "role": "letreiramento"
+        }
+      ],
+      "creditSource": "https://www.dc.com/blog/2026-05-14/black-tower-the-raven-conspiracy"
+    },
+    "Frankenstein": {
+      "editionId": "obra:frankenstein|figura",
+      "contributors": [
+        {
+          "name": "Mary Shelley",
+          "role": "autoria do romance original"
+        }
+      ],
+      "creditSource": "https://www.figuraeditora.com/frankenstein"
+    },
+    "Replay: l’intégrale": {
+      "editionId": "obra:replay: l’integrale|casterman (original)",
+      "contributors": [
+        {
+          "name": "Jorge Zentner",
+          "role": "roteiro"
+        },
+        {
+          "name": "Anne-Marie Ruiz",
+          "role": "tradução para o francês"
+        }
+      ],
+      "creditSource": "https://salleovale.bnf.fr/fr/selections-thematiques/le-poids-des-heros-david-sala"
+    },
+    "Le Joueur d’échecs": {
+      "editionId": "obra:le joueur d’echecs|casterman (original)",
+      "contributors": [
+        {
+          "name": "Stefan Zweig",
+          "role": "autoria da obra original"
+        }
+      ],
+      "creditSource": "https://salleovale.bnf.fr/fr/selections-thematiques/le-joueur-dechecs-david-sala-dapres-stefan-zweig"
+    },
+    "Cauchemar dans la rue": {
+      "editionId": "obra:cauchemar dans la rue|casterman",
+      "contributors": [
+        {
+          "name": "Robin Cook",
+          "role": "autoria da obra original"
+        }
+      ],
+      "creditSource": "https://k-libre.fr/livre/cauchemar-dans-la-rue/"
+    },
+    "Sabores Raros": {
+      "editionId": "obra:sabores raros|devir",
+      "contributors": [
+        {
+          "name": "Filipe Andrade",
+          "role": "desenho"
+        },
+        {
+          "name": "Giovana Bomentre",
+          "role": "tradução"
+        }
+      ],
+      "creditSource": "https://lojaeditora.devir.com.br/quadrinhos/DEV111649?limit=75&order=ASC&sort=p.sort_order"
+    },
+    "As Muitas Mortes de Laila Starr": {
+      "editionId": "obra:as muitas mortes de laila starr|devir",
+      "contributors": [
+        {
+          "name": "Filipe Andrade",
+          "role": "desenho"
+        }
+      ],
+      "creditSource": "https://devir.com.br/as-muitas-mortes-de-laila-starr/"
+    },
+    "Superman: O Mundo": {
+      "editionId": "obra:superman: o mundo|panini brasil",
+      "contributors": [
+        {
+          "name": "Marco Nucci",
+          "role": "roteiro do conto italiano"
+        }
+      ],
+      "creditSource": "https://guiadosquadrinhos.com/edicao/superman-o-mundo/su011187/185285"
+    },
+    "Ratópolis": {
+      "editionId": "obra:ratopolis|panini brasil",
+      "contributors": [
+        {
+          "name": "Francesco Artibani",
+          "role": "roteiro"
+        }
+      ],
+      "creditSource": "https://www.guiadosquadrinhos.com/edicao/disney-big-n-45/di003106/130364"
+    },
+    "Static #1": {
+      "editionId": "obra:static #1|dc comics",
+      "contributors": [
+        {
+          "name": "Cody Ziglar",
+          "role": "roteiro"
+        }
+      ],
+      "creditSource": "https://www.dc.com/blog/2026-11-16/static-batman-and-swamp-thing-take-dc-next-level-in-february-2027"
+    },
+    "New History of the DC Universe: The Dakota Incident #1": {
+      "editionId": "obra:new history of the dc universe: the dakota incident #1|dc comics",
+      "contributors": [
+        {
+          "name": "Stephanie Williams",
+          "role": "roteiro"
+        },
+        {
+          "name": "Morgan Hampton",
+          "role": "roteiro"
+        },
+        {
+          "name": "Joseph P. Illidge",
+          "role": "roteiro"
+        },
+        {
+          "name": "Nikolas Draper-Ivey",
+          "role": "roteiro"
+        },
+        {
+          "name": "Fico Ossio",
+          "role": "desenho"
+        },
+        {
+          "name": "Edwin Galmon",
+          "role": "desenho"
+        },
+        {
+          "name": "Valentine De Landro",
+          "role": "desenho"
+        },
+        {
+          "name": "Carlo Pagulayan",
+          "role": "desenho"
+        }
+      ],
+      "creditSource": "https://www.dc.com/comics/new-history-of-the-dc-universe-2025/new-history-of-the-dc-universe-the-dakota-incident-2026-1"
+    },
+    "Hyde Street Vol. 1": {
+      "editionId": "obra:hyde street vol. 1|poptopia / image",
+      "creditSource": "https://editora.poptopia.com.br/hyde-street",
+      "contributors": [
+        {
+          "name": "Geoff Johns",
+          "role": "roteiro"
+        },
+        {
+          "name": "Francis Portela",
+          "role": "desenho adicional"
+        },
+        {
+          "name": "Danny Miki",
+          "role": "arte-final"
+        },
+        {
+          "name": "Brad Anderson",
+          "role": "cores"
+        },
+        {
+          "name": "Rob Leigh",
+          "role": "letras do original"
+        }
+      ]
+    },
+    "The Cast #2": {
+      "editionId": "obra:the cast #2|kaiju editora",
+      "creditSource": "https://foradoplastico.com.br/the-cast-ganha-segundo-numero-e-edicao-especial-com-vitor-cafaggi/",
+      "contributors": [
+        {
+          "name": "Gabriel Garcia",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "Dalilla 2: Poder de Fogo": {
+      "editionId": "obra:dalilla 2: poder de fogo|independente / catarse",
+      "creditSource": "https://www.opovo.com.br/vidaearte/2026/09/06/quadrinista-do-vida-arte-lanca-novo-volume-da-hq-dalilla.html",
+      "contributors": [
+        {
+          "name": "Rédi Bortoluzzi",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "Dalilla vol. 1": {
+      "editionId": "obra:dalilla vol. 1|independente",
+      "creditSource": "https://mais.opovo.com.br/jornal/vidaearte/2025/10/29/quadrinista-do-o-povo-realiza-financiamento-coletivo-para-publicar-hq.html",
+      "contributors": [
+        {
+          "name": "Rédi Bortoluzzi",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "Death of the Silver Surfer #5": {
+      "editionId": "obra:death of silver surfer #5|marvel",
+      "creditSource": "https://www.comics.org/issue/2780287/?display=grid",
+      "contributors": [
+        {
+          "name": "Greg Pak",
+          "role": "roteiro"
+        },
+        {
+          "name": "Sumit Kumar",
+          "role": "desenho e arte-final"
+        },
+        {
+          "name": "Tiago Palma",
+          "role": "desenho e arte-final"
+        },
+        {
+          "name": "Frank D’Armata",
+          "role": "cores"
+        },
+        {
+          "name": "Joe Sabino",
+          "role": "letras"
+        }
+      ]
+    },
+    "Crônicas de Minas Gamedevs": {
+      "editionId": "obra:cronicas de minas gamedevs|independente",
+      "creditSource": "https://jamboeditora.com.br/produto/cronicas-de-minas-gamedevs/",
+      "contributors": [
+        {
+          "name": "Flávia Gasi",
+          "role": "coautoria"
+        }
+      ]
+    },
+    "A Sombra de Ibanujé": {
+      "editionId": "obra:a sombra de ibanuje|",
+      "creditSource": "https://www.bnews.com.br/noticias/bnews-pop/ccxp-26-tera-12-quadrinistas-e-ilustradores-baianos-na-artists-valley-conheca.html",
+      "contributors": [
+        {
+          "name": "Henrique André",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "O Homem do Lado de Fora": {
+      "editionId": "obra:o homem do lado de fora|",
+      "creditSource": "https://www.escolabauhaus.com.br/eventos-noticias/noite-de-autografos-na-bauhaus-brasil-lancamento-da-hq-o-homem-do-lado-de-fora-de-laudo-ferreira-e-r",
+      "contributors": [
+        {
+          "name": "Rodrigo Mazer",
+          "role": "desenho"
+        }
+      ]
+    },
+    "Últimas Balas": {
+      "editionId": "obra:ultimas balas|tabula",
+      "creditSource": "https://foradoplastico.com.br/ultimas-balas-tabula-publica-em-setembro-parceria-entre-lelis-e-ozanam/",
+      "contributors": [
+        {
+          "name": "Ozanam",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "A Turma do Lado de Lá": {
+      "editionId": "obra:a turma do lado de la|independente",
+      "creditSource": "https://www.catarse.com.br/aturmadoladodela",
+      "contributors": [
+        {
+          "name": "Pacha Urbano",
+          "role": "roteiro e cores"
+        }
+      ]
+    },
+    "The Amazing Spider-Man (2025) #14": {
+      "editionId": "obra:the amazing spider-man (2025) #14|marvel",
+      "creditSource": "https://www.marvel.com/comics/issue/119356/the_amazing_spider-man_2025_14",
+      "contributors": [
+        {
+          "name": "Erick Arciniega",
+          "role": "cores do miolo"
+        }
+      ]
+    },
+    "Jovens Titãs: Estelar": {
+      "editionId": "obra:jovens titas: estelar|panini / dc",
+      "creditSource": "https://panini.com.br/jovens-titas-estelar",
+      "contributors": [
+        {
+          "name": "Kami Garcia",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "Rat Queens Vol. 7: The Once and Future King": {
+      "editionId": "obra:rat queens vol. 7: the once and future king|image comics / shadowline",
+      "creditSource": "https://www.simonandschuster.net/books/Rat-Queens-Volume-7-The-Once-and-Future-King/Priscilla-Petraites/Rat-Queens/9781534314665",
+      "contributors": [
+        {
+          "name": "Ryan Ferrier",
+          "role": "roteiro"
+        },
+        {
+          "name": "Marco Lasko",
+          "role": "arte"
+        }
+      ]
+    },
+    "Cachalote": {
+      "editionId": "obra:cachalote|quadrinhos na cia.",
+      "creditSource": "https://www.companhiadasletras.com.br/9788535916737-cachalote-1489/p",
+      "contributors": [
+        {
+          "name": "Daniel Galera",
+          "role": "texto"
+        }
+      ]
+    },
+    "Spider-Man/Hulk: Fire and Brimstone": {
+      "editionId": "obra:spider-man/hulk: fire and brimstone|marvel",
+      "creditSource": "https://www.marvel.com/comics/issue/137561/spider-manhulk_fire_and_brimstone_2026_1_variant/variant",
+      "contributors": [
+        {
+          "name": "Kevin Smith",
+          "role": "roteiro"
+        },
+        {
+          "name": "Andy McElfresh",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "Powers of X": {
+      "editionId": "obra:powers of x|marvel",
+      "creditSource": "https://www.marvel.com/comics/issue/77837/powers_of_x_2019_3_variant/variant",
+      "contributors": [
+        {
+          "name": "Jonathan Hickman",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "DC K.O.: Boss Battle #1": {
+      "editionId": "obra:dc k.o.: boss battle #1|dc comics",
+      "creditSource": "https://aiptcomics.com/2026/02/04/dc-k-o-boss-battle-1-review/",
+      "contributors": [
+        {
+          "name": "Carmine Di Giandomenico",
+          "role": "arte"
+        },
+        {
+          "name": "Kieran McKeown",
+          "role": "arte"
+        },
+        {
+          "name": "Pablo M. Collar",
+          "role": "arte"
+        },
+        {
+          "name": "Hi-Fi",
+          "role": "cores"
+        },
+        {
+          "name": "Tom Napolitano",
+          "role": "letras"
+        }
+      ]
+    },
+    "O Espelho": {
+      "editionId": "obra:o espelho|editora sedicao",
+      "creditSource": "https://sedicao.com.br/",
+      "contributors": [
+        {
+          "name": "Machado de Assis",
+          "role": "autor do conto original"
+        }
+      ]
+    },
+    "Vírus": {
+      "editionId": "obra:virus|independente",
+      "creditSource": "https://www.catarse.com.br/hqvirus",
+      "contributors": [
+        {
+          "name": "Vítor Xavuska",
+          "role": "separação de cores"
+        }
+      ]
+    },
+    "Capa de Culpa": {
+      "editionId": "obra:capa de culpa|independente",
+      "creditSource": "https://www.catarse.com.br/hqvirus",
+      "contributors": [
+        {
+          "name": "Lucas Oda",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "A Revolução dos Bichos em Quadrinhos": {
+      "editionId": "obra:a revolucao dos bichos em quadrinhos|principis",
+      "creditSource": "https://guiadosquadrinhos.com/edicao/revolucao-dos-bichos-em-quadrinhos-a/re192211/180369",
+      "contributors": [
+        {
+          "name": "George Orwell",
+          "role": "autor da obra original"
+        },
+        {
+          "name": "Yuri Andrey",
+          "role": "roteiro"
+        },
+        {
+          "name": "Pedro Okuyama",
+          "role": "arte"
+        },
+        {
+          "name": "Laís Bicudo",
+          "role": "cores"
+        }
+      ]
+    },
+    "Tê Rex: Spoilerfobia": {
+      "editionId": "obra:te rex: spoilerfobia|",
+      "creditSource": "https://www.estudioarmon.com.br/p/equipe.html",
+      "contributors": [
+        {
+          "name": "Marcel Ibaldo",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "The Cast Especial": {
+      "editionId": "obra:the cast especial|kaiju editora",
+      "creditSource": "https://foradoplastico.com.br/the-cast-ganha-segundo-numero-e-edicao-especial-com-vitor-cafaggi/",
+      "contributors": [
+        {
+          "name": "Vitor Cafaggi",
+          "role": "desenho"
+        }
+      ]
+    },
+    "Me Liga Quando Chegar": {
+      "editionId": "obra:me liga quando chegar|independente",
+      "creditSource": "https://www.catarse.com.br/meliga",
+      "contributors": [
+        {
+          "name": "Alec Drumond",
+          "role": "coautoria"
+        }
+      ]
+    },
+    "Boy Magya Contra o Monstro do Armário": {
+      "editionId": "obra:boy magya contra o monstro do armario|independente",
+      "contributors": [
+        {
+          "name": "Guilherme Smee",
+          "role": "colaboração no roteiro"
+        },
+        {
+          "name": "Danverdura",
+          "role": "ilustração"
+        },
+        {
+          "name": "Maria Olivia",
+          "role": "cores"
+        },
+        {
+          "name": "Germana Viana",
+          "role": "letreiramento"
+        }
+      ],
+      "creditSource": "https://www.catarse.com.br/boymagya"
+    },
+    "Zé Carioca #2435": {
+      "editionId": "obra:ze carioca #2435|abril",
+      "contributors": [
+        {
+          "name": "José Wilson Magalhães",
+          "role": "arte-final da capa"
+        },
+        {
+          "name": "Cris Alencar",
+          "role": "cores da capa"
+        }
+      ],
+      "creditSource": "https://guiadosquadrinhos.com/edicao/ze-carioca-n-2435/zcr0031/133547"
+    },
+    "Carmilla": {
+      "editionId": "obra:carmilla|",
+      "contributors": [
+        {
+          "name": "Sheridan Le Fanu",
+          "role": "autoria da obra original"
+        },
+        {
+          "name": "Germana Viana",
+          "role": "arte"
+        },
+        {
+          "name": "Fabiana Signorini",
+          "role": "cores"
+        }
+      ],
+      "creditSource": "https://www.catarse.com.br/carmilla"
+    },
+    "Receituário: Amanteigados": {
+      "editionId": "obra:receituario: amanteigados|independente",
+      "source": "https://www.catarse.com.br/amanteigados",
+      "creditSource": "https://oquadroeorisco.com.br/2019/12/02/guia-de-lancamentos-os-gibis-nacionais-ineditos-na-ccxp-2019/",
+      "contributors": [
+        {
+          "name": "Francesca Fermata",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "Mad Marx Fordlândia": {
+      "editionId": "obra:mad marx fordlandia|mistiforio",
+      "source": "https://www.mistiforio.com/ccxp",
+      "creditSource": "https://foradoplastico.com.br/quadrinho-que-mistura-karl-marx-e-mad-max-ganha-novo-volume/",
+      "contributors": [
+        {
+          "name": "Júlio da Gaita",
+          "role": "ilustração"
+        },
+        {
+          "name": "Jeferson Rocha",
+          "role": "capas e extras"
+        }
+      ]
+    },
+    "Caçadoras de Charlatões": {
+      "editionId": "obra:cacadoras de charlatoes|mistiforio",
+      "source": "https://www.mistiforio.com/ccxp",
+      "creditSource": "https://nacoreiatem.com.br/nunca-vi-1-cientista-sao-estrelas-de-quadrinho/",
+      "contributors": [
+        {
+          "name": "Laura Marise",
+          "role": "corroteiro"
+        },
+        {
+          "name": "Ana Bonassa",
+          "role": "corroteiro"
+        },
+        {
+          "name": "Hud Justino",
+          "role": "ilustração"
+        }
+      ]
+    },
+    "Estados Unidos da África": {
+      "editionId": "obra:estados unidos da africa|",
+      "source": "https://www.bnews.com.br/noticias/bnews-pop/ccxp-26-tera-12-quadrinistas-e-ilustradores-baianos-na-artists-valley-conheca.html",
+      "creditSource": "https://books.google.com/books/about/Estados_Unidos_da_%C3%81frica.html?id=XrWL0AEACAAJ",
+      "contributors": [
+        {
+          "name": "Daniel Cesart",
+          "role": "ilustração"
+        }
+      ]
+    },
+    "Não Ligue, Isso É Coisa de Mulher!": {
+      "editionId": "obra:nao ligue, isso e coisa de mulher!|independente",
+      "source": "https://quadrinhopedia.com.br/pessoas/bianca-mol/",
+      "creditSource": "https://www.guiadosquadrinhos.com/edicao/nao-ligue-isso-e-coisa-de-mulher/na184113/161184"
+    },
+    "Desengano": {
+      "editionId": "obra:desengano|",
+      "source": "https://camilosolano.wordpress.com/tag/quadrinhos/",
+      "creditSource": "https://www.guiadosquadrinhos.com/edicao/desengano/de184107/119500"
+    },
+    "Parque das Luzes: Reportagem em HQ": {
+      "editionId": "obra:parque das luzes: reportagem em hq|tangerina books",
+      "source": "https://www.ceciliamarins.com/",
+      "creditSource": "https://foradoplastico.com.br/parque-das-luzes/",
+      "contributors": [
+        {
+          "name": "Maria Allice De Vicentis",
+          "role": "coautoria"
+        },
+        {
+          "name": "Tainá Freitas",
+          "role": "coautoria"
+        }
+      ]
+    },
+    "Boy Magya: Criança Colorida": {
+      "editionId": "obra:boy magya: crianca colorida|independente",
+      "source": "https://www.catarse.com.br/boymagya3",
+      "creditSource": "https://blog.catarse.com.br/post/hq-brasileira-revisita-a-infancia-de-um-menino-gay-antes-de-ele-se-tornar-super-heroi",
+      "contributors": [
+        {
+          "name": "Arthur Pandeki",
+          "role": "arte"
+        }
+      ]
+    },
+    "Boy Magya: Eva Angélico": {
+      "editionId": "obra:boy magya: eva angelico|independente",
+      "source": "https://www.catarse.com.br/boymagya2",
+      "creditSource": "https://www.catarse.com.br/boymagya2",
+      "contributors": [
+        {
+          "name": "Guilherme Smee",
+          "role": "corroteiro"
+        }
+      ]
+    },
+    "Dossiê Bizarro Demoníaco": {
+      "editionId": "obra:dossie bizarro demoniaco|",
+      "source": "https://www.claricefranca.com.br/quadrinhos",
+      "creditSource": "https://www.catarse.com.br/bizarro21"
+    },
+    "Última Chance (adaptação em HQ)": {
+      "editionId": "obra:ultima chance (adaptacao em hq)|",
+      "source": "https://www.claudioverse.com/",
+      "creditSource": "https://www.claudioverse.com/",
+      "contributors": [
+        {
+          "name": "Dhaius Oliveira",
+          "role": "desenho"
+        }
+      ]
+    },
+    "Irmão do Jorel: A saga do pudim": {
+      "editionId": "obra:irmao do jorel: a saga do pudim|harperkids",
+      "source": "https://harpercollins.com.br/collections/livros-de-juliano-enrico-57146",
+      "creditSource": "https://foradoplastico.com.br/irmao-do-jorel-a-saga-do-pudim/",
+      "contributors": [
+        {
+          "name": "Juliano Enrico",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "Blues Brothers: A Fuga de Joliet Jake": {
+      "editionId": "obra:blues brothers: a fuga de joliet jake|cyberpulp comix / z2 comics",
+      "source": "https://www.cyberpulp.com.br/blues-brothers-a-fuga-de-joliet-jake",
+      "creditSource": "https://www.cyberpulp.com.br/blues-brothers-a-fuga-de-joliet-jake",
+      "contributors": [
+        {
+          "name": "Luke Pisano",
+          "role": "roteiro"
+        },
+        {
+          "name": "Stella Aykroyd",
+          "role": "roteiro"
+        },
+        {
+          "name": "James Werner",
+          "role": "roteiro"
+        },
+        {
+          "name": "Gab Contreras",
+          "role": "cores"
+        },
+        {
+          "name": "Carol Pimentel",
+          "role": "tradução e adaptação"
+        },
+        {
+          "name": "Guilherme Baldin",
+          "role": "diagramação e letras"
+        },
+        {
+          "name": "Fernando Pintos Borges",
+          "role": "edição"
+        }
+      ]
+    },
+    "Mistland": {
+      "editionId": "obra:mistland|stout club / comixology",
+      "source": "https://www.felipecastilho.net.br/quadrinhos",
+      "creditSource": "https://comicbook.com/comics/news/comixology-first-look-mistland-rafael-scavone-rafael-albuquerque-exclusive/",
+      "contributors": [
+        {
+          "name": "Rafael Scavone",
+          "role": "criação"
+        },
+        {
+          "name": "Rafael Albuquerque",
+          "role": "criação e capas"
+        },
+        {
+          "name": "Felipe Castilho",
+          "role": "roteiro"
+        },
+        {
+          "name": "Alex Shibao",
+          "role": "arte"
+        },
+        {
+          "name": "Dinei Ribeiro",
+          "role": "cores"
+        },
+        {
+          "name": "Natalia Marques",
+          "role": "cores"
+        },
+        {
+          "name": "Deyvison Manes",
+          "role": "letras"
+        },
+        {
+          "name": "Greg Lockard",
+          "role": "edição"
+        }
+      ]
+    },
+    "Brado Retumbante": {
+      "editionId": "obra:brado retumbante|",
+      "source": "https://calendarionerd.com.br/evento/workshop-de-tecnicas-de-nanquim-fernando-dep/perfil",
+      "creditSource": "https://mail.geekmega.com/artista/nadia-freire",
+      "contributors": [
+        {
+          "name": "Nádia Freire",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "Chamada Geral (edição especial restaurada)": {
+      "editionId": "obra:chamada geral (edicao especial restaurada)|",
+      "source": "https://www.omelete.com.br/quadrinhos/chamada-geral-crossover-com-dc-marvel-disney-figuras-historicas-relancamento",
+      "creditSource": "https://www.omelete.com.br/quadrinhos/chamada-geral-crossover-com-dc-marvel-disney-figuras-historicas-relancamento",
+      "contributors": [
+        {
+          "name": "Pedro Anísio",
+          "role": "roteiro da história original"
+        },
+        {
+          "name": "Eugênio Colonnese",
+          "role": "ilustração da história original"
+        }
+      ]
+    },
+    "Heróis DC: Do Brasil para o Mundo": {
+      "editionId": "obra:herois dc: do brasil para o mundo|panini",
+      "source": "https://panini.com.br/herois-dc-do-brasil-para-o-mundo",
+      "creditSource": "https://www.abcdacomunicacao.com.br/panini-leva-sacolas-surpresa-com-ate-80-de-desconto-cabine-de-vento-de-figurinhas-e-autografos-de-estrelas-dos-quadrinhos-brasileiros-para-a-ccxp26/",
+      "contributors": [
+        {
+          "name": "Carlos Estefan",
+          "role": "participação em Batman: O Mundo"
+        },
+        {
+          "name": "Pedro Mauro",
+          "role": "participação em Batman: O Mundo"
+        },
+        {
+          "name": "Fabi Marques",
+          "role": "participação em Batman: O Mundo"
+        },
+        {
+          "name": "Felipe Castilho",
+          "role": "participação em Coringa: O Mundo"
+        },
+        {
+          "name": "Tainan Rocha",
+          "role": "participação em Coringa: O Mundo"
+        },
+        {
+          "name": "Mariane Gusmão",
+          "role": "participação em Coringa: O Mundo"
+        },
+        {
+          "name": "Jefferson Costa",
+          "role": "participação em Superman: O Mundo"
+        },
+        {
+          "name": "Fernanda Chiella",
+          "role": "participação em Supergirl: O Mundo"
+        }
+      ]
+    },
+    "Napalm Lullaby #10": {
+      "editionId": "obra:napalm lullaby #10|image",
+      "source": "https://imagecomics.com/creators/greg-tocchini",
+      "creditSource": "https://imagecomics.com/comics/releases/napalm-lullaby-10",
+      "contributors": [
+        {
+          "name": "Rick Remender",
+          "role": "roteiro"
+        },
+        {
+          "name": "Bengal",
+          "role": "arte da história e capa A"
+        }
+      ]
+    },
+    "Low": {
+      "editionId": "obra:low|image",
+      "source": "https://imagecomics.com/creators/greg-tocchini",
+      "creditSource": "https://imagecomics.com/comics/releases/low-1",
+      "contributors": [
+        {
+          "name": "Rick Remender",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "The Last Days of American Crime": {
+      "editionId": "obra:the last days of american crime|image",
+      "source": "https://imagecomics.com/creators/greg-tocchini",
+      "creditSource": "https://imagecomics.com/comics/releases/the-last-days-of-american-crime-vol-1-tpb",
+      "contributors": [
+        {
+          "name": "Rick Remender",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "O Entediante Apocalipse de Morte Crens": {
+      "editionId": "obra:o entediante apocalipse de morte crens|independente",
+      "source": "https://guiadosquadrinhos.com/edicao/entediante-apocalipse-de-morte-crens-o/en184120/175736",
+      "creditSource": "https://www.inkocriativo.com/post/boletim-portal-inko-29%C2%AA-edi%C3%A7%C3%A3o"
+    },
+    "A Entediante Vida de Morte Crens": {
+      "editionId": "obra:a entediante vida de morte crens|independente",
+      "source": "https://guiadosquadrinhos.com/edicao/entediante-apocalipse-de-morte-crens-o/en184120/175736",
+      "creditSource": "https://ccxp.com.br/lineup-av/275579216/gustavo-borges/"
+    },
+    "Elis! Uma fantasia biográfica": {
+      "editionId": "obra:elis! uma fantasia biografica|record",
+      "source": "https://www.record.com.br/products/elis-uma-fantasia-biografica",
+      "creditSource": "https://foradoplastico.com.br/elis-regina-biografia-em-quadrinhos-assinada-por-gustavo-duarte-sera-lancada-em-novembro/"
+    },
+    "O Rei do Fogo": {
+      "editionId": "obra:o rei do fogo|",
+      "source": "https://www.bnews.com.br/noticias/bnews-pop/ccxp-26-tera-12-quadrinistas-e-ilustradores-baianos-na-artists-valley-conheca.html",
+      "creditSource": "https://hugocanuto.com/gallery/contos-dos-orixas-tales-of-the-orishas/"
+    },
+    "A Canção de Mayrube": {
+      "editionId": "obra:a cancao de mayrube|",
+      "source": "https://www.bnews.com.br/noticias/bnews-pop/ccxp-26-tera-12-quadrinistas-e-ilustradores-baianos-na-artists-valley-conheca.html",
+      "creditSource": "https://hugocanuto.com/acancaodemayrube/"
+    },
+    "Green Lantern (2023–) #35": {
+      "editionId": "obra:green lantern (2023–) #35|dc",
+      "source": "https://www.dc.com/talent/ig-guara",
+      "creditSource": "https://comicrecord.com/series/dc-green-lantern-2023/35-602/",
+      "contributors": [
+        {
+          "name": "Jeremy Adams",
+          "role": "roteiro"
+        },
+        {
+          "name": "Montos",
+          "role": "desenho e arte-final"
+        },
+        {
+          "name": "Romulo Fajardo, Jr.",
+          "role": "cores"
+        },
+        {
+          "name": "Dave Sharpe",
+          "role": "letras"
+        },
+        {
+          "name": "Xermánico",
+          "role": "capa"
+        }
+      ]
+    },
+    "DC’s Harley Quinn Romances #1": {
+      "editionId": "obra:dc’s harley quinn romances #1|dc",
+      "source": "https://www.dc.com/talent/ig-guara",
+      "creditSource": "https://www.dc.com/comics/dcs-harley-quinn-romances-2023/dcs-harley-quinn-romances-1"
+    },
+    "Toda Crespa – 2ª edição": {
+      "editionId": "obra:toda crespa – 2ª edicao|",
+      "source": "https://www.bnews.com.br/noticias/bnews-pop/ccxp-26-tera-12-quadrinistas-e-ilustradores-baianos-na-artists-valley-conheca.html",
+      "creditSource": "https://ccxp.com.br/lineup-av/275579625/isabella-ismile-ei-pretinha/"
+    },
+    "Mercedes, a bailarina negra": {
+      "editionId": "obra:mercedes, a bailarina negra|",
+      "source": "https://www.bnews.com.br/noticias/bnews-pop/ccxp-26-tera-12-quadrinistas-e-ilustradores-baianos-na-artists-valley-conheca.html",
+      "creditSource": "https://mancheterj.com/inscricoes-abertas-para-lancamento-do-livro-infantojuvenil-mercedes-a-bailarina-negra-no-museu-historico-de-campos/",
+      "contributors": [
+        {
+          "name": "Diane Lizst",
+          "role": "texto"
+        }
+      ]
+    },
+    "Contos para Ibejada": {
+      "editionId": "obra:contos de ibejada|",
+      "source": "https://www.afroinfancia.com.br/product/coletanea-contos-para-ibejada/",
+      "creditSource": "https://www.salvadordabahia.com/eventos/2a-edicao-do-maio-com-dende-celebra-dia-da-africa/",
+      "contributors": [
+        {
+          "name": "Cássia Valle",
+          "role": "organização e coautoria"
+        },
+        {
+          "name": "Denise Ferreira",
+          "role": "organização e coautoria"
+        },
+        {
+          "name": "Luciana Palmeira",
+          "role": "organização e coautoria"
+        },
+        {
+          "name": "Paula Brito",
+          "role": "organização e coautoria"
+        },
+        {
+          "name": "Taísa Ferreira",
+          "role": "organização e coautoria"
+        },
+        {
+          "name": "Akin Rudá Ferreira",
+          "role": "coautoria"
+        },
+        {
+          "name": "Dennis Emanuel Ferreira",
+          "role": "coautoria"
+        },
+        {
+          "name": "Genivaldo Santos",
+          "role": "coautoria"
+        },
+        {
+          "name": "Jamile Kyanda Barboza",
+          "role": "coautoria"
+        },
+        {
+          "name": "Raí Santana",
+          "role": "coautoria"
+        },
+        {
+          "name": "Carine Barboza",
+          "role": "coautoria"
+        },
+        {
+          "name": "Jacqueline Meire",
+          "role": "coautoria"
+        },
+        {
+          "name": "Luis Pedro Azevedo",
+          "role": "coautoria"
+        },
+        {
+          "name": "Zion Passos",
+          "role": "coautoria"
+        },
+        {
+          "name": "Yalle Tárique",
+          "role": "coautoria"
+        },
+        {
+          "name": "Bia Barreto",
+          "role": "coautoria"
+        },
+        {
+          "name": "Maurício Akin",
+          "role": "coautoria"
+        },
+        {
+          "name": "Duda Santhana",
+          "role": "coautoria"
+        },
+        {
+          "name": "Aysha Oliveira",
+          "role": "coautoria"
+        },
+        {
+          "name": "Carol Adesewa",
+          "role": "coautoria"
+        },
+        {
+          "name": "Jaqueline Santana",
+          "role": "coautoria"
+        },
+        {
+          "name": "Joaquim Jesus",
+          "role": "coautoria"
+        },
+        {
+          "name": "Ladjane Alves Sousa",
+          "role": "coautoria"
+        },
+        {
+          "name": "Niní Kemba Nàió",
+          "role": "coautoria"
+        },
+        {
+          "name": "Ulisses Passos",
+          "role": "coautoria"
+        },
+        {
+          "name": "Edson de Souza",
+          "role": "ilustrações"
+        },
+        {
+          "name": "Esa Gomes",
+          "role": "diagramação"
+        }
+      ]
+    },
+    "The Amazing Spider-Man (2025) #1000": {
+      "editionId": "obra:the amazing spider-man (2025) #1000|marvel",
+      "creditSource": "https://www.comics.org/issue/2869925/",
+      "contributors": [
+        {
+          "name": "Ed McGuinness",
+          "role": "desenho da capa variante metalizada"
+        }
+      ]
+    },
+    "Anjinho: Além": {
+      "editionId": "obra:anjinho: alem|panini / graphic msp",
+      "creditSource": "https://panini.com.br/anjinho-alem-graphics-msp-capa-dura-aanjd001r",
+      "contributors": [
+        {
+          "name": "Kaji Pato",
+          "role": "cores"
+        }
+      ]
+    },
+    "Jovens Titãs: Robin": {
+      "editionId": "obra:jovens titas: robin|panini / dc",
+      "creditSource": "https://panini.com.br/jovens-titas-robin",
+      "contributors": [
+        {
+          "name": "Kami Garcia",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "Jovens Titãs: Mutano Ama Ravena": {
+      "editionId": "obra:jovens titas: mutano ama ravena|panini / dc",
+      "creditSource": "https://panini.com.br/jovens-titas-mutano-ama-ravena",
+      "contributors": [
+        {
+          "name": "Kami Garcia",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "Jovens Titãs: Mutano": {
+      "editionId": "obra:jovens titas: mutano|panini / dc",
+      "creditSource": "https://panini.com.br/jovens-titas-mutano",
+      "contributors": [
+        {
+          "name": "Kami Garcia",
+          "role": "roteiro"
+        }
+      ]
+    },
+    "Marc Spector: Moon Knight #9": {
+      "editionId": "obra:marc spector: moon knight #9|marvel",
+      "contributors": [
+        {
+          "name": "José Luís",
+          "role": "desenho da capa regular"
+        },
+        {
+          "name": "Rachelle Rosenberg",
+          "role": "cores"
+        },
+        {
+          "name": "Dev Pramanik",
+          "role": "arte interna"
+        },
+        {
+          "name": "Jed MacKay",
+          "role": "roteiro"
+        }
+      ],
+      "creditSource": "https://www.comics.org/issue/2874346/"
+    },
+    "Punisher (2026) #4": {
+      "editionId": "obra:punisher (2026) #4|marvel",
+      "contributors": [
+        {
+          "name": "Benjamin Percy",
+          "role": "roteiro"
+        },
+        {
+          "name": "José Luís",
+          "role": "desenho"
+        },
+        {
+          "name": "Sergio Dávila",
+          "role": "desenho"
+        },
+        {
+          "name": "Oren Junior",
+          "role": "arte-final"
+        },
+        {
+          "name": "Frank D’Armata",
+          "role": "cores"
+        },
+        {
+          "name": "Cory Petit",
+          "role": "letras"
+        }
+      ],
+      "creditSource": "https://my.comics.org/issue/2835429/"
+    },
+    "Punisher (2026) #3": {
+      "editionId": "obra:punisher (2026) #3|marvel",
+      "contributors": [
+        {
+          "name": "Benjamin Percy",
+          "role": "roteiro"
+        },
+        {
+          "name": "José Luís",
+          "role": "desenho"
+        },
+        {
+          "name": "Oren Junior",
+          "role": "arte-final"
+        },
+        {
+          "name": "Frank D’Armata",
+          "role": "cores"
+        },
+        {
+          "name": "Cory Petit",
+          "role": "letras"
+        }
+      ],
+      "creditSource": "https://www.comics.org/publisher/78/monthly_issues_on_sale/year/2026/month/4/?page=2"
     }
   },
   "instagram": {
@@ -3443,7 +5863,7 @@
     }
   },
   "review": {
-    "date": "2 de dezembro de 2026",
-    "scope": "Revisão parcial das sessões, das orientações de retirada e das fontes de algumas edições."
+    "date": "1 de dezembro de 2026",
+    "scope": "Revisão das notas de edição, locais, agenda, indicações, roteiros, encomendas e referências de preço. Valores online identificam o canal e a condição da oferta."
   }
 }
