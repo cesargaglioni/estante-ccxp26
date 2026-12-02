@@ -21,8 +21,8 @@ const wristbands=fair.events.filter(e=>e.accessKind==='pulseira').map(e=>e.id).s
 assert.deepEqual(wristbands,['grampa','heroisdc','matere','picolo','taropanini']);
 const doubleVenue=fair.events.find(e=>e.id==='heroisdc');
 assert.match(doubleVenue.accessSteps[0],/50 primeiros.*nota fiscal/);
-assert.match(doubleVenue.accessSteps[1],/18h.*Artists’ Valley.*mesa/);
-const spohr=fair.events.filter(e=>e.who.includes('Eduardo Spohr')).sort(Fair.ordered);
+assert.match(doubleVenue.accessSteps[1],/18h.*Artists’ Valley.*ponto exato/);
+const spohr=fair.events.filter(e=>e.who.includes('Eduardo Spohr')&&e.kind!=='Painel').sort(Fair.ordered);
 assert.deepEqual(spohr.map(e=>[e.date,e.time]),[['2026-12-03','17:00'],['2026-12-04','15:00']]);
 assert.match(spohr[1].who,/Róger Goulart/);
 const early=fair.events.filter(e=>e.accessKind==='entrada-antecipada');
@@ -33,4 +33,18 @@ for(const [title,entries] of Object.entries(fair.locations)){
  assert.ok(catalogTitles.has(title)||fair.events.some(e=>e.work===title),title);
  for(const e of entries){assert.match(e.source,/^https:\/\//);if(e.table)assert.ok(Fair.tables(e.table).length,e.table);}
 }
+// Lembrete no calendário: horário de São Paulo em UTC, alarme 30 min antes, linhas de até 75 bytes.
+const grampa=fair.events.find(e=>e.id==='grampa');
+assert.equal(new Date(Fair.startAt(grampa)).toISOString(),'2026-12-05T16:00:00.000Z');
+assert.equal(Fair.endAt({date:'2026-12-03',time:'11:00',end:'13:00'})-Fair.startAt({date:'2026-12-03',time:'11:00'}),2*3600e3);
+assert.equal(Fair.startAt({date:'2026-12-03'}),null);
+const calendar=Fair.ics([grampa,{id:'sem-hora',date:'2026-12-03',who:'X',source:'https://x'}],{stamp:Date.UTC(2026,11,2),guide:'https://estante26.vercel.app/'});
+assert.ok(calendar.startsWith('BEGIN:VCALENDAR\r\n')&&calendar.endsWith('END:VCALENDAR\r\n'));
+assert.equal((calendar.match(/BEGIN:VEVENT/g)||[]).length,1,'sessão sem horário não vira evento');
+assert.match(calendar,/DTSTART:20261205T160000Z\r\nDTEND:20261205T170000Z/);
+assert.match(calendar,/BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:[^\r]+\r\nTRIGGER:-PT30M/);
+assert.match(calendar.replace(/\r\n /g,''),/confira a fonte: https:\/\/www\.jwave/);
+assert.match(calendar.replace(/\r\n /g,''),/SUMMARY:Autógrafos · Rafael Grampá/);
+for(const line of calendar.split('\r\n'))assert.ok(Buffer.byteLength(line)<=75,line);
+assert.doesNotMatch(calendar.replace(/\r\n /g,''),/\uFFFD/);
 console.log(`Feira: ${fair.events.length} compromissos; ${Object.keys(fair.locations).length} títulos com evidências; ${Object.keys(Fair.pos).length} códigos de mesa.`);

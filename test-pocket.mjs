@@ -24,8 +24,20 @@ assert.deepEqual(restored.choices,['M09-10','B39']);
 assert.deepEqual(new Set(restored.result.stops),new Set(['M09','B39']));
 assert.deepEqual(Pocket.plan('M10',restored.choices).stops,['B39']);
 assert.deepEqual(Pocket.destinations(['c00','M09-N10','B09-03',' N8 ','C07-10']),['N08']);
-assert.deepEqual(Pocket.restoreRoute({start:'U01',choices:[],optimized:true}),{choices:[],start:'entrada',result:null});
+assert.deepEqual(Pocket.restoreRoute({start:'U01',choices:[],optimized:true}),{choices:[],start:'entrada',skip:[],result:null});
 assert.equal(Pocket.restoreRoute({...shared,optimized:false}).result,null);
+// Mesas visitadas quando a rota foi traçada ficam fora ao restaurar.
+const skipped=Pocket.restoreRoute({start:'M10',choices:['M09-10','B39','N08'],optimized:true,skip:['N08']});
+assert.deepEqual(skipped.skip,['N08']);
+assert.deepEqual(skipped.result.stops,['B39']);
+assert.deepEqual(Pocket.restoreRoute({start:'entrada',choices:['N08'],optimized:true,skip:['N08']}).result,null);
+// Lista compartilhada por link.
+const listIds=['obra:astronauta: integral vol. 2|panini / graphic msp','artista:rafael grampa','evento:grampa','obra:a bandoleira|'];
+const packed=Pocket.packList([...listIds,'evento:grampa','outro:x']);
+assert.ok(!/[ #?&]/.test(packed),'o fragmento não tem espaço, #, ? nem &');
+assert.deepEqual(Pocket.unpackList(packed),listIds);
+assert.deepEqual(Pocket.unpackList('x:1,o:,%E0%A4%A,e:ok,a:j+o'),['evento:ok','artista:j o']);
+assert.deepEqual(Pocket.unpackList(''),[]);
 assert.equal(Pocket.cents('1.234,56'),123456);
 assert.equal(Pocket.cents('49,90'),4990);
 assert.equal(Pocket.cents(''),null);

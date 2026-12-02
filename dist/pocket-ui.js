@@ -4,14 +4,17 @@ const PocketUI=(()=>{
  const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
  const pathKey="estante26-rota-v1",bookKey="estante26-compras-v1";
  const startField=$("route-start"),routeField=$("route-table");
- let {choices,start,result}=Pocket.restoreRoute(load(pathKey));
- let purchases=load(bookKey)||{},deck={},lens="descobrir",routeStored=true,drawRoute=false,stamped=null;
+ let {choices,start,result,skip}=Pocket.restoreRoute(load(pathKey));
+ let purchases=load(bookKey)||{},deck={},lens="descobrir",routeStored=true,drawRoute=false,stamped=null,startTouched=false;
+ // Visitas vêm do Modo Feira; até lá, nenhuma mesa conta como visitada.
+ let visits={tableVisited:()=>false,lastVisitedTable:()=>""};
+ function useVisits(api){visits=api;}
  const BR=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
  startField.value=start===Pocket.entrance?"Entrada":start;
  function elButton(label,fn){const b=text("button",label);b.type="button";b.addEventListener("click",fn);return b}
  function internal(label,route){const a=text("a",label);a.href="#"+route;return a}
  function mesa(code){return internal("Mesa "+code,"mapa="+encodeURIComponent(code))}
- function writeRoute(){routeStored=save(pathKey,{start,choices,optimized:Boolean(result)});}
+ function writeRoute(){routeStored=save(pathKey,{start,choices,optimized:Boolean(result),skip:result?skip:[]});}
  const notice=t=>$("route-notice").textContent=t+(routeStored?"":" O navegador só manteve a rota nesta visita.");
  function touchRoute(next){
   result=null;choices=Pocket.destinations(next);writeRoute();renderRoute();$("route-undo").replaceChildren();
@@ -37,14 +40,23 @@ const PocketUI=(()=>{
   routeError("");touchRoute(updated);notice("Mesa "+label+" adicionada à rota.");return true;
  }
  function buildRoute(){
+  // Sem partida escolhida à mão, a rota sai da última mesa marcada como visitada hoje.
+  const last=visits.lastVisitedTable();
+  if(!startTouched&&last&&norm(startField.value.trim()||"entrada")==="entrada")startField.value=last;
   const raw=startField.value.trim(),codes=Pocket.destinations([raw]);
   if(raw&&norm(raw)!=="entrada"&&(codes.length!==1||!Fair.pos[codes[0]])){startField.setAttribute("aria-invalid","true");notice("Digite Entrada ou uma única mesa, como N08, para começar.");startField.focus();return;}
   startField.setAttribute("aria-invalid","false");
   start=codes[0]||Pocket.entrance;
-  result=Pocket.plan(start,choices);
-  if(!result.stops.length){result=null;writeRoute();renderRoute();FairUI.redrawMap();notice("Adicione pelo menos uma mesa diferente da partida.");return;}
+  skip=choices.filter(c=>visits.tableVisited(c));
+  const pending=choices.filter(c=>!skip.includes(c));
+  result=Pocket.plan(start,pending);
+  if(!result.stops.length){
+   result=null;writeRoute();renderRoute();FairUI.redrawMap();
+   notice(choices.length&&!pending.length?"Você já passou por todas as mesas da rota.":"Adicione pelo menos uma mesa diferente da partida.");return;
+  }
   writeRoute();renderRoute();drawRoute=true;FairUI.redrawMap();drawRoute=false;
-  notice("Rota traçada: "+result.stops.length+(result.stops.length===1?" mesa":" mesas")+", saindo de "+(result.start===Pocket.entrance?"a Entrada":"Mesa "+result.start)+". Consulte a sequência aqui ou em Minhas paradas.");
+  const from=result.start===Pocket.entrance?"da Entrada":"da mesa "+result.start+(result.start===last&&!startTouched?", a última que você visitou":"");
+  notice("Rota traçada: "+result.stops.length+(result.stops.length===1?" mesa":" mesas")+", saindo "+from+"."+(skip.length?" "+(skip.length===1?"1 mesa já visitada ficou":skip.length+" mesas já visitadas ficaram")+" de fora.":"")+" Consulte a sequência aqui ou em Minhas paradas.");
  }
  function destination(k){
   const label=choices.find(c=>Fair.tables(c).includes(k))||k;
@@ -67,24 +79,33 @@ const PocketUI=(()=>{
   add(out,text("p","Partida: "+departure(),"event-place"));
   const ol=text("ol",undefined,"route-order");
   for(const k of result.stops){
-   const {label,artists}=destination(k),li=text("li");
-   add(li,inStops?mesa(label):elButton("Mesa "+label,()=>FairUI.locateTable(label)),artists.length?text("span",artists.join(" · "),"subtle"):null);add(ol,li);
+   const {label,artists}=destination(k),li=text("li"),been=visits.tableVisited(label);
+   if(been)li.className="visited";
+   add(li,inStops?mesa(label):elButton("Mesa "+label,()=>FairUI.locateTable(label)),been?text("span","✓ visitada","visit-mark"):null,artists.length?text("span",artists.join(" · "),"subtle"):null);add(ol,li);
   }
   add(out,ol,text("p",routeNote,"subtle"),elButton("Baixar rota em ordem de visita (.txt)",exportRoute));
+ }
+ function progress(){
+  if(!choices.length)return null;
+  const done=choices.filter(c=>visits.tableVisited(c)).length;
+  return text("p",done+" de "+choices.length+(choices.length===1?" mesa da rota visitada":" mesas da rota visitadas")+(result&&done&&result.stops.some(k=>visits.tableVisited(k))?". Toque em Traçar rota para seguir só pelo que falta.":"."),"route-progress");
  }
  function renderRoute(){
   const area=$("route-selection");area.replaceChildren();
   for(const k of choices){
-   const b=elButton(k+" ×",()=>{touchRoute(choices.filter(x=>x!==k));notice("Mesa "+k+" removida da rota.");});
-   b.setAttribute("aria-label","Remover mesa "+k+" da rota");add(area,b);
+   const been=visits.tableVisited(k);
+   const b=elButton((been?"✓ ":"")+k+" ×",()=>{touchRoute(choices.filter(x=>x!==k));notice("Mesa "+k+" removida da rota.");});
+   if(been)b.className="visited";
+   b.setAttribute("aria-label","Remover mesa "+k+(been?", visitada,":"")+" da rota");add(area,b);
   }
+  $("route-progress").replaceChildren(...[progress()].filter(Boolean));
   const out=$("route-result");out.replaceChildren();
   if(result)routeList(out,false);
  }
  function routeInStops(){
   const area=$("stops-route");area.replaceChildren();
   if(!choices.length)return;
-  add(area,text("h4","Minha rota de mesas"));
+  add(area,text("h4","Minha rota de mesas"),progress());
   if(result)routeList(area,true);
   else add(area,text("p","Mesas escolhidas: "+choices.join(", ")+". Trace a rota para ver a ordem de visita."));
   add(area,internal(result?"Editar rota":"Traçar rota","rota"));
@@ -192,7 +213,7 @@ const PocketUI=(()=>{
    const sec=text("section",undefined,"discovery-section");sec.id=id;add(sec,text("h4",heading),text("p",intro,"subtle"));add(box,sec);return sec;
   }
   const nav=text("nav",undefined,"discovery-nav");
-  for(const [title,id] of [["Por onde começar","leituras"],["Encomendas de arte","comissoes"],["Roteiros de descoberta","curadorias"]]){
+  for(const [title,id] of [["Por onde começar","leituras"],["Encomendas de arte","comissoes"],["Roteiros para descobrir mesas","curadorias"]]){
    const b=elButton(title,()=>$(id).scrollIntoView({block:"start"}));add(nav,b);
   }
   add(box,nav);
@@ -236,17 +257,17 @@ const PocketUI=(()=>{
   touchRoute([...choices,...codes]);notice("Mesas das paradas adicionadas.");
  });
  routeField.addEventListener("input",checkField);
- startField.addEventListener("input",()=>startField.removeAttribute("aria-invalid"));
+ startField.addEventListener("input",()=>{startField.removeAttribute("aria-invalid");startTouched=true;});
  $("route-clear").addEventListener("click",()=>{
   if(!choices.length&&!result){notice("A rota já está vazia.");return;}
-  const before={choices:[...choices],result};
+  const before={choices:[...choices],result,skip:[...skip]};
   touchRoute([]);notice("Rota limpa.");
-  const undo=elButton("Desfazer",()=>{touchRoute(before.choices);result=before.result;writeRoute();renderRoute();notice("Rota restaurada.");});
+  const undo=elButton("Desfazer",()=>{touchRoute(before.choices);result=before.result;skip=before.skip;writeRoute();renderRoute();notice("Rota restaurada.");});
   $("route-undo").replaceChildren(undo);
  });
  $("route-optimize").addEventListener("click",buildRoute);
  const options=document.createDocumentFragment();
  for(const code of Object.keys(Fair.pos)){const opt=text("option");opt.value=code;options.append(opt);}
  $("map-table-codes").append(options);
- return {setPage,shareButton,routeAddBtn,routeOverlay,bought,total,stopPurchase,alerts,downloadText};
+ return {useVisits,setPage,shareButton,routeAddBtn,routeOverlay,bought,total,stopPurchase,alerts,downloadText};
 })();
