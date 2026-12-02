@@ -63,6 +63,10 @@ assert.equal((await prepare()).ok,false);
 assert.ok(stores.has(cacheNameV8),'failed update preserves previous copy');
 failedPath=undefined;
 assert.equal((await prepare()).ok,true);
+failedPath='index.html';
+const degraded=await serve('./','navigate');
+assert.equal(degraded.status,200,'a prepared guide remains readable when the server returns HTTP 503');
+failedPath=undefined;
 
 online=false;
 const index=await (await serve('./index.html','navigate')).text();

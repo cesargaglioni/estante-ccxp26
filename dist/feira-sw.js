@@ -1,47 +1,95 @@
 "use strict";
-const prefix="estante26-offline-",current=prefix+"v9-";
-const paths=["./","./style.css?v=9","./app.js?v=9","./fair-model.js?v=9","./fair-ui.js?v=9","./feira.json?v=9","./catalog.json","./capa-gibi.svg","./pocket-model.js?v=9","./pocket-ui.js?v=9","./edition-model.js?v=9"];
-const scope=self.registration.scope,urls=paths.map(p=>new URL(p,scope).href),home=urls[0];
-const assetPaths=new Set(urls.slice(1).map(url=>new URL(url).pathname));
-self.addEventListener("install",e=>e.waitUntil(self.skipWaiting()));
-self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
-async function prepare(){
- const files=await Promise.all(urls.map(async (url,i)=>{
-  const r=await fetch(url,{credentials:"same-origin",cache:"reload"});
-  if(!r.ok||r.redirected||r.type==="opaque")throw Error("Recurso indisponível");
-  const sample=await r.clone().text();
-  if((i===0&&!sample.includes('id="fair-stops"'))||(i>0&&/^\s*<!doctype html/i.test(sample))||
-    (i===5&&!Array.isArray(JSON.parse(sample).events))||(i===6&&!Array.isArray(JSON.parse(sample).people)))throw Error("Conteúdo inesperado");
-  return [url,r];
- }));
- const savedAt=Date.now(),name=current+savedAt,c=await caches.open(name);
- try{
-  // The home entry marks a complete copy and is written last.
-  await Promise.all(files.slice(1).map(([url,response])=>c.put(url,response)));
-  await c.put(...files[0]);
- }catch(error){await caches.delete(name);throw error;}
- await Promise.all((await caches.keys()).filter(k=>k.startsWith(prefix)&&k!==name).map(k=>caches.delete(k)));
- return savedAt;
-}
-let pending;
-self.addEventListener("message",e=>{
- if(e.data?.kind!=="PREPARE"||!e.ports?.[0])return;
- pending??=prepare().finally(()=>{pending=null;});
- e.waitUntil(pending.then(savedAt=>e.ports[0].postMessage({ok:true,savedAt})).catch(()=>e.ports[0].postMessage({ok:false})));
-});
-self.addEventListener("fetch",e=>{
- if(e.request.method!=="GET")return;
- const u=new URL(e.request.url);
- if(u.origin!==new URL(scope).origin)return;
- const navigation=e.request.mode==="navigate"&&[new URL(scope).pathname,new URL("index.html",scope).pathname].includes(u.pathname);
- if(!navigation&&!assetPaths.has(u.pathname))return;
- e.respondWith(fetch(e.request).catch(async err=>{
-  const keys=(await caches.keys()).filter(k=>k.startsWith(prefix)).sort().reverse();
-  for(const k of keys){
-   const c=await caches.open(k),index=await c.match(home);
-   if(!index)continue;
-   const hit=navigation?index:await c.match(u.href);if(hit)return hit;
+importScripts("./offline-model.js?v=10");
+
+const scope = self.registration.scope;
+const entries = OfflineGuide.inventory(scope);
+const resources = new Map(entries.map(entry => [new URL(entry.url).pathname, entry]));
+const home = new URL("./", scope).href;
+const indexPath = new URL("index.html", scope).pathname;
+const recoverable = new Set([500, 502, 503, 504]);
+
+self.addEventListener("install", event => event.waitUntil(self.skipWaiting()));
+self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));
+
+async function download(entry) {
+  const response = await fetch(entry.url, {credentials:"same-origin", cache:"reload"});
+  if (!response.ok || response.redirected || response.type === "opaque") throw Error("Recurso indisponível");
+  const sample = await response.clone().text();
+  if (entry.kind === "index") {
+    if (!sample.includes('id="fair-stops"') || !sample.includes('data-guide-generation="' + OfflineGuide.generation + '"')) {
+      throw Error("Página de outra edição");
+    }
+  } else if (entry.kind === "catalog" || entry.kind === "fair") {
+    if (!OfflineGuide.validData(entry.kind, JSON.parse(sample))) throw Error("Dados inesperados");
+  } else if (!sample.trim() || /^\s*(?:<!doctype html\b|<html\b)/i.test(sample)) {
+    throw Error("Arquivo inesperado");
   }
-  throw err;
- }));
+  return [entry.url, response];
+}
+
+async function prepare() {
+  const previous = await OfflineGuide.copies(caches, scope);
+  const files = await Promise.all(entries.map(download));
+  const savedAt = Math.max(Date.now(), ...previous.filter(copy => copy.generation === OfflineGuide.generation).map(copy => copy.savedAt + 1));
+  const name = OfflineGuide.nameFor(scope, savedAt);
+  const cache = await caches.open(name);
+  try {
+    // Publish only after every write succeeds. The index is the completion marker.
+    for (const [url, response] of files) {
+      if (url !== home) await cache.put(url, response);
+    }
+    await cache.put(...files.find(([url]) => url === home));
+  } catch (error) {
+    await caches.delete(name);
+    throw error;
+  }
+  // Only retire copies that predate this update and belong to the same scope.
+  await Promise.allSettled(previous.filter(copy => copy.generation <= OfflineGuide.generation).map(copy => caches.delete(copy.name)));
+  return savedAt;
+}
+
+let pending;
+self.addEventListener("message", event => {
+  if (event.data?.kind !== "PREPARE" || !event.ports?.[0]) return;
+  pending ??= prepare().finally(() => { pending = undefined; });
+  event.waitUntil(pending.then(
+    savedAt => event.ports[0].postMessage({ok:true, generation:OfflineGuide.generation, savedAt}),
+    () => event.ports[0].postMessage({ok:false})
+  ));
+});
+
+async function fallback(url, kind) {
+  for (const copy of await OfflineGuide.copies(caches, scope)) {
+    const hit = await caches.match(url, {cacheName:copy.name});
+    if (!hit) continue;
+    if (kind !== "catalog" && kind !== "fair") return hit;
+    const headers = new Headers(hit.headers);
+    headers.set(OfflineGuide.cacheHeader, String(copy.generation));
+    return new Response(hit.body, {status:hit.status, statusText:hit.statusText, headers});
+  }
+}
+
+async function serve(request, url, kind) {
+  let response;
+  let error;
+  try {
+    response = await fetch(request);
+    if (response.redirected || !recoverable.has(response.status)) return response;
+  } catch (failure) {
+    error = failure;
+  }
+  const copy = await fallback(url, kind).catch(() => undefined);
+  if (copy) return copy;
+  if (response) return response;
+  throw error;
+}
+
+self.addEventListener("fetch", event => {
+  if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  if (url.origin !== new URL(home).origin) return;
+  const navigation = event.request.mode === "navigate" && (url.pathname === new URL(home).pathname || url.pathname === indexPath);
+  const entry = resources.get(url.pathname);
+  if (!navigation && (!entry || entry.kind === "index")) return;
+  event.respondWith(serve(event.request, navigation ? home : url.href, navigation ? "index" : entry.kind));
 });

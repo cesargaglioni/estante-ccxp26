@@ -109,8 +109,7 @@ const PocketUI=(()=>{
   const back=internal("Voltar à busca","busca-feira");add(box,back);
   if(!data){add(box,text("p","Carregando ficha…","subtle"));return}
   if(type==="obra"){
-   const options=all.filter(w=>Fair.workId(w)===value);
-   const w=options.length?distinctReleases(options)[0]:null;
+   const w=editionIndex.find(value);
    if(w){add(box,workBlock(w,true));return}
   }
   if(type==="artista"){
@@ -119,22 +118,44 @@ const PocketUI=(()=>{
   }
   add(box,text("p","Esta ficha não está mais no catálogo.","empty"));
  }
+ function purchaseKeys(id){
+  const editionId=Editions.id(id);
+  return Object.keys(purchases).filter(key=>Editions.id(key)===editionId);
+ }
  function stopPurchase(item,refresh){
   const outer=text("div",undefined,"purchase-panel");
-  const checked=Object.hasOwn(purchases,item.id);
-  const toggle=elButton(checked?"✓ Comprei":"Marcar como comprado",()=>{
-   if(checked)delete purchases[item.id];else purchases[item.id]=null;
-   const stored=save(bookKey,purchases);refresh();if(!stored)$("save-status").textContent="O navegador só manteve a compra nesta visita.";
-  });toggle.setAttribute("aria-pressed",String(checked));add(outer,toggle);
-  if(checked){
-   const l=text("label","Gasto real em R$ (opcional)");const input=text("input");input.inputMode="decimal";input.placeholder="Ex.: 45,90";input.value=purchases[item.id]===null?"":(purchases[item.id]/100).toFixed(2).replace(".",",");add(l,input,elButton("Salvar valor",()=>{
-    const v=Pocket.cents(input.value);if(v===undefined){input.setCustomValidity("Use um valor como 45,90.");input.reportValidity();return}
-    input.setCustomValidity("");purchases[item.id]=v;const stored=save(bookKey,purchases);refresh();if(!stored)$("save-status").textContent="O navegador só manteve a compra nesta visita.";
-   }));input.addEventListener("input",()=>input.setCustomValidity(""));add(outer,l);
+  const keys=purchaseKeys(item.id);
+  function persist(){
+   const stored=save(bookKey,purchases);
+   refresh();
+   if(!stored)$("save-status").textContent="O navegador só manteve a compra nesta visita.";
   }
+  if(!keys.length){
+   const button=elButton("Marcar como comprado",()=>{purchases[Editions.id(item.id)]=null;persist();});
+   button.setAttribute("aria-pressed","false");add(outer,button);
+   return outer;
+  }
+  if(keys.length>1)add(outer,text("p","Há "+keys.length+" compras registradas para esta edição."));
+  keys.forEach((key,i)=>{
+   const ordinal=keys.length>1?" "+(i+1):"";
+   const fields=text("div",undefined,"purchase-entry");
+   const toggle=elButton(ordinal?"Remover compra"+ordinal:"✓ Comprei",()=>{delete purchases[key];persist();});
+   toggle.setAttribute("aria-pressed","true");
+   const label=text("label",ordinal?"Gasto da compra"+ordinal+" em R$ (opcional)":"Gasto real em R$ (opcional)");
+   const input=text("input");
+   input.inputMode="decimal";input.placeholder="Ex.: 45,90";
+   input.value=purchases[key]===null?"":(purchases[key]/100).toFixed(2).replace(".",",");
+   const confirm=elButton("Salvar valor"+ordinal,()=>{
+    const value=Pocket.cents(input.value);
+    if(value===undefined){input.setCustomValidity("Use um valor como 45,90.");input.reportValidity();return;}
+    input.setCustomValidity("");purchases[key]=value;persist();
+   });
+   input.addEventListener("input",()=>input.setCustomValidity(""));
+   add(label,input);add(fields,toggle,label,confirm);add(outer,fields);
+  });
   return outer;
  }
- function bought(id){return Object.hasOwn(purchases,id)}
+ function bought(id){return purchaseKeys(id).length>0;}
  function total(){
   const costs=Object.values(purchases), known=costs.filter(Number.isInteger);
   return costs.length?text("p",costs.length+" "+(costs.length===1?"compra marcada":"compras marcadas")+" · Gasto informado: "+BR.format(known.reduce((a,b)=>a+b,0)/100)+(costs.length>known.length?" · "+(costs.length-known.length)+" sem valor registrado":""),"spend-total"):null;

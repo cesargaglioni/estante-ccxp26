@@ -10,7 +10,7 @@ const settle = () => new Promise(resolve=>setImmediate(resolve));
 const legacy = JSON.parse(await readFile(new URL('./saved-v8.json',import.meta.url),'utf8'));
 
 // Load the shipped entry point and scripts in document order with real JSON and isolated storage.
-async function openGuide(t,{route='',mobile=true,storage={},now='2026-12-02T14:00:00-03:00',noAgenda=false}={}) {
+async function openGuide(t,{route='',mobile=true,storage={},now='2026-12-02T14:00:00-03:00',noAgenda=false,editData,cached=[]}={}) {
   const console = new VirtualConsole();
   const errors = [];
   console.on('jsdomError',error=>errors.push(error.message));
@@ -29,9 +29,13 @@ async function openGuide(t,{route='',mobile=true,storage={},now='2026-12-02T14:0
   window.fetch = async url=>{
     const name = new URL(url,window.location.href).pathname.split('/').at(-1);
     if(noAgenda&&name==='feira.json')throw Error('Simulated network failure');
-    const response = read(name).then(JSON.parse);
+    const response = read(name).then(JSON.parse).then(data=>{
+      editData?.(name,data);
+      return data;
+    });
     requests.push(response);
-    return {ok:true,json:()=>response};
+    const headers=new Headers(cached.includes(name)?{'X-Estante-Offline-Generation':'9'}:{});
+    return {ok:true,headers,json:()=>response};
   };
   let download;
   window.URL.createObjectURL = blob=>{download=blob;return 'blob:test';};
@@ -69,7 +73,8 @@ async function openGuide(t,{route='',mobile=true,storage={},now='2026-12-02T14:0
       reader.readAsText(download);
     });
   }
-  return {window,one,many,input,fire,go,nextHash,downloadText};
+  const savedStorage=()=>Object.fromEntries(Object.keys(window.localStorage).map(key=>[key,JSON.parse(window.localStorage.getItem(key))]));
+  return {window,one,many,input,fire,go,nextHash,downloadText,savedStorage};
 }
 
 test('busca por artista sem obra ou pelo código leva à mesma mesa',async t=>{
@@ -242,3 +247,113 @@ test('filtros vazios identificam o país e retornam à busca sem perder o nome',
   assert.equal(app.one('#query').value,'Adriano Di Benedetto');
   assert.match(app.one('#grid').textContent,/K13/);
 });
+
+test('a mesma mesa é aceita ou rejeitada na busca, no mapa e na rota',async t=>{
+  const app=await openGuide(t);
+  app.input('#query',' N8 ');
+  assert.ok(app.one('#grid a[href="#mapa=N08"]'));
+  app.input('#query','M09-N10');
+  assert.equal(app.one('#grid a[href^="#mapa="]'),null);
+  await app.go('#mapa=N8');
+  assert.equal(app.one('#map-info h4').textContent,'Mesa N08');
+  app.input('#map-code','M09-N10');
+  app.fire(app.one('#map-form'),'submit');
+  assert.match(app.one('#map-message').textContent,/não encontrada/i);
+  assert.equal(app.one('#map-info h4').textContent,'Mesa N08');
+  app.input('#route-table','M09-N10');
+  app.fire(app.one('#route-add'),'submit');
+  assert.equal(app.one('#route-selection button'),null);
+  await app.go('#mapa=C07-10');
+  assert.match(app.one('#map-message').textContent,/não encontrada/i);
+  assert.equal(app.one('#map-svg .selected'),null);
+  assert.equal(app.one('#map-info button'),null);
+  await app.go('#mapa=M09-M10');
+  app.many('#map-info button').find(b=>b.textContent==='Adicionar à rota').click();
+  app.one('#route-optimize').click();
+  assert.equal(app.many('#map-svg .selected').length,2);
+  assert.equal(app.many('#route-result li').length,1);
+});
+
+test('a parada conserva sua evidência na falha parcial e aceita uma correção confirmada',async t=>{
+  const title='A Revolução Felino-Brasileira';
+  const online=await openGuide(t);
+  online.input('#query',title);
+  online.one('#grid [data-save-id^="obra:"]').click();
+  const stored=online.savedStorage();
+  const partial=await openGuide(t,{route:'#paradas',storage:stored,noAgenda:true});
+  assert.match(partial.one('#stops-items').textContent,/apresentação.*editora/i);
+  assert.match(partial.one('#stops-items').textContent,/49,90/);
+  partial.one('#export-stops').click();
+  const file=await partial.downloadText();
+  for(const re of [/N39-40/,/J06/,/apresentação/i,/49,90/,/mistiforio\.com/i])assert.match(file,re);
+  await partial.go('#rota');
+  partial.one('#route-import').click();
+  assert.deepEqual(partial.many('#route-selection button').map(b=>b.textContent),['N39-40 ×']);
+  const corrected=await openGuide(t,{route:'#paradas',storage:partial.savedStorage(),editData(name,data){
+    if(name==='feira.json'){
+      const loc=data.locations[title][0];
+      loc.status='Retirada confirmada pela editora';
+      delete loc.price;
+      delete loc.priceSource;
+    }
+  }});
+  assert.match(corrected.one('#stops-items').textContent,/Retirada confirmada pela editora/);
+  const mixed=await openGuide(t,{route:'#paradas',storage:corrected.savedStorage(),cached:['feira.json']});
+  assert.match(mixed.one('#stops-items').textContent,/Retirada confirmada pela editora/);
+  assert.doesNotMatch(mixed.one('#stops-items').textContent,/49,90/);
+});
+
+test('uma atualização completa arquiva a obra e a sessão até sua volta ao guia',async t=>{
+  function remove(name,data){
+    if(name==='feira.json')data.events=data.events.filter(e=>e.id!=='heroisdc');
+    if(name==='catalog.json')for(const p of data.people)p.works=p.works.filter(w=>w.title!=='Metal Hero');
+  }
+  const absent=await openGuide(t,{route:'#paradas',storage:legacy,editData:remove});
+  for(const card of absent.many('#stops-items .stop-card'))assert.match(card.textContent,/fora do guia atual/i);
+  assert.equal(absent.many('#stops-items .stop-card').length,2);
+  assert.equal(absent.one('.route-alerts'),null);
+  assert.match(absent.one('#stops-items').textContent,/45,90/);
+  absent.one('#export-stops').click();
+  assert.equal((await absent.downloadText()).match(/fora do guia atual/gi)?.length,2);
+  await absent.go('#rota');
+  absent.one('#route-import').click();
+  assert.match(absent.one('#route-notice').textContent,/não.*itens com mesa/i);
+  const oldData=await openGuide(t,{route:'#paradas',storage:absent.savedStorage(),cached:['catalog.json']});
+  assert.match(oldData.one('#stops-items').textContent,/fora do guia atual/i);
+  const restored=await openGuide(t,{route:'#paradas',storage:oldData.savedStorage()});
+  assert.doesNotMatch(restored.one('#stops-items').textContent,/fora do guia atual/i);
+  assert.match(restored.one('.route-alerts').textContent,/pulseira/i);
+  await absent.go('#paradas');
+  absent.one('#stops-items [data-save-id^="obra:"]').click();
+  assert.equal(absent.many('#stops-items .stop-card').length,1);
+  assert.match(absent.one('#stops-items').textContent,/45,90/);
+});
+
+test('os dois links de Braba recuperam os coautores, a mesma estrela e os créditos no CSV',async t=>{
+  const ids=['obra:braba – antologia brasileira de quadrinhos|mino','obra:braba: antologia brasileira de quadrinhos|mino'];
+  const link=id=>'#obra='+encodeURIComponent(id);
+  const app=await openGuide(t,{route:link(ids[0])});
+  for(const id of ids){
+    await app.go(link(id));
+    assert.match(app.one('#share-item .byline').textContent,/Grampá/);
+    assert.match(app.one('#share-item .byline').textContent,/Willian/);
+  }
+  app.one('#share-item [data-save-id]').click();
+  await app.go(link(ids[0]));
+  assert.equal(app.one('#share-item [data-save-id]').getAttribute('aria-pressed'),'true');
+  await app.go('#paradas');
+  assert.match(app.one('.stop-card').textContent,/Grampá/);
+  assert.match(app.one('.stop-card').textContent,/Willian/);
+  await app.go('#busca-feira');
+  app.input('#query','Braba');
+  assert.ok(app.many('#grid .byline').some(el=>/Grampá/.test(el.textContent)&&/Willian/.test(el.textContent)));
+  app.one('#download').click();
+  const rows=(await app.downloadText()).split(/\r?\n/).filter(row=>/Braba.{1,4}Antologia Brasileira de Quadrinhos/i.test(row));
+  assert.equal(rows.length,2);
+  assert.ok(rows.some(row=>row.includes('Grampá'))&&rows.some(row=>row.includes('Willian')));
+  await app.go(link(ids[0]));
+  app.one('#share-item [data-save-id]').click();
+  await app.go(link(ids[1]));
+  assert.equal(app.one('#share-item [data-save-id]').getAttribute('aria-pressed'),'false');
+});
+

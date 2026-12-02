@@ -23,11 +23,8 @@ const Pocket = (() => {
   if(!Array.isArray(selection))return [];
   const groups=[];
   for(const raw of selection){
-   const value=String(raw??"").trim().toUpperCase();
-   const match=/^([A-N])\s*(\d{1,2})(?:\s*[-–]\s*([A-N])?(\d{1,2}))?$/.exec(value);
-   if(!match||(match[3]&&match[3]!==match[1]))continue;
-   const codes=F.tables(value);
-   if(!codes.length||codes.length!==Number(match[4]||match[2])-Number(match[2])+1)continue;
+   const codes=F.tables(raw);
+   if(!codes.length)continue;
    const overlap=groups.filter(group=>group.some(k=>codes.includes(k)));
    if(!overlap.length){groups.push(codes);continue;}
    const first=groups.indexOf(overlap[0]);
@@ -35,7 +32,7 @@ const Pocket = (() => {
    for(const group of overlap)groups.splice(groups.indexOf(group),1);
    groups.splice(first,0,merged);
   }
-  return groups.map(codes=>codes.length===1?codes[0]:codes[0]+"-"+codes.at(-1).slice(1));
+  return groups.map(F.tableLabel);
  }
  function restoreRoute(saved){
   const choices=destinations(saved?.choices), start=saved?.start===entrance||F.pos[saved?.start]?saved.start:entrance;

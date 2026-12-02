@@ -16,11 +16,21 @@ const Fair = (()=> {
   [[0,224],[19,224],[38,242],[38,261],[19,280],[0,280],[-19,242],[-19,261]].forEach(([dx,y],i)=>set(letter,i+1,x+dx,y));
  }
  function tables(input) {
-  const m=/^([A-N])\s*0?(\d{1,2})(?:\s*[-–]\s*(?:[A-N])?0?(\d{1,2}))?$/i.exec(String(input??"").trim());
-  if(!m)return [];
-  const start=Number(m[2]),end=Number(m[3]||m[2]);if(end<start||end>40)return [];
-  const arr=[];for(let i=start;i<=end;i++){const k=m[1].toUpperCase()+code(i);if(pos[k])arr.push(k);}
-  return arr;
+  const match=/^([A-N])\s*(\d{1,2})(?:\s*[-–]\s*([A-N])?(\d{1,2}))?$/.exec(String(input??"").trim().toUpperCase());
+  if(!match)return [];
+  const [,row,first,endRow,last=first]=match;
+  if(endRow && endRow!==row)return [];
+  const codes=[];
+  for(let n=Number(first);n<=Number(last);n++){
+   const table=row+code(n);
+   if(!Object.hasOwn(pos,table))return [];
+   codes.push(table);
+  }
+  return codes;
+ }
+ function tableLabel(codes){
+  if(codes.length<2)return codes[0]||"";
+  return codes[0]+"-"+codes.at(-1).slice(1);
  }
  const itemId=(type,...s)=>type+":"+s.map(normalize).join("|");
  const workId=w=>itemId("obra",w.title,w.publisher);
@@ -36,6 +46,6 @@ const Fair = (()=> {
  }
  const when=(e)=>[e.date.split("-").slice(1).reverse().join("/"),e.time?e.time.replace(":00","h").replace(":", "h"):"horário não publicado"].join(" · ");
  const ordered=(a,b)=>(a.date??"9999").localeCompare(b.date??"9999")||(a.time||"99:99").localeCompare(b.time||"99:99");
- return {pos,tables,workId,personId,eventId,spDay,when,ordered,priceKind};
+ return {pos,tables,tableLabel,workId,personId,eventId,spDay,when,ordered,priceKind};
 })();
 if(typeof module!=="undefined")module.exports=Fair;

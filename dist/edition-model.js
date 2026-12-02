@@ -4,8 +4,65 @@ const Editions=(()=>{
  const labels={publicada:"Edição publicada",anunciada:"Edição anunciada",prevista:"Edição prevista",incerta:"Edição não verificada"};
  const origins={br:"HQ brasileira",hib:"Créditos brasileiros · obra internacional",int:"Obra internacional"};
  const plain=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
- function profile(w,index={}){
-  const r=Object.hasOwn(index,w.title)?index[w.title]:{};
+ const F=typeof module!=="undefined"?require("./fair-model.js"):Fair;
+ // The first published ID in each row is the permanent target of every spelling in that row.
+ const publicIds=new Map();
+ for(const [canonical,...aliases] of [
+  ["obra:braba – antologia brasileira de quadrinhos|mino","obra:braba: antologia brasileira de quadrinhos|mino"]
+ ]){
+  for(const key of [canonical,...aliases]){
+   if(publicIds.has(key))throw Error("ID de edição repetido: "+key);
+   publicIds.set(key,canonical);
+  }
+ }
+ function id(workOrId){
+  const key=typeof workOrId==="string"?workOrId:F.workId(workOrId);
+  return publicIds.get(key)??key;
+ }
+ function index(credits,fair={}){
+  const groups=new Map(),titleIds=new Map();
+  for(const work of credits){
+   const key=id(work);
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(work);
+   if(!titleIds.has(work.title))titleIds.set(work.title,new Set());
+   titleIds.get(work.title).add(key);
+  }
+  // A cached guide from v9 only names titles. It can identify an edition only when unique.
+  function reference(title,entry){
+   if(entry.editionId)return id(entry.editionId);
+   if(!fair?.editionLinks&&titleIds.get(title)?.size===1)return [...titleIds.get(title)][0];
+  }
+  const notes=new Map(),places=new Map(),sessions=new Map();
+  function append(map,key,entry){
+   if(!groups.has(key))return;
+   if(!map.has(key))map.set(key,[]);
+   map.get(key).push(entry);
+  }
+  for(const [title,note] of Object.entries(fair?.editions??{})){
+   const key=reference(title,note);
+   if(groups.has(key))notes.set(key,note);
+  }
+  for(const [title,locations] of Object.entries(fair?.locations??{})){
+   for(const place of locations)append(places,reference(title,place),place);
+  }
+  for(const event of fair?.events??[])append(sessions,reference(event.work,event),event);
+  function find(publicId){
+   const key=id(publicId),rows=groups.get(key);
+   if(!rows)return;
+   const first=rows.find(row=>F.workId(row)===key)??rows[0];
+   const names=[...new Set(rows.map(w=>w.author))];
+   return {...first,credits:rows,credit:names,author:names.join(" · "),
+    tables:[...new Set(rows.map(w=>w.table).filter(Boolean))],
+    price:rows.find(w=>w.price)?.price||"",format:rows.find(w=>w.format)?.format||"",
+    genres:[...new Set(rows.flatMap(w=>w.genres??[]))]};
+  }
+  return {find,select:hits=>[...new Set(hits.map(id))].map(find),
+   profile:work=>editorialProfile(work,notes.get(id(work))),
+   locations:work=>places.get(id(work))??[],appointments:work=>sessions.get(id(work))??[],
+   forReference:(title,entry)=>{const key=reference(title,entry);return key&&find(key);}};
+ }
+ function editorialProfile(w,r={}){
   const state=r.state||(w.status==="inedita"||!Object.hasOwn(labels,w.status)?"incerta":w.status);
   const international=r.origin==="int"||r.origin==="hib";
   const override=international&&state==="publicada"?"Publicada no Brasil":international&&state==="incerta"?"Edição brasileira não localizada":"";
@@ -31,6 +88,8 @@ const Editions=(()=>{
   const clean=raw.replace(/\s*[;,]\s*não (?:é |é o )?(?:preço (?:de feira|da CCXP26)|da feira|na feira)(?=\)|$)/gi,"").replace(/\s*\(fonte consultada\)/gi,"").trim();
   return "Preço de referência · "+clean;
  }
- return {types,labels,origins,profile,creditNote,priceLabel};
+ return {types,labels,origins,id,index,creditNote,priceLabel,
+  profile:(w,notes={})=>{const note=Object.hasOwn(notes,w.title)?notes[w.title]:null;
+   return editorialProfile(w,note?.editionId&&id(note.editionId)===id(w)?note:undefined);}};
 })();
 if(typeof module!=="undefined")module.exports=Editions;

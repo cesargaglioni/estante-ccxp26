@@ -1,0 +1,67 @@
+"use strict";
+const OfflineGuide = (() => {
+  const generation = 10;
+  const prefix = "estante26-offline-";
+  const cacheHeader = "X-Estante-Offline-Generation";
+  const versioned = file => "./" + file + "?v=" + generation;
+  const workerPath = versioned("feira-sw.js");
+  const dataPaths = {catalog:versioned("catalog.json"), fair:versioned("feira.json")};
+
+  function validData(kind, json) {
+    if (kind === "catalog") {
+      return Array.isArray(json?.people) && json.people.every(person =>
+        typeof person?.name === "string" && Array.isArray(person.works) &&
+        person.works.every(work => typeof work?.title === "string"));
+    }
+    return kind === "fair" && Array.isArray(json?.events) &&
+      json.events.every(event => typeof event?.id === "string") &&
+      json.locations != null && typeof json.locations === "object" && !Array.isArray(json.locations) &&
+      Object.values(json.locations).every(places =>
+        Array.isArray(places) && places.every(place => typeof place?.place === "string"));
+  }
+
+  function inventory(scope) {
+    const scripts = ["offline-model", "fair-model", "edition-model", "saved-stops", "app", "pocket-model", "pocket-ui", "fair-ui"];
+    const paths = [
+      ["./", "index"], [dataPaths.catalog, "catalog"], [dataPaths.fair, "fair"],
+      [versioned("style.css"), "style"], ["./capa-gibi.svg", "image"],
+      ...scripts.map(name => [versioned(name + ".js"), "script"])
+    ];
+    return paths.map(([path, kind]) => ({url:new URL(path, scope).href, kind}));
+  }
+
+  function nameFor(scope, savedAt) {
+    return prefix + "v" + generation + "-" + savedAt + "@" + encodeURIComponent(new URL(scope).pathname);
+  }
+
+  function identify(name) {
+    const legacy = /^estante26-offline-feira([1-4])$/.exec(name);
+    if (legacy) return {name, generation:4 + Number(legacy[1]), savedAt:null};
+    const version = /^estante26-offline-v(\d+)-(\d+)(?:@([^@]+))?$/.exec(name);
+    if (!version) return null;
+    const savedAt = Number(version[2]);
+    if (!Number.isFinite(new Date(savedAt).getTime())) return null;
+    return {name, generation:Number(version[1]), savedAt};
+  }
+
+  async function copies(storage, scope) {
+    const known = (await storage.keys()).map(identify).filter(Boolean);
+    known.sort((a, b) => b.generation - a.generation || b.savedAt - a.savedAt);
+    const complete = [];
+    const home = new URL("./", scope).href;
+    // A published copy has a home entry for this specific guide scope.
+    for (const copy of known) {
+      if (await storage.match(home, {cacheName:copy.name})) complete.push(copy);
+    }
+    return complete;
+  }
+
+  async function status(storage, scope) {
+    const [copy] = await copies(storage, scope);
+    return copy && {current:copy.generation === generation, savedAt:copy.savedAt};
+  }
+
+  const fromCache = response => response.headers?.has(cacheHeader) ?? false;
+  return {generation, workerPath, dataPaths, validData, inventory, nameFor, copies, status, cacheHeader, fromCache};
+})();
+if (typeof module !== "undefined") module.exports = OfflineGuide;

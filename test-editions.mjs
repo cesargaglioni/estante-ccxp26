@@ -3,8 +3,23 @@ import {readFile} from 'node:fs/promises';
 import Edition from './dist/edition-model.js';
 const load=async n=>JSON.parse(await readFile(new URL('./dist/'+n+'.json',import.meta.url),'utf8'));
 const [catalog,fair]=await Promise.all([load('catalog'),load('feira')]);
-const rows=catalog.people.flatMap(p=>p.works.map(w=>({...w,country:p.country})));
-const ed=t=>Edition.profile(rows.find(w=>w.title===t),fair.editions);
+const rows=catalog.people.flatMap(p=>p.works.map(w=>({...w,author:p.name,country:p.country,table:p.table})));
+const catalogIndex=Edition.index(rows,fair);
+const canonical='obra:braba – antologia brasileira de quadrinhos|mino';
+const oldId='obra:braba: antologia brasileira de quadrinhos|mino';
+for(const index of [catalogIndex,Edition.index([...rows].reverse())]){
+ for(const key of [oldId,canonical]){
+  const book=index.find(key);
+  assert.equal(Edition.id(book),canonical);
+  assert.deepEqual(new Set(book.credit),new Set(['Rafael Grampá','Wagner Willian']));
+ }
+ const hits=rows.filter(w=>w.title.startsWith('Braba'));
+ assert.equal(index.select(hits).length,2);
+ assert.equal(index.select(hits.filter(w=>w.author==='Wagner Willian'))[0].credits.length,2);
+}
+assert.equal(Edition.id('evento:heroisdc'),'evento:heroisdc');
+assert.equal(catalogIndex.find('obra:retirada|'),undefined);
+const ed=t=>catalogIndex.profile(rows.find(w=>w.title===t));
 const astro=ed('Astronauta: Integral vol. 2');
 assert.equal(astro.originLabel,'HQ brasileira');
 assert.equal(astro.typeLabel,'Edição integral');
@@ -23,9 +38,38 @@ assert.equal(Edition.priceLabel("R$ 47,90 (pré-venda, não preço de feira)"),"
 assert.equal(Edition.priceLabel("R$ 131,90 (tabela); R$ 105,52 online"),"Preço de referência · R$ 131,90 (tabela); R$ 105,52 online");
 assert.equal(Edition.priceLabel(""),"");
 for(const w of rows){
- const f=Edition.profile(w,fair.editions);
+ const f=catalogIndex.profile(w);
  assert.ok(f.stage,w.title);
  assert.ok(!/^Inédita no Brasil|^Edição BR anunciada/.test(f.stage),w.title);
 }
-assert.ok(Object.keys(fair.editions).every(p=>rows.some(w=>w.title===p)));
+for(const [title,note] of Object.entries(fair.editions)){
+ assert.equal(catalogIndex.find(note.editionId)?.title,title);
+ assert.ok(catalogIndex.profile(catalogIndex.find(note.editionId)).source===note.source);
+}
+for(const [title,places] of Object.entries(fair.locations)){
+ for(const place of places){
+  const work=catalogIndex.find(place.editionId);
+  assert.equal(work?.title,title);
+  assert.ok(catalogIndex.locations(work).includes(place));
+ }
+}
+for(const e of fair.events.filter(e=>e.editionId)){
+ const work=catalogIndex.find(e.editionId);
+ assert.ok(work&&catalogIndex.appointments(work).includes(e),e.id);
+}
+for(const [title,publisher] of [['Labirinto','Mino (2017); DarkSide (2022)'],['MSP 90','Panini']]){
+ const ambiguous=rows.find(w=>w.title===title&&!w.publisher);
+ const confirmed=rows.find(w=>w.title===title&&w.publisher===publisher);
+ assert.ok(catalogIndex.profile(confirmed).detail);
+ assert.equal(catalogIndex.profile(ambiguous).detail,undefined);
+ const oldFair={editions:{[title]:{detail:'Antiga nota por título'}},locations:{[title]:[{place:'Antigo local'}]},events:[{work:title}]};
+ const oldIndex=Edition.index(rows,oldFair);
+ assert.equal(oldIndex.profile(ambiguous).detail,undefined);
+ assert.deepEqual(oldIndex.locations(ambiguous),[]);
+ assert.deepEqual(oldIndex.appointments(confirmed),[]);
+}
+const metal=rows.find(w=>w.title==='Metal Hero');
+const previous=Edition.index(rows,{locations:{'Metal Hero':[{place:'Mesa'}]},events:[{work:'Metal Hero'}]});
+assert.equal(previous.locations(metal)[0].place,'Mesa');
+assert.equal(previous.appointments(metal).length,1);
 console.log(rows.length+' créditos com rótulos de edição; '+Object.keys(fair.editions).length+' notas ou classificações editoriais específicas.');
