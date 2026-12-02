@@ -504,7 +504,7 @@ footer{font-weight:650}
 @keyframes sheet-up{from{transform:translateY(30%);opacity:.4}to{transform:none;opacity:1}}
 
 /* P1 da feira (#16–#20): a seguir, agora, lembretes, visitas, lista compartilhada e mudanças na agenda. */
-.next-up{margin:0 0 .9rem;padding:.8rem .9rem;border:3px solid var(--ink);background:var(--lime);box-shadow:4px 4px 0 var(--ink)}
+.next-up{grid-column:1/-1;margin:0 0 .9rem;padding:.8rem .9rem;border:3px solid var(--ink);background:var(--lime);box-shadow:4px 4px 0 var(--ink)}
 .next-up h4{margin:.15rem 0 .25rem;font-size:1.2rem}
 .next-up p{margin:.2rem 0}
 .next-label{font-weight:850;font-size:.875rem;text-transform:uppercase;letter-spacing:.04em}
