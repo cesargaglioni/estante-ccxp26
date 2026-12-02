@@ -45,8 +45,40 @@ const Fair = (()=> {
   if(/tabela|editora|online|capa|site/.test(t))return "Referência publicada · não é preço confirmado na feira";
   return "Preço publicado · canal ou condição a verificar";
  }
+ // São Paulo não tem horário de verão desde 2019: o fuso da feira é sempre UTC-3.
+ const at=(date,time)=>{const m=/^(\d{1,2}):(\d{2})$/.exec(time??"");return date&&m?Date.parse(date+"T"+m[1].padStart(2,"0")+":"+m[2]+":00-03:00"):NaN;};
+ const startAt=e=>{const s=at(e?.date,e?.time);return Number.isFinite(s)?s:null;};
+ const endAt=e=>{const s=startAt(e);if(s===null)return null;const end=at(e.date,e.end);return end>s?end:s+60*60*1000;};
+ // Arquivo de calendário (RFC 5545) com alarme 30 min antes. Gerado no aparelho; nada é enviado.
+ function ics(events,{stamp=Date.now(),guide=""}={}){
+  const utc=ms=>new Date(ms).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+  const esc=s=>String(s??"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n");
+  const enc=new TextEncoder();
+  // Linhas de até 75 bytes, sem partir um caractere acentuado ao meio.
+  const fold=line=>{
+   const out=[];let cur="",size=0;
+   for(const ch of line){
+    const n=enc.encode(ch).length;
+    if(size+n>(out.length?74:75)){out.push(cur);cur="";size=0;}
+    cur+=ch;size+=n;
+   }
+   out.push(cur);return out.join("\r\n ");
+  };
+  const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Estante CCXP26//Guia de quadrinhos//PT-BR","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:CCXP26 · Estante"];
+  for(const e of events){
+   const start=startAt(e);if(start===null)continue;
+   const summary=(e.kind?e.kind+" · ":"")+e.who;
+   const notes=[e.work,...(e.accessSteps?.length?["Como participar:",...e.accessSteps]:[e.access]),"Horário pode mudar; confira a fonte: "+e.source,guide&&"No guia: "+guide+"#evento="+encodeURIComponent(e.id)].filter(Boolean);
+   lines.push("BEGIN:VEVENT","UID:"+esc(e.id)+"@estante26.vercel.app","DTSTAMP:"+utc(stamp),"DTSTART:"+utc(start),"DTEND:"+utc(endAt(e)),
+    "SUMMARY:"+esc(summary),"LOCATION:"+esc(e.place),"DESCRIPTION:"+esc(notes.join("\n")));
+   if(e.source)lines.push("URL:"+e.source);
+   lines.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+esc(summary),"TRIGGER:-PT30M","END:VALARM","END:VEVENT");
+  }
+  lines.push("END:VCALENDAR");
+  return lines.map(fold).join("\r\n")+"\r\n";
+ }
  const when=(e)=>[e.date.split("-").slice(1).reverse().join("/"),e.time?e.time.replace(":00","h").replace(":", "h"):"horário não publicado"].join(" · ");
  const ordered=(a,b)=>(a.date??"9999").localeCompare(b.date??"9999")||(a.time||"99:99").localeCompare(b.time||"99:99");
- return {pos,tables,tableLabel,workId,personId,eventId,spDay,spHour,when,ordered,priceKind};
+ return {pos,tables,tableLabel,workId,personId,eventId,spDay,spHour,when,ordered,priceKind,startAt,endAt,ics};
 })();
 if(typeof module!=="undefined")module.exports=Fair;

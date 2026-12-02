@@ -23,11 +23,12 @@
   <div id="extra-navigation"><a href="#autografos">Autógrafos</a><a href="#rota">Montar rota</a><a href="#descobrir">Descobrir</a><button type="button" id="open-visitor-info" aria-controls="visitor-details">Endereço e horários</button><a href="./#catalogo">Catálogo completo</a><a href="#criterios">Critérios do catálogo</a></div>
  </nav>
  <p class="subtle" id="fair-notice"></p>
+ <div id="data-update" class="data-update" role="status" hidden><p>A programação publicada mudou desde que você abriu o guia.</p><button type="button" id="data-update-reload">Atualizar agenda</button></div>
  <div id="offline-promo" class="offline-promo" hidden><p id="offline-promo-text">No pavilhão a internet costuma falhar. Prepare o guia neste aparelho para consultar a busca, a agenda e o mapa sem rede.</p><div class="stop-actions"><button type="button" id="offline-promo-save">Preparar guia offline</button><button type="button" id="offline-promo-close">Agora não</button></div></div>
  <section class="fair-area" id="fair-discover" hidden><div class="fair-title"><h3>Descubra o que ler</h3></div><div id="discovery-items"></div></section>
  <section class="fair-area" id="fair-share" hidden><div id="share-item"></div></section>
 
- <section class="fair-area" id="fair-agenda" hidden><div class="fair-title"><h3 id="agenda-title">Agenda</h3><label id="agenda-day-filter">Dia <select id="agenda-day"><option value="hoje">Hoje</option><option value="">Todos os dias</option><option value="2026-12-03">Qui · 03/12</option><option value="2026-12-04">Sex · 04/12</option><option value="2026-12-05">Sáb · 05/12</option><option value="2026-12-06">Dom · 06/12</option></select></label></div><p class="subtle agenda-note"><span class="note-long">Seleção de eventos de quadrinhos em horário de São Paulo. Pode mudar; confira a fonte antes de entrar na fila.</span><span class="note-short">Horário de São Paulo. Pode mudar: confira a fonte antes da fila.</span></p><div class="event-list" id="agenda-items"></div></section>
+ <section class="fair-area" id="fair-agenda" hidden><div class="fair-title"><h3 id="agenda-title">Agenda</h3><label id="agenda-day-filter">Dia <select id="agenda-day"><option value="hoje">Hoje</option><option value="">Todos os dias</option><option value="2026-12-03">Qui · 03/12</option><option value="2026-12-04">Sex · 04/12</option><option value="2026-12-05">Sáb · 05/12</option><option value="2026-12-06">Dom · 06/12</option></select></label></div><p class="subtle agenda-note"><span class="note-long">Seleção de eventos de quadrinhos em horário de São Paulo. Pode mudar; confira a fonte antes de entrar na fila.</span><span class="note-short">Horário de São Paulo. Pode mudar: confira a fonte antes da fila.</span> <span id="agenda-checked" class="checked-stamp" hidden></span></p><div class="event-list" id="agenda-items"></div></section>
  <section class="fair-area" id="fair-map" hidden><div class="fair-title"><h3>Mapa do Artists’ Valley</h3><label class="check"><input type="checkbox" id="only-saved"> Destacar minhas mesas</label></div>
   <div class="map-controls"><form id="map-form"><label for="map-code" class="sr-only">Código da mesa</label><input id="map-code" placeholder="Ex.: N08" autocomplete="off"><button type="submit">Localizar</button></form><button type="button" id="zoom-out" aria-label="Reduzir zoom">−</button><button type="button" id="zoom-in" aria-label="Aumentar zoom">+</button></div>
   <p role="status" id="map-message" class="subtle"></p><div class="map-frame"><div id="map-scroll" tabindex="0" aria-label="Planta rolável"><svg id="map-svg" viewBox="0 0 2200 470" aria-label="Mesas do Artists’ Valley"></svg></div><span id="map-row" class="map-row" aria-hidden="true" hidden></span></div>
@@ -38,7 +39,7 @@
   <div class="route-controls"><label>Partida <input id="route-start" list="map-table-codes" value="Entrada" autocomplete="off"></label><datalist id="map-table-codes"></datalist>
   <form id="route-add"><label>Adicionar mesa <input id="route-table" placeholder="Ex.: N08" list="map-table-codes" autocomplete="off" aria-describedby="route-error"></label><button>Adicionar</button></form><p id="route-error" class="field-error" role="alert" hidden></p>
   <button type="button" id="route-import">Usar as mesas das minhas paradas</button></div>
-  <div id="route-selection" class="route-selection" aria-label="Mesas escolhidas"></div>
+  <div id="route-selection" class="route-selection" aria-label="Mesas escolhidas"></div><div id="route-progress"></div>
   <p class="subtle" role="status" id="route-notice"></p><div id="route-undo"></div>
   <div class="stop-actions"><button id="route-optimize" type="button">Traçar rota</button><button id="route-clear" type="button">Limpar rota</button></div>
   <div id="route-result"></div></details>
@@ -46,7 +47,11 @@
  </section>
  <section class="fair-area" id="fair-stops" hidden><div class="fair-title"><h3>Minhas paradas</h3></div>
  <p class="subtle">Parada é uma obra, artista ou sessão que você salvou. As paradas e os gastos ficam neste navegador.</p><div id="stops-route"></div><div id="stops-items"></div>
- <div class="stop-actions" id="stops-actions"><button id="export-stops" type="button" hidden>Baixar paradas (.txt)</button><button id="offline-save" type="button">Preparar guia offline neste aparelho</button></div><p id="offline-note" role="status" class="subtle"></p></section>
+ <div class="stop-actions" id="stops-actions"><button id="share-stops" type="button" hidden>Compartilhar minhas paradas</button><button id="calendar-stops" type="button" hidden>Adicionar sessões ao calendário</button><button id="export-stops" type="button" hidden>Baixar paradas (.txt)</button><button id="offline-save" type="button">Preparar guia offline neste aparelho</button></div>
+ <p id="share-stops-status" role="status" class="subtle"></p><label id="share-stops-field" class="copy-field" hidden>Endereço da lista <input readonly></label><p id="offline-note" role="status" class="subtle"></p></section>
+ <section class="fair-area" id="fair-list" hidden><div class="fair-title"><h3>Lista compartilhada</h3></div>
+ <p class="subtle">Alguém mandou estas paradas para você. Elas só entram na sua lista se você juntar, e nada da sua lista é apagado.</p>
+ <div class="stop-actions" id="list-actions"></div><p id="list-status" role="status" class="subtle"></p><div id="list-items"></div></section>
 </section>
 <section class="wrap catalog" aria-labelledby="catalogo"><div class="section-title"><div><h2 id="catalogo">Explore o catálogo</h2></div><p class="date">Preços publicados, não garantidos na feira.</p></div>
 <div id="catalog-search-slot"><label id="catalog-search" for="query">Quem ou o que você procura?

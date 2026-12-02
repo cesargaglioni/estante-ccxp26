@@ -36,8 +36,11 @@ const Pocket = (() => {
  }
  function restoreRoute(saved){
   const choices=destinations(saved?.choices), start=saved?.start===entrance||F.pos[saved?.start]?saved.start:entrance;
-  const result=saved?.optimized?plan(start,choices):null;
-  return {choices,start,result:result?.stops.length?result:null};
+  // Mesas já visitadas quando a rota foi traçada ficam fora do percurso guardado.
+  const skip=destinations(saved?.skip);
+  const pending=choices.filter(c=>!skip.includes(c));
+  const result=saved?.optimized?plan(start,pending):null;
+  return {choices,start,skip,result:result?.stops.length?result:null};
  }
  function plan(start,selection){
   if(!xy(start))start=entrance;
@@ -93,7 +96,28 @@ const Pocket = (() => {
   if(!/^\d{1,7}(?:\.\d{1,2})?$/.test(fmt))return undefined;
   return Math.round(Number(fmt)*100);
  }
+ // Lista de paradas num fragmento de link: tipos abreviados, ids separados por vírgula.
+ const kinds=[["obra:","o:"],["artista:","a:"],["evento:","e:"]];
+ function packList(ids){
+  const out=[];
+  for(const id of new Set(ids)){
+   const kind=kinds.find(([long])=>String(id).startsWith(long));
+   if(kind)out.push(encodeURIComponent(kind[1]+id.slice(kind[0].length)).replace(/%20/g,"+").replace(/%3A/g,":").replace(/%7C/g,"|"));
+  }
+  return out.join(",");
+ }
+ function unpackList(raw){
+  const ids=[];
+  for(const part of String(raw??"").split(",")){
+   let value;
+   try{value=decodeURIComponent(part.replace(/\+/g,"%20"));}catch{continue;}
+   const kind=kinds.find(([,short])=>value.startsWith(short));
+   if(!kind||value.length<=kind[1].length||value.length>300)continue;
+   ids.push(kind[0]+value.slice(kind[1].length));
+  }
+  return [...new Set(ids)].slice(0,200);
+ }
  const url=(base,kind,id)=>{const u=new URL(base);u.search="";u.hash=kind+"="+encodeURIComponent(id);return u.href;};
- return {entrance,xy,leg,plan,destinations,restoreRoute,conflicts,cents,url};
+ return {entrance,xy,leg,plan,destinations,restoreRoute,conflicts,cents,url,packList,unpackList};
 })();
 if(typeof module!=="undefined")module.exports=Pocket;

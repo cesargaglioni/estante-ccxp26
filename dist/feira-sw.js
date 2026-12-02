@@ -74,6 +74,21 @@ async function fallback(url, kind, legacyOnly) {
   }
 }
 
+// Agenda and catalog fixes reach the offline copy as soon as the network delivers them, without a new
+// generation: the newest copy of this generation gets the validated file in place.
+async function refreshData(url, kind, response) {
+  if (!response?.ok || response.redirected || response.status !== 200) return;
+  const [copy] = (await OfflineGuide.copies(caches, scope)).filter(copy => copy.generation === OfflineGuide.generation);
+  if (!copy) return;
+  if (!OfflineGuide.validData(kind, JSON.parse(await response.clone().text()))) return;
+  await (await caches.open(copy.name)).put(url, response);
+}
+const keepData = (event, entry, url, response) => {
+  if ((entry.kind === "catalog" || entry.kind === "fair") && url === entry.url && response?.status === 200 && !response.redirected) {
+    event.waitUntil(refreshData(url, entry.kind, response.clone()).catch(() => undefined));
+  }
+};
+
 // A network that connects but never answers (crowded venue) must not hide a ready copy.
 const slowNetwork = 4000;
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -87,7 +102,7 @@ async function serve(event, entry, url) {
     if (!response) {
       const copy = await fallback(url, entry.kind, false).catch(() => undefined);
       if (copy) {
-        event.waitUntil(network.catch(() => undefined));
+        event.waitUntil(network.then(late => keepData(event, entry, url, late)).catch(() => undefined));
         return copy;
       }
       response = await network;
@@ -98,6 +113,7 @@ async function serve(event, entry, url) {
       if (response.status === 200 && url !== entry.url) {
         return await fallback(url, entry.kind, true).catch(() => undefined) ?? response;
       }
+      keepData(event, entry, url, response);
       return response;
     }
   } catch (failure) {

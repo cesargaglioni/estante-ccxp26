@@ -39,6 +39,7 @@ const Uso = (() => {
     const base = raw.split("=")[0];
     if (screens.has(base)) return base === "feira" ? "busca-feira" : base;
     if (shared.has(base)) return "link-compartilhado";
+    if (base === "lista") return "lista-compartilhada";
     return "";
   }
   const tela = () => { const name = screen(); if (name) send("tela", name); };
@@ -63,6 +64,8 @@ const Uso = (() => {
   document.addEventListener("input", event => {
     if (event.target?.id === "query" && event.target.value.trim().length >= 2) {
       send("acao", document.body.classList.contains("fair-search") ? "busca-feira" : "busca");
+      // Só o fato de buscar por um código de mesa (como N08), nunca o código.
+      if (/^[a-n]\s*\d{1,2}$/i.test(event.target.value.trim())) send("acao", "busca-mesa");
     }
   }, true);
   document.addEventListener("submit", event => {
