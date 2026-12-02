@@ -83,8 +83,12 @@ const FairUI=(()=>{
    add(box,row);
   }
   if(item.artistTables.length){
-   const row=text("p",undefined,"visit-location");
-   add(row,text("span","Onde encontrar quem fez a obra","subtle"),...item.artistTables.map(tableBtn),text("span",item.artistTables.length===1?"Venda nessa mesa a confirmar.":"Venda nessas mesas a confirmar.","subtle"));add(box,row);
+   const group=text("div",undefined,"artist-tables");
+   const tables=text("div",undefined,"artist-table-links");
+   const caveat=item.artistTables.length===1?"Venda nessa mesa a confirmar.":"Venda nessas mesas a confirmar.";
+   add(tables,...item.artistTables.map(tableBtn));
+   add(group,text("span","Onde encontrar quem fez a obra","subtle"),tables,text("span",caveat,"subtle"));
+   add(box,group);
   }
   if(!item.places.length&&!item.artistTables.length)add(box,text("p",item.placeSummary,"subtle"));
   return box;
