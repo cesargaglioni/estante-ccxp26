@@ -1,6 +1,6 @@
 "use strict";
 const OfflineGuide = (() => {
-  const generation = 10;
+  const generation = 13;
   const prefix = "estante26-offline-";
   const cacheHeader = "X-Estante-Offline-Generation";
   const versioned = file => "./" + file + "?v=" + generation;
@@ -23,9 +23,11 @@ const OfflineGuide = (() => {
   function inventory(scope) {
     const scripts = ["offline-model", "fair-model", "edition-model", "saved-stops", "app", "pocket-model", "pocket-ui", "fair-ui"];
     const paths = [
-      ["./", "index"], [dataPaths.catalog, "catalog"], [dataPaths.fair, "fair"],
-      [versioned("style.css"), "style"], ["./capa-gibi.svg", "image"],
-      ...scripts.map(name => [versioned(name + ".js"), "script"])
+      ["./", "index"], ["./changelog.html", "changelog"],
+      [dataPaths.catalog, "catalog"], [dataPaths.fair, "fair"],
+      [versioned("style.css"), "style"], ["./capa-gibi.svg?v=2", "image"],
+      [versioned("catalog-layout.css"), "style"],
+      ...scripts.map(name => [name === "offline-model" ? "./offline-model.js?v=13-capa2" : versioned(name + ".js"), "script"])
     ];
     return paths.map(([path, kind]) => ({url:new URL(path, scope).href, kind}));
   }

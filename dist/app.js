@@ -27,6 +27,9 @@ const genresOf=w=>Array.isArray(w.genres)?w.genres:[];
 const profileType=p=>p.country==="Coletivo / marca"?"Coletivo / marca":"Artista";
 const profileCountry=p=>!p.country||p.country==="Coletivo / marca"||p.country==="Origem a confirmar"?"País não informado":p.country;
 const filterIds=["query","country","profile-type","status","genre","edition-type","work-origin"];
+function otherCredits(w){
+ return (w.editorial?.contributors??[]).map(({name,role})=>name+" ("+role+")").join(" · ");
+}
 function workCredits(w){
  const rows=w.credits||[w];
  const people=new Map(),notes=new Map();
@@ -39,7 +42,8 @@ function workCredits(w){
    notes.get(note).add(row.author);
   }
  }
- const byline=[...people].map(([name,roles])=>roles.size?name+" ("+[...roles].join(", ")+")":name).join(" · ");
+ const creditedProfiles=[...people].map(([name,roles])=>roles.size?name+" ("+[...roles].join(", ")+")":name);
+ const byline=[...creditedProfiles,otherCredits(w)].filter(Boolean).join(" · ");
  return {byline,notes:[...notes].map(([note,names])=>names.size===people.size?note:[...names].join(" · ")+" — "+note)};
 }
 const state=()=>({query:norm($("query").value.trim()),country:$("country").value,profile:$("profile-type").value,status:$("status").value,genre:$("genre").value,editionType:$("edition-type").value,origin:$("work-origin").value});
@@ -96,6 +100,7 @@ function workBlock(w,asCard){
  const refs=text("div",undefined,"sources"),seen=new Set();
  function source(label,url){if(url&&!seen.has(url)){seen.add(url);add(refs,link(label,url));}}
  source("Consultar a edição",ed.source);
+ source("Conferir os créditos da edição",ed.creditSource);
  for(const credit of w.credits||[w]){
   source("Consultar a obra",credit.url);source("Conferir o anúncio da feira",credit.eventUrl);source("Consultar o gênero",credit.genreSource);
  }
@@ -236,9 +241,9 @@ function render(){
  }
 }
 function csv(){
- const rows=[["Artista","Instagram","País do artista","Mesa do artista","Título","Ano","Editora","Formato","Gênero","Preço de referência e condição","Origem da obra","Tipo de edição","Status da edição","O que há de novo","Fonte da edição","CCXP26","Fonte","Fonte CCXP","Notas","Função no crédito","Na feira","Fontes dos locais","Fonte do preço"],...all.map(w=>{
+ const rows=[["Artista","Instagram","País do artista","Mesa do artista","Título","Ano","Editora","Formato","Gênero","Preço de referência e condição","Origem da obra","Tipo de edição","Status da edição","O que há de novo","Fonte da edição","CCXP26","Fonte","Fonte CCXP","Notas","Função no crédito","Na feira","Fontes dos locais","Fonte do preço","Demais créditos da edição","Fonte dos demais créditos"],...all.map(w=>{
   const visit=FairUI.itemWork(w),credit=Editions.creditNote(w);
-  return [w.author,igOf(w.author)?"@"+igOf(w.author).handle:"",w.country==="Coletivo / marca"||w.country==="Origem a confirmar"?"":w.country,w.table,w.title,w.year,w.publisher,w.format,genresOf(w).join(", ")||"Sem classificação",visit.price,w.editorial.originLabel,w.editorial.typeLabel,w.editorial.stage,w.editorial.detail,w.editorial.source,events[w.event],w.url,w.eventUrl,credit.note,credit.role,visit.placeSummary,visit.places.map(loc=>loc.source).join(" | "),visit.priceSource];
+  return [w.author,igOf(w.author)?"@"+igOf(w.author).handle:"",w.country==="Coletivo / marca"||w.country==="Origem a confirmar"?"":w.country,w.table,w.title,w.year,w.publisher,w.format,genresOf(w).join(", ")||"Sem classificação",visit.price,w.editorial.originLabel,w.editorial.typeLabel,w.editorial.stage,w.editorial.detail,w.editorial.source,events[w.event],w.url,w.eventUrl,credit.note,credit.role,visit.placeSummary,visit.places.map(loc=>loc.source).join(" | "),visit.priceSource,otherCredits(w),w.editorial.creditSource];
  })];
  const clean=v=>{let a=String(v??"");if(/^[=+\-@\t\r]/.test(a))a="'"+a;return '"'+a.replaceAll('"','""')+'"'};
  const url=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(clean).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="estante-ccxp26.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
@@ -306,7 +311,7 @@ Promise.all([readJSON("catalog"),readJSON("fair")]).then(([catalogResponse,fairR
   w.editorial=editionIndex.profile(w);
   const handle=igOf(w.author)?.handle;
   w.search=norm([w.author,w.country,w.table,handle,handle&&"@"+handle,w.title,w.publisher,w.note,
-   w.editorial.detail,w.editorial.originLabel,w.editorial.typeLabel,...editionIndex.locations(w).map(l=>l.place),
+   w.editorial.detail,w.editorial.originLabel,w.editorial.typeLabel,otherCredits(w),...editionIndex.locations(w).map(l=>l.place),
    ...editionIndex.appointments(w).map(e=>e.place),...genresOf(w)].join(" "));
  }
  FairUI.init(fair,sources);

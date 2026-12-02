@@ -18,6 +18,18 @@ for(const index of [catalogIndex,Edition.index([...rows].reverse())]){
  assert.equal(index.select(hits.filter(w=>w.author==='Wagner Willian'))[0].credits.length,2);
 }
 assert.equal(Edition.id('evento:heroisdc'),'evento:heroisdc');
+for(const number of [10,11]){
+ const publicId='obra:o espetacular homem-aranha (2025) '+number+'|panini / marvel';
+ const formerId='obra:o espetacular homem-aranha (2025) #'+number+'|panini brasil';
+ const book=catalogIndex.find(publicId);
+ assert.deepEqual(catalogIndex.find(formerId),book);
+ assert.equal(book.credits.find(row=>row.author==='Marcio Menyz').role,'cores');
+ assert.equal(book.credits.find(row=>row.author==='Scott Hanna').role,'arte-final');
+}
+const zapZombie=rows.filter(row=>row.title==='Tê Rex: ZapZombie');
+assert.deepEqual(Object.fromEntries(zapZombie.map(row=>[row.author,row.role])),{
+ 'Marcel Ibaldo':'roteiro','Marcelli Ibaldo':'desenho'
+});
 assert.equal(catalogIndex.find('obra:retirada|'),undefined);
 const ed=t=>catalogIndex.profile(rows.find(w=>w.title===t));
 const astro=ed('Astronauta: Integral vol. 2');
@@ -25,7 +37,7 @@ assert.equal(astro.originLabel,'HQ brasileira');
 assert.equal(astro.typeLabel,'Edição integral');
 assert.equal(astro.stage,'Em pré-venda');
 assert.match(astro.detail,/Eclosão/);
-assert.equal(ed('Mirabelem: Escolha').stage,'Edição anunciada');
+assert.equal(ed('Crônicas de Mirabelem: Escolha').stage,'Edição anunciada');
 assert.equal(ed('Batman: A Gárgula de Gotham – Edição de Luxo').origin,'hib');
 assert.equal(ed('Absolute Arqueiro Verde #1 (variante CCXP26)').kind,'variante');
 assert.equal(ed('Jessica Jones: Alias #1').state,'prevista');
@@ -69,6 +81,8 @@ for(const [title,publisher] of [['Labirinto','Mino (2017); DarkSide (2022)'],['M
  assert.equal(oldIndex.profile(ambiguous).detail,undefined);
  assert.deepEqual(oldIndex.locations(ambiguous),[]);
  assert.deepEqual(oldIndex.appointments(confirmed),[]);
+ // Loading a newer catalog with only the homonym must not revive the ambiguous v9 annotation.
+ assert.equal(Edition.index([ambiguous],oldFair).profile(ambiguous).detail,undefined);
 }
 const other={title:'Metal Hero',publisher:'Outra editora'};
 const metal=rows.find(w=>w.title==='Metal Hero');

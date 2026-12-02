@@ -13,11 +13,23 @@ Acesse a busca pelo fragmento `#busca-feira`, a agenda por `#agenda`, uma mesa p
 ## Obra, edição e lançamento
 Os campos de `editions` em `dist/feira.json` separam a origem da obra, o tipo da edição, a situação da publicação e o que há de novo. Nunca inferimos origem pelo país do artista; um crédito brasileiro em publicação internacional não transforma a edição em HQ nacional. Pré-venda da edição e lançamento na feira são campos independentes. A ausência de evidência de uma edição não significa ineditismo.
 
+Cada nota de edição e cada local anunciado em `feira.json` traz um `editionId`. Em sessões, acrescente esse campo quando houver vínculo comprovado com uma edição do catálogo. Para reunir grafias de uma mesma edição, registre a equivalência em `edition-model.js` e conserve o identificador já publicado. Os créditos individuais continuam disponíveis na aba Obras e no CSV.
+
 ## Instagram
 `instagram` em `dist/feira.json` guarda o @ e a fonte pública por nome exato da ficha. O pareamento em lote exige correspondência do nome e da mesa no guia; contas de coletivos, editoras ou projetos não são tratadas como contas individuais. Em caso de dúvida, deixar o link em branco. A ausência de @ indica só que não houve confirmação.
 
+## Histórico de versões
+
+O rodapé abre [o histórico do guia](dist/changelog.html). Para preparar uma versão, crie `docs/releases/X.Y.Z.md` seguindo o [modelo de nota](docs/plano-do-changelog.md#modelo-de-nota). Escreva a mudança do ponto de vista de quem visita a feira e indique qualquer ação necessária para atualizar a cópia offline.
+
+Rode `node changelog.mjs` na raiz e inclua o HTML gerado na entrega. `node changelog.mjs --check` confere se o arquivo distribuído corresponde às notas e à geração offline atual. A suíte em `qa/` também executa essa conferência.
+
+Ao publicar pelo [GitFlow](AGENTS.md), use o Markdown da versão como corpo da GitHub Release correspondente. Confira se o link permanente abre no site publicado antes de anunciar a entrega.
+
 ## Verificação antes de publicar
 
-Rode `node validate.mjs`, `node test-editions.mjs`, `node test-fair.mjs`, `node test-pocket.mjs` e `node test-ig.mjs` na raiz. Para os testes de jornada, instale as dependências de desenvolvimento com `npm ci --prefix qa` e rode `npm test --prefix qa`. A suíte inclui a migração de dados salvos e o carregamento do guia offline. A publicação estática usa somente `dist/`.
+Rode `node validate.mjs`, `node test-editions.mjs`, `node test-fair.mjs`, `node test-pocket.mjs`, `node test-stops.mjs` e `node test-ig.mjs` na raiz. Para os testes de jornada, instale as dependências de desenvolvimento com `npm ci --prefix qa` e rode `npm test --prefix qa`. A suíte inclui dados guardados em versões anteriores e o carregamento do guia offline. A publicação estática usa somente `dist/`.
+
+Ao lançar uma geração do guia offline, atualize o marcador de geração e os endereços dos arquivos em `index.html`, a geração e o inventário em `offline-model.js` e a importação desse modelo em `feira-sw.js`. Valide o preparo da cópia pelo botão de Minhas paradas em localhost e recarregue a página sem rede.
 
 Em uma revisão parcial, preserve a data-base do catálogo e registre a data e o escopo da revisão. Para lançar um selo de estreia, atribua a fonte que identifica a edição e seu lançamento na CCXP. Descreva apresentação, venda e retirada separadamente quando houver anúncio específico. Nos eventos com pulseira, registre a condição para obtê-la e o local da atividade na ordem em que o visitante precisa agir.

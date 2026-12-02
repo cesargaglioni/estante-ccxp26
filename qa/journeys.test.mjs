@@ -107,6 +107,43 @@ test('ficha compartilhada de Metal Hero mantém os dois créditos e o preço ún
   assert.equal(card.textContent.match(/47,90/g)?.length,1);
 });
 
+test('a correção do título de Minski conserva o link, a parada e o gasto informado',async t=>{
+  const oldId='obra:minski: role no shopping|';
+  const title='Minski - Um rolê no shopping';
+  const route='#obra='+encodeURIComponent(oldId);
+  const storage={
+    'estante26-roteiro-v1':{[oldId]:{id:oldId,type:'Obra',title:'Minski: Rolê no shopping'}},
+    'estante26-compras-v1':{[oldId]:1750}
+  };
+  const app=await openGuide(t,{route,storage});
+  assert.equal(app.one('#share-item h3').textContent,title);
+  assert.equal(app.one('#share-item [data-save-id]').getAttribute('aria-pressed'),'true');
+  assert.match(app.one('#share-item').textContent,/M09-10/);
+  await app.go('#paradas');
+  assert.match(app.one('#stops-items').textContent,/Minski - Um rolê no shopping/);
+  assert.match(app.one('.spend-total').textContent,/17,50/);
+});
+
+test('Torto arado identifica os créditos da edição e a oferta da Todavia na busca e no CSV',async t=>{
+  const app=await openGuide(t);
+  app.input('#query','Elisa v. Randow');
+  const card=app.one('#grid .card');
+  const credits=card.querySelector('.byline').textContent;
+  for(const text of ['Bennê Oliveira (arte)','Rafael Calça (roteiro)','Itamar Vieira Junior (autor do romance)','Elisa v. Randow (capa)'])assert.ok(credits.includes(text),text);
+  assert.match(card.textContent,/179,90 \(impresso na loja da Todavia\)/);
+  const url='https://todavialivros.com.br/livros/torto-arado-romance-em-quadrinhos-vol-1';
+  assert.equal(card.querySelector('.price a').href,url);
+  assert.ok(card.querySelector('.sources a[href="'+url+'"]'));
+  card.querySelector('[data-save-id]').click();
+  await app.go('#paradas');
+  app.one('#export-stops').click();
+  assert.match(await app.downloadText(),/Elisa v\. Randow \(capa\)/);
+  app.one('#download').click();
+  const rows=(await app.downloadText()).split(/\r?\n/).filter(line=>line.includes('"Torto arado:'));
+  assert.equal(rows.length,2);
+  assert.ok(rows.every(line=>line.includes('Itamar Vieira Junior (autor do romance)')&&line.includes('Elisa v. Randow (capa)')&&line.includes(url)));
+});
+
 test('gênero encontra Asaprata e retirada de Contos da Noite aparece com instruções',async t=>{
   const app=await openGuide(t);
   app.input('#query','Asaprata');
@@ -116,6 +153,34 @@ test('gênero encontra Asaprata e retirada de Contos da Noite aparece com instru
   app.input('#query','Contos da Noite');
   assert.match(app.one('#grid').textContent,/retirada|a retirar/i);
   assert.match(app.one('#grid').textContent,/comentários/i);
+});
+
+test('Tenmei preserva o vínculo de cada preço com sua fonte no cartão, nas paradas e nas exportações',async t=>{
+  const app=await openGuide(t,{route:'#busca-feira'});
+  app.input('#query','Tenmei');
+  const card=app.one('#grid .card');
+  const references=[[/50,00/,/guiadosquadrinhos\.com/],[/37,00/,/loja\.talessak\.com/]];
+  const prices=[...card.querySelectorAll('.price')];
+  assert.equal(prices.length,references.length);
+  for(const [amount,source] of references){
+    const price=prices.find(node=>amount.test(node.textContent));
+    assert.match(price.querySelector('a').href,source);
+  }
+  card.querySelector('[data-save-id]').click();
+  await app.go('#paradas');
+  const saved=app.one('#stops-items');
+  for(const [amount,source] of references){
+    const link=[...saved.querySelectorAll('a')].find(a=>source.test(a.href)&&amount.test(a.parentNode.textContent));
+    assert.ok(link);
+  }
+  app.one('#export-stops').click();
+  const txt=await app.downloadText();
+  app.one('#download').click();
+  const csv=(await app.downloadText()).split(/\r?\n/).find(row=>row.includes('Ira dos Ventos – Tenmei'));
+  for(const output of [txt,csv])for(const [amount,source] of references){
+    assert.match(output,amount);
+    assert.match(output,source);
+  }
 });
 
 test('os autógrafos de Spohr de quinta e sexta podem ser guardados separadamente',async t=>{
@@ -355,5 +420,39 @@ test('os dois links de Braba recuperam os coautores, a mesma estrela e os crédi
   app.one('#share-item [data-save-id]').click();
   await app.go(link(ids[1]));
   assert.equal(app.one('#share-item [data-save-id]').getAttribute('aria-pressed'),'false');
+});
+
+test('salvar pelo crédito individual guarda a edição completa, inclusive na visita seguinte',async t=>{
+  const app=await openGuide(t);
+  app.one('[data-tab="work"]').click();
+  app.input('#query','Wagner Willian Braba');
+  const credit=app.many('#grid article').find(card=>card.querySelector('.byline')?.textContent.startsWith('Wagner Willian (participação na antologia)'));
+  assert.ok(credit);
+  credit.querySelector('[data-save-id]').click();
+  await app.go('#paradas');
+  assert.match(app.one('.stop-card').textContent,/Grampá/);
+  const partial=await openGuide(t,{route:'#paradas',storage:app.savedStorage(),noAgenda:true});
+  assert.match(partial.one('.stop-card').textContent,/Grampá/);
+  assert.match(partial.one('.stop-card').textContent,/Willian/);
+});
+
+test('compras sob dois links antigos preservam seus valores individuais após duas recargas',async t=>{
+  const [first,second]=['obra:braba – antologia brasileira de quadrinhos|mino','obra:braba: antologia brasileira de quadrinhos|mino'];
+  const key='estante26-compras-v1';
+  const storage={'estante26-roteiro-v1':{[second]:{type:'Obra',id:second,title:'Braba'}},[key]:{[second]:null,[first]:0}};
+  let app=await openGuide(t,{route:'#paradas',storage});
+  assert.equal(app.many('.stop-card').length,1);
+  assert.deepEqual(app.many('.purchase-entry input').map(i=>i.value),['','0,00']);
+  const row=app.one('.purchase-entry');
+  row.querySelector('input').value='45,90';
+  [...row.querySelectorAll('button')].find(b=>b.textContent.includes('Salvar valor')).click();
+  for(let i=0;i<2;i++){
+    app=await openGuide(t,{route:'#paradas',storage:app.savedStorage()});
+    assert.deepEqual(app.savedStorage()[key],{[second]:4590,[first]:0});
+    assert.match(app.one('.purchase-panel').textContent,/2 compras registradas/);
+    assert.match(app.one('.spend-total').textContent,/45,90/);
+  }
+  app.one('.purchase-entry > button').click();
+  assert.deepEqual(app.savedStorage()[key],{[first]:0});
 });
 
