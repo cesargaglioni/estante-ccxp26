@@ -1,7 +1,7 @@
 "use strict";
 const FairUI=(()=>{
  const key="estante26-roteiro-v1", badStorage=()=>{ $("fair-notice").textContent="Este navegador não permite salvar paradas entre visitas."; };
- let deck={}, mapTable="", zoom=1, screen="", ready=false;
+ let deck={}, mapTable="", zoom=matchMedia("(pointer:coarse)").matches?2:1, screen="", ready=false;
  const saved=SavedStops.open({
   read:()=>JSON.parse(localStorage.getItem(key)||"{}")||{},
   write:items=>localStorage.setItem(key,JSON.stringify(items)),
