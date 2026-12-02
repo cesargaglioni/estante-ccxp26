@@ -121,7 +121,7 @@
       "who": "Eduardo Spohr",
       "work": "Livros e pôster de Ablon, ilustrado por Róger Goulart e Marcelo Amaral",
       "place": "Forge Geek · Magic Market",
-      "access": "O autor anuncia o encontro e confirma que levará pôster e livros; regra de fila não informada.",
+      "access": "O autor anuncia que autografará livros e o pôster de Ablon; regra de fila não informada.",
       "source": "https://www.catarse.com.br/posts/eduardo-spohr-na-ccxp-2026-03-e-04-de-dezembro?from=profile_list"
     },
     {
@@ -274,7 +274,7 @@
       "kind": "Encontro no estande",
       "who": "Bruno Büll, Edu Souza, Marcio Abreu, Cris Bolson",
       "work": "Sessão anunciada até 13h",
-      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
       "access": "O início coincide com a entrada antecipada do Epic Pass. Com ingresso de entrada geral, os portões abrem às 12h. Fila por ordem de chegada. O encontro não garante autógrafo individual.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "13:00",
@@ -288,7 +288,7 @@
       "kind": "Encontro no estande",
       "who": "Camilo Solano, Jonas Trindade, Priscilla Petraites, Rapha Lobosco",
       "work": "Sessão anunciada até 15h",
-      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "15:00"
@@ -300,7 +300,7 @@
       "kind": "Encontro no estande",
       "who": "Abel, Mauro Fodra, Wilton Santos, Magenta King",
       "work": "Sessão anunciada até 17h",
-      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "17:00"
@@ -312,7 +312,7 @@
       "kind": "Encontro no estande",
       "who": "Rafael Loureiro, Manny Clark, Ovelha, Ronan Cliquet",
       "work": "Sessão anunciada até 19h",
-      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "19:00"
@@ -324,9 +324,9 @@
       "kind": "Encontro no estande",
       "who": "Magenta King, Jonas Trindade, Mauro Fodra, Rapha Lobosco",
       "work": "Sessão anunciada até 13h",
-      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
       "access": "O início coincide com a entrada antecipada do Epic Pass. Com ingresso de entrada geral, os portões abrem às 12h. Fila por ordem de chegada. O encontro não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara",
+      "source": "https://ccxp.com.br/experiencias/",
       "end": "13:00",
       "accessKind": "entrada-antecipada",
       "gateSource": "https://ccxp.com.br/"
@@ -338,9 +338,9 @@
       "kind": "Encontro no estande",
       "who": "Bruno Büll, Marcio Abreu, Edu Souza, Cris Bolson",
       "work": "Sessão anunciada até 15h",
-      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara",
+      "source": "https://ccxp.com.br/experiencias/",
       "end": "15:00"
     },
     {
@@ -350,9 +350,9 @@
       "kind": "Encontro no estande",
       "who": "Eduardo Pansica, Abel, Rafael Loureiro, Ovelha",
       "work": "Sessão anunciada até 17h",
-      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara",
+      "source": "https://ccxp.com.br/experiencias/",
       "end": "17:00"
     },
     {
@@ -362,9 +362,9 @@
       "kind": "Encontro no estande",
       "who": "Priscilla Petraites, Manny Clark, Wilton Santos, Ronan Cliquet",
       "work": "Sessão anunciada até 19h",
-      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara",
+      "source": "https://ccxp.com.br/experiencias/",
       "end": "19:00"
     },
     {
@@ -374,7 +374,7 @@
       "kind": "Encontro no estande",
       "who": "Rafael Loureiro, Manny Clark, Ovelha, Jonas Trindade",
       "work": "Sessão anunciada até 12h",
-      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
       "access": "O início coincide com a entrada antecipada do Epic Pass. Com ingresso de entrada geral, os portões abrem às 11h. Fila por ordem de chegada. O encontro não garante autógrafo individual.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "12:00",
@@ -388,7 +388,7 @@
       "kind": "Encontro no estande",
       "who": "Greg Tocchini, Felipe Watanabe, Ig Guara, PJ Kaiowá",
       "work": "Sessão anunciada até 14h",
-      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "14:00"
@@ -400,7 +400,7 @@
       "kind": "Encontro no estande",
       "who": "Abel, Mauro Fodra, Lucas Meyer, Magenta King",
       "work": "Sessão anunciada até 16h",
-      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "16:00"
@@ -412,7 +412,7 @@
       "kind": "Encontro no estande",
       "who": "Camilo Solano, Priscilla Petraites, Wilton Santos, Eduardo Pansica",
       "work": "Sessão anunciada até 18h",
-      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "18:00"
@@ -424,7 +424,7 @@
       "kind": "Encontro no estande",
       "who": "Bruno Büll, Marcio Abreu, Edu Souza, Cris Bolson",
       "work": "Sessão anunciada até 20h",
-      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
       "source": "https://ccxp.com.br/experiencias/",
       "end": "20:00"
@@ -436,9 +436,9 @@
       "kind": "Encontro no estande",
       "who": "Bruno Büll, Marcio Abreu, Edu Souza, Cris Bolson",
       "work": "Sessão anunciada até 12h",
-      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
       "access": "O início coincide com a entrada antecipada do Epic Pass. Com ingresso de entrada geral, os portões abrem às 11h. Fila por ordem de chegada. O encontro não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara",
+      "source": "https://ccxp.com.br/experiencias/",
       "end": "12:00",
       "accessKind": "entrada-antecipada",
       "gateSource": "https://ccxp.com.br/"
@@ -450,9 +450,9 @@
       "kind": "Encontro no estande",
       "who": "Lucas Meyer, Felipe Watanabe, Ig Guara, PJ Kaiowá",
       "work": "Sessão anunciada até 14h",
-      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara",
+      "source": "https://ccxp.com.br/experiencias/",
       "end": "14:00"
     },
     {
@@ -462,9 +462,9 @@
       "kind": "Encontro no estande",
       "who": "Abel, Mauro Fodra, Wilton Santos, Magenta King",
       "work": "Sessão anunciada até 16h",
-      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara",
+      "source": "https://ccxp.com.br/experiencias/",
       "end": "16:00"
     },
     {
@@ -474,9 +474,9 @@
       "kind": "Encontro no estande",
       "who": "Ovelha, Jonas Trindade, Priscilla Petraites, Rapha Lobosco",
       "work": "Sessão anunciada até 18h",
-      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara",
+      "source": "https://ccxp.com.br/experiencias/",
       "end": "18:00"
     },
     {
@@ -486,9 +486,9 @@
       "kind": "Encontro no estande",
       "who": "Rafael Loureiro, Manny Clark, Ronan Cliquet, Leonardo Romero",
       "work": "Sessão anunciada até 20h",
-      "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
+      "place": "Chiaroscuro Studios · nº 54 na planta geral, em frente ao Artists’ Valley",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara",
+      "source": "https://ccxp.com.br/experiencias/",
       "end": "20:00"
     },
     {
@@ -555,7 +555,7 @@
       {
         "editionId": "obra:absolute arqueiro verde #1 (variante ccxp26)|panini",
         "place": "Estande Panini · nº 80 na planta geral",
-        "status": "Variante exclusiva anunciada",
+        "status": "Oferta anunciada · variante exclusiva",
         "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
         "exclusive": true,
         "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf"
@@ -943,7 +943,7 @@
       },
       {
         "artist": "Danilo Beyruth",
-        "title": "Astronauta Integral vol. 1",
+        "title": "Astronauta: Integral vol. 1",
         "edition": "Panini / Graphic MSP · edição brasileira",
         "why": "Reúne Magnetar, Singularidade e Assimetria. É onde começa a saga antes do segundo integral.",
         "source": "https://mundosinfinitos.com.br/geek/produto/MSP-Astronauta-Integral-Vol-1-128774.aspx",
@@ -953,7 +953,7 @@
         "artist": "Rafael Grampá",
         "title": "Batman: A Gárgula de Gotham 01 (de 4)",
         "edition": "Panini · edição brasileira",
-        "why": "Primeiro fascículo do arco escrito e desenhado por Grampá. A integral é alternativa, não pré-requisito.",
+        "why": "Primeiro fascículo do arco escrito e desenhado por Grampá. A Edição de Luxo, que reúne os quatro fascículos, é alternativa, não pré-requisito.",
         "source": "https://panini.com.br/batman-a-gargula-de-gotham-01-de-4"
       },
       {
@@ -1032,7 +1032,7 @@
       {
         "artist": "Monge Han",
         "title": "Através de Três Olhos",
-        "edition": "Taverna do Rei · edição brasileira em pré-venda no recorte",
+        "edition": "Taverna do Rei · edição brasileira em pré-venda em 1/12/2026",
         "why": "A coletânea de tiras e histórias curtas dá uma amostra de dez anos de trabalho e pode ser lida fora de ordem.",
         "source": "https://editora.tavernadorei.com.br/product/pre-venda-atraves-de-tres-olhos/",
         "table": "M18"
@@ -1055,7 +1055,7 @@
       {
         "artist": "Gustavo Duarte",
         "title": "Monstros!",
-        "edition": "Quadrinhos na Cia · edição brasileira",
+        "edition": "Quadrinhos na Cia. · edição brasileira",
         "why": "Uma HQ muda em que monstros atacam Santos, boa amostra do humor visual de Duarte.",
         "source": "https://www.companhiadasletras.com.br/livro/9788535921724/monstros",
         "table": "J17-18"
@@ -1081,7 +1081,7 @@
     "routes": [
       {
         "title": "Terror independente",
-        "intro": "De um pesadelo onírico ao folclore de Pernambuco.",
+        "intro": "Do terror onírico ao folclore de Pernambuco.",
         "stops": [
           {
             "table": "A25",
@@ -1098,7 +1098,7 @@
           {
             "table": "D25",
             "name": "jack azulita",
-            "why": "Madrugada dos Monstros leva vampiros a Goiás.",
+            "why": "Madrugada dos monstros leva vampiros a Goiás.",
             "source": "https://quadrinhos.art/hq/madrugada-dos-monstros/"
           },
           {
@@ -1128,7 +1128,7 @@
           {
             "table": "K34",
             "name": "Carol Ito",
-            "why": "HQ-Repórter reúne trabalhos publicados na imprensa.",
+            "why": "HQ-Repórter reúne reportagens em quadrinhos, várias já publicadas na imprensa.",
             "source": "https://catarse.com.br/reportagemcarolito"
           }
         ]
@@ -1178,7 +1178,7 @@
         "source": "https://echoesofnarratives.substack.com/p/os-ultimos-2-meses-de-2026"
       },
       {
-        "artist": "Márcio Menyz",
+        "artist": "Marcio Menyz",
         "statusLabel": "Atendimento por ordem de chegada",
         "checkedAt": "1 dez 2026",
         "service": "Encomendas de cor",
@@ -1208,7 +1208,7 @@
       },
       {
         "artist": "Daniel HDR",
-        "statusLabel": "Lista antecipada encerrada. Consulte a mesa",
+        "statusLabel": "Lista antecipada encerrada · consulte a mesa",
         "checkedAt": "1 dez 2026",
         "service": "Encomendas de desenho",
         "access": "A lista antecipada encerrou por lotação. O artista orientou novos pedidos presencialmente na mesa; disponibilidade no dia não confirmada.",
@@ -1232,7 +1232,7 @@
       "kind": "integral",
       "state": "anunciada",
       "stage": "Em pré-venda",
-      "detail": "Reúne os álbuns já publicados Entropia, Parallax e Convergência. A novidade na história é a aventura extra Eclosão, apresentada pela Panini como inédita.",
+      "detail": "Reúne os álbuns já publicados Entropia, Parallax e Convergência. A novidade é a história extra Eclosão, apresentada pela Panini como inédita.",
       "source": "https://panini.com.br/astronauta-integral-vol-2",
       "creditSource": "https://www.planocritico.com/especial-graphic-msp-cronologia-de-publicacoes/",
       "contributors": [
@@ -1530,7 +1530,7 @@
       "editionId": "obra:a revolucao felino-brasileira|mistiforio",
       "origin": "br",
       "kind": "historia",
-      "detail": "HQ brasileira de Mistifório com roteiro de Alexandre Esquitini e Tiago Santineli e arte de Janis.",
+      "detail": "HQ brasileira da Mistifório com roteiro de Alexandre Esquitini e Tiago Santineli e arte de Janis.",
       "source": "https://www.mistiforio.com/ccxp",
       "contributors": [
         {
@@ -1616,7 +1616,7 @@
       "kind": "historia",
       "state": "publicada",
       "detail": "A CCXP anuncia a apresentação do segundo volume. O próprio autor já havia anunciado lançamento em Salvador em 26/07/2026.",
-      "source": "https://new.ccxp.com.br/lineup-av/275579490/rafa-kachec/"
+      "source": "https://ccxp.com.br/lineup-av/275579490/rafa-kachec/"
     },
     "Uma Viagem ao Japão": {
       "editionId": "obra:uma viagem ao japao|independente / sapos voadores",
@@ -1896,7 +1896,7 @@
       "editionId": "obra:turma da monica: recomecos|panini / graphic msp",
       "origin": "br",
       "kind": "historia",
-      "detail": "Obra de Phellip Willian e Melissa Garabeli, a 50ª Graphic MSP. Capas dura, cartão e variante são formatos da mesma história.",
+      "detail": "Obra de Phellip Willian e Melissa Garabeli, a 50ª Graphic MSP. Capa dura, capa cartão e capa variante trazem a mesma história.",
       "source": "https://panini.com.br/turma-da-monica-recomecos-graphic-msp-capa-dura"
     },
     "Jeremias: Estrela": {
@@ -1998,7 +1998,7 @@
       "origin": "br",
       "kind": "historia",
       "state": "publicada",
-      "detail": "Primeiro número lançado na CCXP25. A página dos autores o mostra na vitrine de 2026, sem notícia de edição nova.",
+      "detail": "Primeiro número, lançado na CCXP25. A página dos autores o mostra na vitrine de 2026, sem notícia de edição nova.",
       "source": "https://quadrinhos.art/hq/sebastian-macabro-1/"
     },
     "Micuím": {
@@ -3861,7 +3861,7 @@
     "Brado Retumbante": {
       "editionId": "obra:brado retumbante|",
       "source": "https://calendarionerd.com.br/evento/workshop-de-tecnicas-de-nanquim-fernando-dep/perfil",
-      "creditSource": "https://mail.geekmega.com/artista/nadia-freire",
+      "creditSource": "https://arte.geekmega.com/artista/nadia-freire",
       "contributors": [
         {
           "name": "Nádia Freire",
