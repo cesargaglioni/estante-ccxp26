@@ -1070,5 +1070,245 @@
         "source": "https://echoesofnarratives.substack.com/p/os-ultimos-2-meses-de-2026"
       }
     ]
+  },
+  "editions": {
+    "Astronauta: Integral vol. 2": {
+      "origin": "br",
+      "kind": "integral",
+      "state": "anunciada",
+      "stage": "Em pré-venda",
+      "detail": "Reúne os álbuns já publicados Entropia, Parallax e Convergência. A novidade na história é a aventura extra Eclosão, apresentada pela Panini como inédita.",
+      "source": "https://panini.com.br/astronauta-integral-vol-2"
+    },
+    "A Fábrica – edição integral": {
+      "origin": "br",
+      "kind": "integral"
+    },
+    "Ed Mort Integral": {
+      "origin": "br",
+      "kind": "integral",
+      "state": "anunciada",
+      "detail": "Nova edição dos cinco álbuns já publicados, com roteiro de Luis Fernando Verissimo e arte de Miguel Paiva."
+    },
+    "Batman: A Gárgula de Gotham – Edição de Luxo": {
+      "origin": "hib",
+      "kind": "integral",
+      "detail": "Edição de luxo que reúne o arco de Rafael Grampá já publicado em quatro fascículos. É quadrinho da DC com autoria brasileira.",
+      "source": "https://panini.com.br/batman-a-gargula-de-gotham-edicao-de-luxo"
+    },
+    "Absolute Arqueiro Verde #1 (variante CCXP26)": {
+      "origin": "hib",
+      "kind": "variante",
+      "detail": "A novidade é a capa da CCXP26. A variante não é uma história diferente."
+    },
+    "Transformers 03 (Universo Energon 10): capa variante": {
+      "origin": "hib",
+      "kind": "variante",
+      "detail": "A novidade é a capa de Marcelo Matere para a CCXP26, não o conteúdo da edição regular."
+    },
+    "Jovens Titãs: Unidos": {
+      "origin": "hib",
+      "kind": "traducao",
+      "state": "anunciada",
+      "stage": "Em pré-venda",
+      "detail": "Edição brasileira de Teen Titans: Together, com arte de Gabriel Picolo e roteiro de Kami Garcia.",
+      "source": "https://panini.com.br/jovens-titas-unidos"
+    },
+    "Spawn #1: Edição Comemorativa de 35 Anos": {
+      "origin": "int",
+      "kind": "variante",
+      "detail": "Edição comemorativa de Spawn #1, não uma nova história."
+    },
+    "Spawn #1: Edição do Autor Comentada": {
+      "origin": "int",
+      "kind": "especial",
+      "detail": "Edição de colecionador com as pranchas originais em inglês e comentários. Não é estreia da obra."
+    },
+    "Mujina into the Deep vol. 01": {
+      "origin": "int",
+      "kind": "traducao",
+      "detail": "Edição brasileira do mangá de Inio Asano. O distribuidor indica lançamento comercial em 17/12; o anúncio para a feira é separado.",
+      "stage": "Edição brasileira anunciada"
+    },
+    "Contos da Noite: Lendas da América Latina": {},
+    "Macanudo vol. 12": {
+      "origin": "int",
+      "kind": "coletanea",
+      "detail": "Encadernado de tiras de Liniers na edição da Zarabatana."
+    },
+    "Tudo O Que Eu Fiz Sozinho, Eu Fiz Errado: nova edição": {
+      "origin": "br",
+      "kind": "reedicao",
+      "state": "anunciada",
+      "stage": "Em pré-venda",
+      "detail": "A edição da Taverna do Rei republica a HQ lançada pela Ugra Press em 2023 e inclui material extra."
+    },
+    "Betiger (capa variante)": {
+      "origin": "br",
+      "kind": "variante",
+      "detail": "A novidade é a capa, não a história."
+    },
+    "O Ladrão de Mundos (capa variante)": {
+      "origin": "br",
+      "kind": "variante",
+      "detail": "Já saiu de forma independente em 2023 e pela MPEG em 2025. A CCXP26 recebe a capa variante."
+    },
+    "Mirabelem: Escolha": {
+      "origin": "br",
+      "kind": "historia",
+      "state": "anunciada",
+      "stage": "Edição anunciada",
+      "detail": "Novo volume da série. A campanha prevê retirada da edição física para apoiadores na CCXP26.",
+      "source": "https://www.catarse.com.br/cdm_escolha"
+    },
+    "São Paulo dos Mortos vol. 6": {
+      "origin": "br",
+      "kind": "historia",
+      "state": "anunciada",
+      "stage": "Edição anunciada",
+      "detail": "O volume reúne três histórias novas. A campanha prevê entrega de recompensas na CCXP; não confirma venda aberta.",
+      "source": "https://www.catarse.com.br/spm6"
+    },
+    "Ira dos Ventos: Kami Kaze": {
+      "origin": "br",
+      "kind": "historia",
+      "state": "anunciada",
+      "stage": "Edição anunciada",
+      "detail": "Talessak lista o título entre seus lançamentos na mesa M09-10.",
+      "source": "https://www.talessak.com/news/2026/8/2/ccxp-2026"
+    },
+    "Minski: Rolê no shopping": {
+      "origin": "br",
+      "kind": "historia",
+      "state": "anunciada",
+      "detail": "Nome listado pela autora no anúncio da feira. Não está confirmado se corresponde a Minski: Piscou! Sonhou!."
+    },
+    "Minski: Piscou! Sonhou!": {
+      "origin": "br",
+      "kind": "historia",
+      "state": "anunciada",
+      "detail": "Talessak anunciou aventuras novas de Minski na campanha de aniversário."
+    },
+    "Jessica Jones: Alias #1": {
+      "origin": "int",
+      "kind": "historia",
+      "state": "prevista",
+      "stage": "Edição original prevista",
+      "detail": "A série nova foi anunciada nos EUA. Não confundir com Alias, de 2001, já publicado no Brasil."
+    },
+    "Zezé Butiá na Capital do Passado": {
+      "state": "anunciada"
+    },
+    "Espalhando sementes": {
+      "state": "anunciada"
+    },
+    "Considerações Finais vol. 2": {
+      "origin": "br",
+      "kind": "historia",
+      "state": "anunciada",
+      "stage": "Edição anunciada",
+      "detail": "O segundo volume foi financiado no Catarse, com lançamento anunciado para a CCXP26.",
+      "source": "https://www.catarse.com.br/consideracoes-finais2"
+    },
+    "Mukō-Gawa: Bleeding Light": {
+      "state": "anunciada",
+      "origin": "br",
+      "kind": "historia",
+      "detail": "Mangá brasileiro de Israel Subira e Guilherme Match, com lançamento anunciado para a CCXP26.",
+      "source": "https://mobznews.com.br/search?q=CCXP+2026"
+    },
+    "The Ensenada Fish Taco Experience": {
+      "kind": "traducao",
+      "state": "anunciada",
+      "stage": "Edição em português anunciada",
+      "detail": "A versão impressa em português foi anunciada para 2027. A história já circula em inglês."
+    },
+    "HQ-Repórter: Reportagens em Quadrinhos de Carol Ito": {
+      "origin": "br",
+      "kind": "coletanea",
+      "state": "anunciada",
+      "detail": "A edição reúne reportagens em quadrinhos, várias já publicadas na imprensa."
+    },
+    "Metal Hero": {
+      "origin": "br",
+      "kind": "historia",
+      "state": "anunciada",
+      "stage": "Em pré-venda",
+      "detail": "HQ nacional de Felipe Pan e Akíla Gabriel, anunciada pela Taverna do Rei."
+    },
+    "Através de Três Olhos": {
+      "origin": "br",
+      "kind": "coletanea",
+      "state": "anunciada",
+      "stage": "Em pré-venda",
+      "detail": "Coletânea de tiras e histórias curtas produzidas entre 2016 e 2026."
+    },
+    "Quincas Borba": {
+      "origin": "br",
+      "kind": "adaptacao",
+      "detail": "Adaptação em quadrinhos do romance de Machado de Assis."
+    },
+    "E Então Me Descobri": {
+      "origin": "br",
+      "kind": "historia",
+      "detail": "Primeira HQ autoral de Lhaiza Morena. A campanha anunciou retirada para apoiadores."
+    },
+    "A Revolução Felino-Brasileira": {
+      "origin": "br",
+      "kind": "historia"
+    },
+    "Testemunhos da Ira": {
+      "origin": "br",
+      "kind": "historia"
+    },
+    "Cara-Unicórnio: Baile do Pirulito e Outras Histórias": {
+      "origin": "br",
+      "kind": "coletanea"
+    },
+    "Todo Sonho é uma Quimera": {
+      "origin": "br",
+      "kind": "historia"
+    },
+    "Heterocromia": {
+      "origin": "br",
+      "kind": "historia"
+    },
+    "O Soldado e a Bruma": {
+      "origin": "br",
+      "kind": "historia"
+    },
+    "Nem Um Dia de Sossego 3": {
+      "origin": "br",
+      "kind": "coletanea"
+    },
+    "Arte Original": {
+      "origin": "br"
+    },
+    "Olhos de Mahin": {
+      "origin": "br",
+      "kind": "historia"
+    },
+    "Muragô: Volume 2": {
+      "origin": "br",
+      "kind": "historia"
+    },
+    "Uma Viagem ao Japão": {
+      "origin": "br"
+    },
+    "Koé, Zé!": {
+      "origin": "br"
+    },
+    "Favela Mágica": {
+      "origin": "br"
+    },
+    "Astronauta: Entropia": {
+      "origin": "br"
+    },
+    "Astronauta: Parallax": {
+      "origin": "br"
+    },
+    "Astronauta: Convergência": {
+      "origin": "br"
+    }
   }
 }

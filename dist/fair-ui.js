@@ -231,8 +231,8 @@ const FairUI=(()=>{
  window.addEventListener("hashchange",()=>route());
  document.querySelector(".fair-nav").addEventListener("click",e=>{const a=e.target.closest("a");if(!a||a.hash!==location.hash)return;e.preventDefault();route();});
  route(true);
- if("caches" in window)caches.has("estante26-offline-feira2").then(v=>{
-  if(v)caches.match(new URL("./",location.href).href,{cacheName:"estante26-offline-feira2"}).then(c=>{if(c){offlineOK=true;redrawOffline();}}).catch(()=>{});
+ if("caches" in window)caches.has("estante26-offline-feira3").then(v=>{
+  if(v)caches.match(new URL("./",location.href).href,{cacheName:"estante26-offline-feira3"}).then(c=>{if(c){offlineOK=true;redrawOffline();}}).catch(()=>{});
  }).catch(()=>{});
  function locateTable(code){locate(code);$("map-scroll").scrollIntoView({block:"nearest"});}
  return {init,update,brief,fairPerson,locations,appointments,redrawMap:drawMap,locateTable,savedTables:()=>list().flatMap(v=>(v.tables??[v.table]).flatMap(Fair.tables))};

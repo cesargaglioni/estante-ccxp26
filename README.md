@@ -9,3 +9,6 @@ Acesse a busca pelo fragmento `#busca-feira`, a agenda por `#agenda`, uma mesa p
 
 ## Rota pelos corredores
 `#rota` combina a seleção de mesas com a partida (entrada ou uma mesa) e mostra a sequência no mesmo mapa. O planejamento usa uma malha esquemática de corredores baseada na planta, com minimização exata para até 12 paradas e uma aproximação para listas maiores. Não calcula distâncias em metros, acessibilidade física, multidões ou horário real. Preferências, rota, valores pagos e favoritos ficam no navegador. Alertas na lista pessoal se baseiam em horários publicados e instruções de acesso da sessão; eventos sem horário não geram conflitos inventados.
+
+## Obra, edição e lançamento
+Os campos de `editions` em `dist/feira.json` separam a origem da obra, o tipo da edição, a situação da publicação e o que há de novo. Nunca inferimos origem pelo país do artista; um crédito brasileiro em publicação internacional não transforma a edição em HQ nacional. Pré-venda da edição e lançamento na feira são campos independentes. A ausência de evidência de uma edição não significa ineditismo.
