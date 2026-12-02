@@ -422,3 +422,37 @@ test('os dois links de Braba recuperam os coautores, a mesma estrela e os crédi
   assert.equal(app.one('#share-item [data-save-id]').getAttribute('aria-pressed'),'false');
 });
 
+test('salvar pelo crédito individual guarda a edição completa, inclusive na visita seguinte',async t=>{
+  const app=await openGuide(t);
+  app.one('[data-tab="work"]').click();
+  app.input('#query','Wagner Willian Braba');
+  const credit=app.many('#grid article').find(card=>card.querySelector('.byline')?.textContent.startsWith('Wagner Willian (participação na antologia)'));
+  assert.ok(credit);
+  credit.querySelector('[data-save-id]').click();
+  await app.go('#paradas');
+  assert.match(app.one('.stop-card').textContent,/Grampá/);
+  const partial=await openGuide(t,{route:'#paradas',storage:app.savedStorage(),noAgenda:true});
+  assert.match(partial.one('.stop-card').textContent,/Grampá/);
+  assert.match(partial.one('.stop-card').textContent,/Willian/);
+});
+
+test('compras sob dois links antigos preservam seus valores individuais após duas recargas',async t=>{
+  const [first,second]=['obra:braba – antologia brasileira de quadrinhos|mino','obra:braba: antologia brasileira de quadrinhos|mino'];
+  const key='estante26-compras-v1';
+  const storage={'estante26-roteiro-v1':{[second]:{type:'Obra',id:second,title:'Braba'}},[key]:{[second]:null,[first]:0}};
+  let app=await openGuide(t,{route:'#paradas',storage});
+  assert.equal(app.many('.stop-card').length,1);
+  assert.deepEqual(app.many('.purchase-entry input').map(i=>i.value),['','0,00']);
+  const row=app.one('.purchase-entry');
+  row.querySelector('input').value='45,90';
+  [...row.querySelectorAll('button')].find(b=>b.textContent.includes('Salvar valor')).click();
+  for(let i=0;i<2;i++){
+    app=await openGuide(t,{route:'#paradas',storage:app.savedStorage()});
+    assert.deepEqual(app.savedStorage()[key],{[second]:4590,[first]:0});
+    assert.match(app.one('.purchase-panel').textContent,/2 compras registradas/);
+    assert.match(app.one('.spend-total').textContent,/45,90/);
+  }
+  app.one('.purchase-entry > button').click();
+  assert.deepEqual(app.savedStorage()[key],{[first]:0});
+});
+

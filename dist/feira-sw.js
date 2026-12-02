@@ -1,10 +1,12 @@
 "use strict";
-importScripts("./offline-model.js?v=13");
+importScripts("./offline-model.js?v=13-capa2");
 
 const scope = self.registration.scope;
 const entries = OfflineGuide.inventory(scope);
 const resources = new Map(entries.map(entry => [new URL(entry.url).pathname, entry]));
-const home = new URL("./", scope).href;
+const start = entries.find(entry => entry.kind === "index");
+const home = start.url;
+const homeURL = new URL(home);
 const indexPath = new URL("index.html", scope).pathname;
 const recoverable = new Set([500, 502, 503, 504]);
 
@@ -60,8 +62,9 @@ self.addEventListener("message", event => {
   ));
 });
 
-async function fallback(url, kind) {
+async function fallback(url, kind, legacyOnly) {
   for (const copy of await OfflineGuide.copies(caches, scope)) {
+    if (legacyOnly && copy.generation >= OfflineGuide.generation) continue;
     const hit = await caches.match(url, {cacheName:copy.name});
     if (!hit) continue;
     if (kind !== "catalog" && kind !== "fair") return hit;
@@ -71,16 +74,23 @@ async function fallback(url, kind) {
   }
 }
 
-async function serve(request, url, kind) {
+async function serve(request, entry, url) {
   let response;
   let error;
   try {
     response = await fetch(request);
-    if (response.redirected || !recoverable.has(response.status)) return response;
+    if (response.redirected) return response;
+    if (!recoverable.has(response.status)) {
+      // The static host ignores cache-busting queries. An old HTML page needs its matching assets.
+      if (response.status === 200 && url !== entry.url) {
+        return await fallback(url, entry.kind, true).catch(() => undefined) ?? response;
+      }
+      return response;
+    }
   } catch (failure) {
     error = failure;
   }
-  const copy = await fallback(url, kind).catch(() => undefined);
+  const copy = await fallback(url, entry.kind, false).catch(() => undefined);
   if (copy) return copy;
   if (response) return response;
   throw error;
@@ -90,9 +100,9 @@ self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   url.hash = "";
-  if (url.origin !== new URL(home).origin) return;
-  const navigation = event.request.mode === "navigate" && (url.pathname === new URL(home).pathname || url.pathname === indexPath);
-  const entry = resources.get(url.pathname);
-  if (!navigation && (!entry || entry.kind === "index")) return;
-  event.respondWith(serve(event.request, navigation ? home : url.href, navigation ? "index" : entry.kind));
+  if (url.origin !== homeURL.origin) return;
+  const navigation = event.request.mode === "navigate" && (url.pathname === homeURL.pathname || url.pathname === indexPath);
+  const entry = navigation ? start : resources.get(url.pathname);
+  if (!entry || (!navigation && entry.kind === "index")) return;
+  event.respondWith(serve(event.request, entry, navigation ? home : url.href));
 });

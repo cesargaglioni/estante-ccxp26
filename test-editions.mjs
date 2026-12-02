@@ -81,6 +81,8 @@ for(const [title,publisher] of [['Labirinto','Mino (2017); DarkSide (2022)'],['M
  assert.equal(oldIndex.profile(ambiguous).detail,undefined);
  assert.deepEqual(oldIndex.locations(ambiguous),[]);
  assert.deepEqual(oldIndex.appointments(confirmed),[]);
+ // Loading a newer catalog with only the homonym must not revive the ambiguous v9 annotation.
+ assert.equal(Edition.index([ambiguous],oldFair).profile(ambiguous).detail,undefined);
 }
 const other={title:'Metal Hero',publisher:'Outra editora'};
 const metal=rows.find(w=>w.title==='Metal Hero');

@@ -84,6 +84,7 @@ assert.equal(downloads.length,0,'checking availability never initiates a downloa
 await assert.rejects(index(),error=>error===lost);
 connected=true;reply=()=>unavailable;
 assert.equal(await index(),unavailable,'a miss returns the original HTTP response');
+assert.equal(await serve(OfflineGuide.dataPaths.catalog),unavailable);
 connected=false;
 await seed(legacy,[[home,'index v8'],['./app.js?v=feira4','script v8'],['./feira.json?v=4','{"generation":8}']]);
 assert.equal(await OfflineGuide.status(caches,scope),undefined,'v8 could write its index before a failed asset write');
@@ -101,8 +102,19 @@ assert.equal(await (await index()).text(),'index v9','sort generations and dates
 assert.equal((await serve('./catalog.json')).headers.get(OfflineGuide.cacheHeader),'9');
 await assert.rejects(serve('./app.js?v=absent'),error=>error===lost,'keep the asset query');
 assert.deepEqual(await OfflineGuide.status(caches,scope),{current:false,savedAt:100});
+const ready10=OfflineGuide.nameFor(scope,9);
+await seed(ready10,[[home,'index v10']]);
+assert.equal(await (await index()).text(),'index v10','the newer generation wins even when the old timestamp is larger');
+await caches.delete(ready10);
 
 connected=true;
+reply=address=>address===url('index.html')?unavailable:new Response('content from the latest deployment');
+assert.equal(await (await index()).text(),'index v9');
+assert.equal(await (await serve('./catalog.json')).text(),'{"generation":9}','a fallback index loads the data from its own release');
+assert.equal(await (await serve('./app.js?v=feira4')).text(),'script v8','legacy cache-busting URL must not receive the current script');
+assert.equal(await (await serve('./app.js?v=absent')).text(),'content from the latest deployment','without an exact copy preserve HTTP 200');
+const removed=new Response('removed',{status:404});reply=()=>removed;
+assert.equal(await serve('./app.js?v=feira4'),removed);
 const fairURL = url(OfflineGuide.dataPaths.fair);
 const wasSaved = async () => {
   const copy = await OfflineGuide.status(caches,scope);

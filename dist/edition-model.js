@@ -36,6 +36,8 @@ const Editions=(()=>{
   const key=typeof workOrId==="string"?workOrId:fairModel.workId(workOrId);
   return publicIds.get(key)??key;
  }
+ // These titles already had distinct IDs in v9. A newer catalog can omit one of them.
+ const ambiguousV9Titles=new Set(["Labirinto","MSP 90","Como Fazer Amigos e Enfrentar Fantasmas"]);
  function index(credits,fair={}){
   const groups=new Map(),titleIds=new Map();
   for(const work of credits){
@@ -48,7 +50,7 @@ const Editions=(()=>{
   // A cached guide from v9 only names titles. It can identify an edition only when unique.
   function reference(title,entry){
    if(entry.editionId)return id(entry.editionId);
-   if(fair?.editionLinks)return;
+   if(fair?.editionLinks||ambiguousV9Titles.has(title))return;
    const matches=titleIds.get(title);
    if(matches)return matches.size===1?[...matches][0]:undefined;
    const oldId=fairModel.workId({title,publisher:""});
