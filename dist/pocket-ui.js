@@ -213,7 +213,7 @@ const PocketUI=(()=>{
    const sec=text("section",undefined,"discovery-section");sec.id=id;add(sec,text("h4",heading),text("p",intro,"subtle"));add(box,sec);return sec;
   }
   const nav=text("nav",undefined,"discovery-nav");
-  for(const [title,id] of [["Por onde começar","leituras"],["Encomendas de arte","comissoes"],["Roteiros de descoberta","curadorias"]]){
+  for(const [title,id] of [["Por onde começar","leituras"],["Encomendas de arte","comissoes"],["Roteiros para descobrir mesas","curadorias"]]){
    const b=elButton(title,()=>$(id).scrollIntoView({block:"start"}));add(nav,b);
   }
   add(box,nav);
