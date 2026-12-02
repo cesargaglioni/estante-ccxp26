@@ -16,20 +16,8 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: qa/package-lock.json
-      - name: Sintaxe
-        run: for f in dist/*.js; do node --check "$f"; done
-      - name: Testes de dados e modelos
-        run: |
-          node validate.mjs
-          node test-editions.mjs
-          node test-fair.mjs
-          node test-pocket.mjs
-          node test-ig.mjs
-          node test-stops.mjs
-      - name: Testes de jornada e offline
-        run: |
-          npm ci --prefix qa
-          npm test --prefix qa
+      - name: Verificação completa
+        run: sh check.sh
 
   container:
     runs-on: ubuntu-latest
