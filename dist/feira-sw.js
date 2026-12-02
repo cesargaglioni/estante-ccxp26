@@ -1,5 +1,5 @@
 "use strict";
-importScripts("./offline-model.js?v=10");
+importScripts("./offline-model.js?v=12");
 
 const scope = self.registration.scope;
 const entries = OfflineGuide.inventory(scope);
@@ -15,8 +15,10 @@ async function download(entry) {
   const response = await fetch(entry.url, {credentials:"same-origin", cache:"reload"});
   if (!response.ok || response.redirected || response.type === "opaque") throw Error("Recurso indisponível");
   const sample = await response.clone().text();
-  if (entry.kind === "index") {
-    if (!sample.includes('id="fair-stops"') || !sample.includes('data-guide-generation="' + OfflineGuide.generation + '"')) {
+  if (entry.kind === "index" || entry.kind === "changelog") {
+    const html = sample.match(/<html\b[^>]*>/i)?.[0] ?? "";
+    const expectedPage = entry.kind === "changelog" ? html.includes('data-guide-page="changelog"') : sample.includes('id="fair-stops"');
+    if (!expectedPage || !html.includes('data-guide-generation="' + OfflineGuide.generation + '"')) {
       throw Error("Página de outra edição");
     }
   } else if (entry.kind === "catalog" || entry.kind === "fair") {
@@ -87,6 +89,7 @@ async function serve(request, url, kind) {
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
+  url.hash = "";
   if (url.origin !== new URL(home).origin) return;
   const navigation = event.request.mode === "navigate" && (url.pathname === new URL(home).pathname || url.pathname === indexPath);
   const entry = resources.get(url.pathname);
