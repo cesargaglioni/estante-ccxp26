@@ -1,4 +1,5 @@
 {
+  "editionLinks": 1,
   "asOf": "1 dez 2026",
   "map": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/CCXP_26_AV_lista_de_artistas_e_mesas_ORDEM_NUMERICA_e3fcce2a49.pdf#page=10",
   "panini": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
@@ -6,6 +7,7 @@
   "manual": "https://ccxp.com.br/artists-valley-manual/",
   "events": [
     {
+      "editionId": "obra:astronauta: integral vol. 2|panini / graphic msp",
       "id": "danilo",
       "date": "2026-12-04",
       "time": "18:00",
@@ -14,10 +16,10 @@
       "work": "Astronauta: Integral vol. 2",
       "place": "Estande Panini · nº 80 na planta geral",
       "access": "Fila por ordem de chegada no estande.",
-      "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
-      "editionId": "obra:astronauta: integral vol. 2|panini / graphic msp"
+      "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/"
     },
     {
+      "editionId": "obra:batman: a gargula de gotham – edicao de luxo|panini",
       "id": "grampa",
       "date": "2026-12-05",
       "time": "13:00",
@@ -31,10 +33,10 @@
       "accessSteps": [
         "Pegue a pulseira no estande Panini (nº 80). Ela é destinada aos 50 primeiros compradores deste título no sábado, 5/12. Apresente a nota fiscal na saída do estande.",
         "Vá ao autógrafo às 13h, no estande Panini, nº 80."
-      ],
-      "editionId": "obra:batman: a gargula de gotham – edicao de luxo|panini"
+      ]
     },
     {
+      "editionId": "obra:herois dc: do brasil para o mundo|panini",
       "id": "heroisdc",
       "date": "2026-12-05",
       "time": "18:00",
@@ -48,10 +50,10 @@
       "accessSteps": [
         "Pegue a pulseira no estande Panini (nº 80). Ela é destinada aos 50 primeiros compradores deste título no sábado, 5/12. Apresente a nota fiscal na saída do estande.",
         "Vá ao autógrafo às 18h, no Artists’ Valley. A mesa ainda não foi informada."
-      ],
-      "editionId": "obra:herois dc: do brasil para o mundo|panini"
+      ]
     },
     {
+      "editionId": "obra:transformers 03 (universo energon 10): capa variante|panini",
       "id": "matere",
       "date": "2026-12-06",
       "time": "15:00",
@@ -65,10 +67,10 @@
       "accessSteps": [
         "Pegue a pulseira no estande Panini (nº 80). Ela é destinada aos 50 primeiros compradores deste título no domingo, 6/12. Apresente a nota fiscal na saída do estande.",
         "Vá ao autógrafo às 15h, no estande Panini, nº 80."
-      ],
-      "editionId": "obra:transformers 03 (universo energon 10): capa variante|panini"
+      ]
     },
     {
+      "editionId": "obra:jovens titas: unidos|panini",
       "id": "picolo",
       "date": "2026-12-06",
       "time": "17:30",
@@ -82,8 +84,7 @@
       "accessSteps": [
         "Pegue a pulseira no estande Panini (nº 80). Ela é destinada aos 50 primeiros compradores deste título no domingo, 6/12. Apresente a nota fiscal na saída do estande.",
         "Vá ao autógrafo às 17h30, no estande Panini, nº 80."
-      ],
-      "editionId": "obra:jovens titas: unidos|panini"
+      ]
     },
     {
       "id": "universopanini",
@@ -506,410 +507,410 @@
   "locations": {
     "Astronauta: Integral vol. 2": [
       {
+        "editionId": "obra:astronauta: integral vol. 2|panini / graphic msp",
         "place": "Estande Panini · nº 80 na planta geral",
         "status": "Oferta anunciada · estoque não verificado",
         "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
-        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf",
-        "editionId": "obra:astronauta: integral vol. 2|panini / graphic msp"
+        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf"
       }
     ],
     "Batman: A Gárgula de Gotham – Edição de Luxo": [
       {
+        "editionId": "obra:batman: a gargula de gotham – edicao de luxo|panini",
         "place": "Estande Panini · nº 80 na planta geral",
         "status": "Oferta anunciada · estoque não verificado",
         "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
-        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf",
-        "editionId": "obra:batman: a gargula de gotham – edicao de luxo|panini"
+        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf"
       }
     ],
     "Heróis DC: Do Brasil para o Mundo": [
       {
+        "editionId": "obra:herois dc: do brasil para o mundo|panini",
         "place": "Estande Panini · nº 80 na planta geral",
         "status": "Oferta anunciada · estoque não verificado",
         "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
-        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf",
-        "editionId": "obra:herois dc: do brasil para o mundo|panini"
+        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf"
       }
     ],
     "Transformers 03 (Universo Energon 10): capa variante": [
       {
+        "editionId": "obra:transformers 03 (universo energon 10): capa variante|panini",
         "place": "Estande Panini · nº 80 na planta geral",
         "status": "Oferta anunciada · variante exclusiva",
         "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
         "exclusive": true,
-        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf",
-        "editionId": "obra:transformers 03 (universo energon 10): capa variante|panini"
+        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf"
       }
     ],
     "Jovens Titãs: Unidos": [
       {
+        "editionId": "obra:jovens titas: unidos|panini",
         "place": "Estande Panini · nº 80 na planta geral",
         "status": "Oferta anunciada · estoque não verificado",
         "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
-        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf",
-        "editionId": "obra:jovens titas: unidos|panini"
+        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf"
       }
     ],
     "Absolute Arqueiro Verde #1 (variante CCXP26)": [
       {
+        "editionId": "obra:absolute arqueiro verde #1 (variante ccxp26)|panini",
         "place": "Estande Panini · nº 80 na planta geral",
         "status": "Variante exclusiva anunciada",
         "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
         "exclusive": true,
-        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf",
-        "editionId": "obra:absolute arqueiro verde #1 (variante ccxp26)|panini"
+        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf"
       }
     ],
     "Spawn #1: Edição Comemorativa de 35 Anos": [
       {
+        "editionId": "obra:spawn #1: edicao comemorativa de 35 anos|panini",
         "place": "Estande Panini · nº 80 na planta geral",
         "status": "Oferta anunciada · estoque não verificado",
         "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
-        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf",
-        "editionId": "obra:spawn #1: edicao comemorativa de 35 anos|panini"
+        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf"
       }
     ],
     "Spawn #1: Edição do Autor Comentada": [
       {
+        "editionId": "obra:spawn #1: edicao do autor comentada|panini",
         "place": "Estande Panini · nº 80 na planta geral",
         "status": "Oferta anunciada · estoque não verificado",
         "source": "https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/",
-        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf",
-        "editionId": "obra:spawn #1: edicao do autor comentada|panini"
+        "mapSource": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf"
       }
     ],
     "HQ-Repórter: Reportagens em Quadrinhos de Carol Ito": [
       {
+        "editionId": "obra:hq-reporter: reportagens em quadrinhos de carol ito|independente",
         "place": "CCXP · ponto de retirada não informado",
         "status": "Retirada prevista para apoiadores",
         "source": "https://www.catarse.com.br/reportagemcarolito",
-        "pickup": true,
-        "editionId": "obra:hq-reporter: reportagens em quadrinhos de carol ito|independente"
+        "pickup": true
       }
     ],
     "Ira dos Ventos: Kami Kaze": [
       {
+        "editionId": "obra:ira dos ventos: kami kaze|",
         "place": "Artists’ Valley · M09-10",
         "status": "Presença do título anunciada pelo autor",
         "source": "https://talessak.com/news/2026/8/2/ccxp-2026",
-        "table": "M09-10",
-        "editionId": "obra:ira dos ventos: kami kaze|"
+        "table": "M09-10"
       }
     ],
     "Minski: Rolê no shopping": [
       {
+        "editionId": "obra:minski: role no shopping|",
         "place": "Artists’ Valley · M09-10",
         "status": "Talessak incluiu esta HQ na lista de sua mesa para a CCXP26.",
         "source": "https://www.talessak.com/news/2026/8/2/ccxp-2026",
         "table": "M09-10",
-        "checkedOn": "2 dez 2026",
-        "editionId": "obra:minski: role no shopping|"
+        "checkedOn": "2 dez 2026"
       }
     ],
     "A Revolução Felino-Brasileira": [
       {
+        "editionId": "obra:a revolucao felino-brasileira|mistiforio",
         "place": "Artists’ Valley · Mistifório · N39-40",
         "status": "Apresentação anunciada pela editora",
         "source": "https://www.mistiforio.com/ccxp",
         "table": "N39-40",
         "price": "R$ 49,90 · loja online, não preço de feira",
-        "priceSource": "https://www.mistiforio.com/",
-        "editionId": "obra:a revolucao felino-brasileira|mistiforio"
+        "priceSource": "https://www.mistiforio.com/"
       }
     ],
     "Testemunhos da Ira": [
       {
+        "editionId": "obra:testemunhos da ira|mistiforio",
         "place": "Artists’ Valley · Mistifório · N39-40",
         "status": "Apresentação anunciada pela editora",
         "source": "https://www.mistiforio.com/ccxp",
         "table": "N39-40",
         "price": "R$ 64,90 · loja online, não preço de feira",
-        "priceSource": "https://www.mistiforio.com/",
-        "editionId": "obra:testemunhos da ira|mistiforio"
+        "priceSource": "https://www.mistiforio.com/"
       }
     ],
     "E Então Me Descobri": [
       {
+        "editionId": "obra:e entao me descobri|independente",
         "place": "CCXP · retirada para apoiadores",
         "status": "Retirada anunciada na campanha. Consulte o ponto com a autora.",
         "source": "https://www.catarse.com.br/eentaomedescobri",
         "pickup": true,
-        "price": "R$ 40 · aporte na campanha, não preço de feira",
-        "editionId": "obra:e entao me descobri|independente"
+        "price": "R$ 40 · aporte na campanha, não preço de feira"
       },
       {
+        "editionId": "obra:e entao me descobri|independente",
         "place": "Artists’ Valley · E03",
         "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
         "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E03",
         "table": "E03",
-        "workSource": "https://quadrinhos.art/hq/e-entao-me-descobri/",
-        "editionId": "obra:e entao me descobri|independente"
+        "workSource": "https://quadrinhos.art/hq/e-entao-me-descobri/"
       }
     ],
     "Mujina into the Deep vol. 01": [
       {
+        "editionId": "obra:mujina into the deep vol. 01|jbc",
         "place": "Lançamento anunciado para a CCXP · ponto de venda não localizado",
         "status": "A data comercial do distribuidor é 17/12; estoque na CCXP não confirmado.",
-        "source": "https://www.omelete.com.br/ccxp/ccxp26-anuncio-inio-asano-atracao-boa-noite-punpun-novo-manga",
-        "editionId": "obra:mujina into the deep vol. 01|jbc"
+        "source": "https://www.omelete.com.br/ccxp/ccxp26-anuncio-inio-asano-atracao-boa-noite-punpun-novo-manga"
       }
     ],
     "Mais Uma Dose": [
       {
+        "editionId": "obra:mais uma dose|",
         "place": "Artists’ Valley · B14",
         "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
         "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B14",
         "table": "B14",
-        "workSource": "https://quadrinhos.art/hq/mais-uma-dose/",
-        "editionId": "obra:mais uma dose|"
+        "workSource": "https://quadrinhos.art/hq/mais-uma-dose/"
       }
     ],
     "Homem-Grilo: O Acelerador Genético": [
       {
+        "editionId": "obra:homem-grilo: o acelerador genetico|zapata edicoes",
         "place": "Artists’ Valley · E35",
         "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
         "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E35",
         "table": "E35",
-        "workSource": "https://quadrinhos.art/hq/homem-grilo-o-acelerador-genetico/",
-        "editionId": "obra:homem-grilo: o acelerador genetico|zapata edicoes"
+        "workSource": "https://quadrinhos.art/hq/homem-grilo-o-acelerador-genetico/"
       }
     ],
     "CO": [
       {
+        "editionId": "obra:co|",
         "place": "Artists’ Valley · J04",
         "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
         "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J04",
         "table": "J04",
-        "workSource": "https://quadrinhos.art/hq/co/",
-        "editionId": "obra:co|"
+        "workSource": "https://quadrinhos.art/hq/co/"
       }
     ],
     "Madrugada dos monstros": [
       {
+        "editionId": "obra:madrugada dos monstros|",
         "place": "Artists’ Valley · D25",
         "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
         "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D25",
         "table": "D25",
-        "workSource": "https://quadrinhos.art/hq/madrugada-dos-monstros/",
-        "editionId": "obra:madrugada dos monstros|"
+        "workSource": "https://quadrinhos.art/hq/madrugada-dos-monstros/"
       }
     ],
     "Horário de Verão vol. 4 [DEMO]": [
       {
+        "editionId": "obra:horario de verao vol. 4 [demo]|",
         "place": "Artists’ Valley · K06",
         "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
         "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K06",
         "table": "K06",
-        "workSource": "https://quadrinhos.art/hq/horario-de-verao-vol-4-demo/",
-        "editionId": "obra:horario de verao vol. 4 [demo]|"
+        "workSource": "https://quadrinhos.art/hq/horario-de-verao-vol-4-demo/"
       }
     ],
     "Spix e Martius na Terra das Palmeiras – Ep. 01: Os grandes prazeres": [
       {
+        "editionId": "obra:spix e martius na terra das palmeiras – ep. 01: os grandes prazeres|independente",
         "place": "Artists’ Valley · M08",
         "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
         "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M08",
         "table": "M08",
-        "workSource": "https://quadrinhos.art/hq/spix-e-martius-na-terra-das-palmeiras-ep-01-os-grandes/",
-        "editionId": "obra:spix e martius na terra das palmeiras – ep. 01: os grandes prazeres|independente"
+        "workSource": "https://quadrinhos.art/hq/spix-e-martius-na-terra-das-palmeiras-ep-01-os-grandes/"
       }
     ],
     "Esquadrão S.O.C.O. #01": [
       {
+        "editionId": "obra:esquadrao s.o.c.o. #01|kaiju editora",
         "place": "Artists’ Valley · J04",
         "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
         "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J04",
         "table": "J04",
-        "workSource": "https://quadrinhos.art/hq/esquadrao-soco-01/",
-        "editionId": "obra:esquadrao s.o.c.o. #01|kaiju editora"
+        "workSource": "https://quadrinhos.art/hq/esquadrao-soco-01/"
       }
     ],
     "Uma Tigela de Alma e Ossos": [
       {
+        "editionId": "obra:uma tigela de alma e ossos|independente",
         "place": "Artists’ Valley · M25",
         "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
         "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M25",
         "table": "M25",
-        "workSource": "https://quadrinhos.art/hq/uma-tigela-de-alma-e-ossos/",
-        "editionId": "obra:uma tigela de alma e ossos|independente"
+        "workSource": "https://quadrinhos.art/hq/uma-tigela-de-alma-e-ossos/"
       }
     ],
     "Sebastian Macabro #1": [
       {
+        "editionId": "obra:sebastian macabro #1|independente",
         "place": "Artists’ Valley · J03",
         "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
         "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J03",
         "table": "J03",
-        "workSource": "https://quadrinhos.art/hq/sebastian-macabro-1/",
-        "editionId": "obra:sebastian macabro #1|independente"
+        "workSource": "https://quadrinhos.art/hq/sebastian-macabro-1/"
       }
     ],
     "Era uma vez uma borboleta e fim.": [
       {
+        "editionId": "obra:era uma vez uma borboleta e fim.|",
         "place": "Artists’ Valley · E18",
         "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
         "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E18",
         "table": "E18",
-        "workSource": "https://quadrinhos.art/hq/era-uma-vez-uma-borboleta-e-fim/",
-        "editionId": "obra:era uma vez uma borboleta e fim.|"
+        "workSource": "https://quadrinhos.art/hq/era-uma-vez-uma-borboleta-e-fim/"
       }
     ],
     "Tristirinhas": [
       {
+        "editionId": "obra:tristirinhas|independente",
         "place": "Artists’ Valley · N24",
         "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
         "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N24",
         "table": "N24",
-        "workSource": "https://quadrinhos.art/hq/tristirinhas/",
-        "editionId": "obra:tristirinhas|independente"
+        "workSource": "https://quadrinhos.art/hq/tristirinhas/"
       }
     ],
     "Como se tornar humano": [
       {
+        "editionId": "obra:como se tornar humano|",
         "place": "Artists’ Valley · A17",
         "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
         "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A17",
         "table": "A17",
-        "workSource": "https://quadrinhos.art/hq/como-se-tornar-humano/",
-        "editionId": "obra:como se tornar humano|"
+        "workSource": "https://quadrinhos.art/hq/como-se-tornar-humano/"
       }
     ],
     "Koé, Zé!": [
       {
+        "editionId": "obra:koe, ze!|",
         "place": "Artists’ Valley · E05",
         "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
         "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E05",
         "table": "E05",
-        "workSource": "https://quadrinhos.art/hq/koe-ze/",
-        "editionId": "obra:koe, ze!|"
+        "workSource": "https://quadrinhos.art/hq/koe-ze/"
       }
     ],
     "Panorama": [
       {
+        "editionId": "obra:panorama|selo outside.co",
         "place": "Artists’ Valley · N24",
         "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
         "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N24",
         "table": "N24",
-        "workSource": "https://quadrinhos.art/hq/panorama/",
-        "editionId": "obra:panorama|selo outside.co"
+        "workSource": "https://quadrinhos.art/hq/panorama/"
       }
     ],
     "Deangerous": [
       {
+        "editionId": "obra:deangerous|",
         "place": "Artists’ Valley · J35",
         "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
         "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J35",
         "table": "J35",
-        "workSource": "https://quadrinhos.art/hq/deangerous/",
-        "editionId": "obra:deangerous|"
+        "workSource": "https://quadrinhos.art/hq/deangerous/"
       }
     ],
     "Desvios Transtornantes: Ribeirão Preto - São Paulo": [
       {
+        "editionId": "obra:desvios transtornantes: ribeirao preto - sao paulo|",
         "place": "Artists’ Valley · K15",
         "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
         "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K15",
         "table": "K15",
-        "workSource": "https://quadrinhos.art/hq/desvios-transtornantes-ribeirao-preto-sao-paulo/",
-        "editionId": "obra:desvios transtornantes: ribeirao preto - sao paulo|"
+        "workSource": "https://quadrinhos.art/hq/desvios-transtornantes-ribeirao-preto-sao-paulo/"
       }
     ],
     "Os Migonautas #5": [
       {
+        "editionId": "obra:os migonautas #5|",
         "place": "Artists’ Valley · M08",
         "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
         "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M08",
         "table": "M08",
-        "workSource": "https://quadrinhos.art/hq/os-migonautas-5/",
-        "editionId": "obra:os migonautas #5|"
+        "workSource": "https://quadrinhos.art/hq/os-migonautas-5/"
       }
     ],
     "Quebrante": [
       {
+        "editionId": "obra:quebrante|independente",
         "place": "Artists’ Valley · N05",
         "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
         "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N05",
         "table": "N05",
-        "workSource": "https://quadrinhos.art/hq/quebrante/",
-        "editionId": "obra:quebrante|independente"
+        "workSource": "https://quadrinhos.art/hq/quebrante/"
       }
     ],
     "Neocdn 3": [
       {
+        "editionId": "obra:neocdn 3|independente",
         "place": "Artists’ Valley · D07",
         "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
         "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D07",
         "table": "D07",
-        "workSource": "https://quadrinhos.art/hq/neocdn-3/",
-        "editionId": "obra:neocdn 3|independente"
+        "workSource": "https://quadrinhos.art/hq/neocdn-3/"
       }
     ],
     "O Clube da Criança Junkie para Colorir": [
       {
+        "editionId": "obra:o clube da crianca junkie para colorir|",
         "place": "Artists’ Valley · D03",
         "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
         "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D03",
         "table": "D03",
-        "workSource": "https://quadrinhos.art/hq/o-clube-da-crianca-junkie-para-colorir/",
-        "editionId": "obra:o clube da crianca junkie para colorir|"
+        "workSource": "https://quadrinhos.art/hq/o-clube-da-crianca-junkie-para-colorir/"
       }
     ],
     "Micuím": [
       {
+        "editionId": "obra:micuim|",
         "place": "Artists’ Valley · E08",
         "status": "Selecionada para a vitrine da mesa · disponibilidade de compra não verificada",
         "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E08",
         "table": "E08",
-        "workSource": "https://quadrinhos.art/hq/micuim/",
-        "editionId": "obra:micuim|"
+        "workSource": "https://quadrinhos.art/hq/micuim/"
       }
     ],
     "Espalhando sementes": [
       {
+        "editionId": "obra:espalhando sementes|independente",
         "place": "Artists’ Valley · M13",
         "status": "Retirada anunciada para apoiadores",
         "source": "https://www.catarse.com.br/espalhandosementes",
         "table": "M13",
-        "pickup": true,
-        "editionId": "obra:espalhando sementes|independente"
+        "pickup": true
       }
     ],
     "Mirabelem: Escolha": [
       {
+        "editionId": "obra:mirabelem: escolha|",
         "place": "CCXP26 · retirada de recompensa",
         "status": "A retirada é para quem escolheu essa modalidade na campanha. Ponto de retirada a confirmar.",
         "source": "https://www.catarse.com.br/cdm_escolha",
         "pickup": true,
-        "checkedOn": "2 dez 2026",
-        "editionId": "obra:mirabelem: escolha|"
+        "checkedOn": "2 dez 2026"
       }
     ],
     "Contos da Noite: Lendas da América Latina": [
       {
+        "editionId": "obra:contos da noite: lendas da america latina|bebel books",
         "place": "CCXP · retirada de pedido da Bebel Books",
         "status": "Ao comprar na loja da editora, selecione “a retirar” e escreva nos comentários que vai buscar na CCXP. Ponto de retirada a confirmar.",
         "source": "https://bebelbooks.com.br/produtos/contosdanoite/",
         "pickup": true,
-        "checkedOn": "2 dez 2026",
-        "editionId": "obra:contos da noite: lendas da america latina|bebel books"
+        "checkedOn": "2 dez 2026"
       }
     ],
     "Macanudo vol. 12": [
       {
+        "editionId": "obra:macanudo vol. 12|zarabatana",
         "place": "Artists’ Valley",
         "status": "Lançamento anunciado no Artists’ Valley. Ponto de venda a confirmar.",
         "source": "https://www.terra.com.br/diversao/liniers-confirmado-na-ccxp-2026-lanca-dois-livros-no-brasil-e-sera-tema-de-mostra-em-sp,abcdf1ad3b0b04cf54b2bdf6fa114102ozoxo4fz.html",
-        "checkedOn": "2 dez 2026",
-        "editionId": "obra:macanudo vol. 12|zarabatana"
+        "checkedOn": "2 dez 2026"
       }
     ],
     "Minski: Piscou! Sonhou!": [
       {
+        "editionId": "obra:minski: piscou! sonhou!|independente / catarse",
         "place": "CCXP26",
         "status": "Lançamento anunciado por Talessak para a feira. Ponto de venda a confirmar.",
         "source": "https://www.talessak.com/news/2026/10/17/10-anos-de-minski",
-        "checkedOn": "2 dez 2026",
-        "editionId": "obra:minski: piscou! sonhou!|independente / catarse"
+        "checkedOn": "2 dez 2026"
       }
     ]
   },
@@ -1223,637 +1224,637 @@
   },
   "editions": {
     "Astronauta: Integral vol. 2": {
+      "editionId": "obra:astronauta: integral vol. 2|panini / graphic msp",
       "origin": "br",
       "kind": "integral",
       "state": "anunciada",
       "stage": "Em pré-venda",
       "detail": "Reúne os álbuns já publicados Entropia, Parallax e Convergência. A novidade na história é a aventura extra Eclosão, apresentada pela Panini como inédita.",
-      "source": "https://panini.com.br/astronauta-integral-vol-2",
-      "editionId": "obra:astronauta: integral vol. 2|panini / graphic msp"
+      "source": "https://panini.com.br/astronauta-integral-vol-2"
     },
     "A Fábrica – edição integral": {
+      "editionId": "obra:a fabrica – edicao integral|trem fantasma",
       "origin": "br",
       "kind": "integral",
       "detail": "A história já circulava antes da edição de 2026. A Trem Fantasma publica a integral de 248 páginas em capa dura; o autor não discrimina capítulos ou extras inéditos na ficha.",
-      "source": "https://www.danborgesart.com/product-page/a-f%C3%A1brica-edi%C3%A7%C3%A3o-integral",
-      "editionId": "obra:a fabrica – edicao integral|trem fantasma"
+      "source": "https://www.danborgesart.com/product-page/a-f%C3%A1brica-edi%C3%A7%C3%A3o-integral"
     },
     "Ed Mort Integral": {
+      "editionId": "obra:ed mort integral|cyberpulp comix",
       "origin": "br",
       "kind": "integral",
       "state": "anunciada",
       "detail": "Reúne pela primeira vez os cinco álbuns da L&PM, de 1985 a 1990. A Cyberpulp acrescenta 18 tiras restauradas que ficaram fora dos álbuns, 12 dominicais coloridas, textos inéditos e prefácio de Miguel Paiva.",
-      "source": "https://www.cyberpulp.com.br/ed-mort-integral",
-      "editionId": "obra:ed mort integral|cyberpulp comix"
+      "source": "https://www.cyberpulp.com.br/ed-mort-integral"
     },
     "Batman: A Gárgula de Gotham – Edição de Luxo": {
+      "editionId": "obra:batman: a gargula de gotham – edicao de luxo|panini",
       "origin": "hib",
       "kind": "integral",
       "detail": "Edição de luxo que reúne o arco de Rafael Grampá já publicado em quatro fascículos. É quadrinho da DC com autoria brasileira.",
-      "source": "https://panini.com.br/batman-a-gargula-de-gotham-edicao-de-luxo",
-      "editionId": "obra:batman: a gargula de gotham – edicao de luxo|panini"
+      "source": "https://panini.com.br/batman-a-gargula-de-gotham-edicao-de-luxo"
     },
     "Absolute Arqueiro Verde #1 (variante CCXP26)": {
+      "editionId": "obra:absolute arqueiro verde #1 (variante ccxp26)|panini",
       "origin": "hib",
       "kind": "variante",
-      "detail": "A novidade é a capa da CCXP26. A variante não é uma história diferente.",
-      "editionId": "obra:absolute arqueiro verde #1 (variante ccxp26)|panini"
+      "detail": "A novidade é a capa da CCXP26. A variante não é uma história diferente."
     },
     "Transformers 03 (Universo Energon 10): capa variante": {
+      "editionId": "obra:transformers 03 (universo energon 10): capa variante|panini",
       "origin": "hib",
       "kind": "variante",
-      "detail": "A novidade é a capa de Marcelo Matere para a CCXP26, não o conteúdo da edição regular.",
-      "editionId": "obra:transformers 03 (universo energon 10): capa variante|panini"
+      "detail": "A novidade é a capa de Marcelo Matere para a CCXP26, não o conteúdo da edição regular."
     },
     "Jovens Titãs: Unidos": {
+      "editionId": "obra:jovens titas: unidos|panini",
       "origin": "hib",
       "kind": "traducao",
       "state": "anunciada",
       "stage": "Em pré-venda",
       "detail": "Primeira edição brasileira de Teen Titans: Together, acompanhando a publicação original da DC em 2026. Arte de Gabriel Picolo, roteiro de Kami Garcia; não há extra inédito anunciado.",
-      "source": "https://panini.com.br/jovens-titas-unidos",
-      "editionId": "obra:jovens titas: unidos|panini"
+      "source": "https://panini.com.br/jovens-titas-unidos"
     },
     "Spawn #1: Edição Comemorativa de 35 Anos": {
+      "editionId": "obra:spawn #1: edicao comemorativa de 35 anos|panini",
       "origin": "int",
       "kind": "variante",
-      "detail": "Edição comemorativa de Spawn #1, não uma nova história.",
-      "editionId": "obra:spawn #1: edicao comemorativa de 35 anos|panini"
+      "detail": "Edição comemorativa de Spawn #1, não uma nova história."
     },
     "Spawn #1: Edição do Autor Comentada": {
+      "editionId": "obra:spawn #1: edicao do autor comentada|panini",
       "origin": "int",
       "kind": "especial",
-      "detail": "Edição de colecionador com as pranchas originais em inglês e comentários. Não é estreia da obra.",
-      "editionId": "obra:spawn #1: edicao do autor comentada|panini"
+      "detail": "Edição de colecionador com as pranchas originais em inglês e comentários. Não é estreia da obra."
     },
     "Mujina into the Deep vol. 01": {
+      "editionId": "obra:mujina into the deep vol. 01|jbc",
       "origin": "int",
       "kind": "traducao",
       "detail": "Edição brasileira do mangá de Inio Asano. O distribuidor indica lançamento comercial em 17/12; o anúncio para a feira é separado.",
-      "stage": "Edição brasileira anunciada",
-      "editionId": "obra:mujina into the deep vol. 01|jbc"
+      "stage": "Edição brasileira anunciada"
     },
     "Contos da Noite: Lendas da América Latina": {
+      "editionId": "obra:contos da noite: lendas da america latina|bebel books",
       "origin": "int",
       "kind": "adaptacao",
       "state": "anunciada",
       "detail": "Liniers reconta três lendas latino-americanas em quadrinhos. Primeira edição da Bebel Books, com envios anunciados para dezembro.",
-      "source": "https://bebelbooks.com.br/produtos/contosdanoite/",
-      "editionId": "obra:contos da noite: lendas da america latina|bebel books"
+      "source": "https://bebelbooks.com.br/produtos/contosdanoite/"
     },
     "Macanudo vol. 12": {
+      "editionId": "obra:macanudo vol. 12|zarabatana",
       "origin": "int",
       "kind": "coletanea",
       "detail": "Décimo segundo volume das tiras de Liniers na edição brasileira da Zarabatana.",
-      "source": "https://www.zarabatana.com.br/macanudo-12",
-      "editionId": "obra:macanudo vol. 12|zarabatana"
+      "source": "https://www.zarabatana.com.br/macanudo-12"
     },
     "Tudo O Que Eu Fiz Sozinho, Eu Fiz Errado: nova edição": {
+      "editionId": "obra:tudo o que eu fiz sozinho, eu fiz errado: nova edicao|taverna do rei",
       "origin": "br",
       "kind": "reedicao",
       "state": "anunciada",
       "stage": "Em pré-venda",
-      "detail": "A edição da Taverna do Rei republica a HQ lançada pela Ugra Press em 2023 e inclui material extra.",
-      "editionId": "obra:tudo o que eu fiz sozinho, eu fiz errado: nova edicao|taverna do rei"
+      "detail": "A edição da Taverna do Rei republica a HQ lançada pela Ugra Press em 2023 e inclui material extra."
     },
     "Betiger (capa variante)": {
+      "editionId": "obra:betiger (capa variante)|mpeg",
       "origin": "br",
       "kind": "variante",
-      "detail": "A novidade é a capa, não a história.",
-      "editionId": "obra:betiger (capa variante)|mpeg"
+      "detail": "A novidade é a capa, não a história."
     },
     "O Ladrão de Mundos (capa variante)": {
+      "editionId": "obra:o ladrao de mundos (capa variante)|mpeg",
       "origin": "br",
       "kind": "variante",
-      "detail": "Já saiu de forma independente em 2023 e pela MPEG em 2025. A CCXP26 recebe a capa variante.",
-      "editionId": "obra:o ladrao de mundos (capa variante)|mpeg"
+      "detail": "Já saiu de forma independente em 2023 e pela MPEG em 2025. A CCXP26 recebe a capa variante."
     },
     "Mirabelem: Escolha": {
+      "editionId": "obra:mirabelem: escolha|",
       "origin": "br",
       "kind": "historia",
       "state": "anunciada",
       "stage": "Edição anunciada",
       "detail": "Terceiro volume de Crônicas de Mirabelem. A história de Sang pode ser lida de forma independente.",
-      "source": "https://www.catarse.com.br/cdm_escolha",
-      "editionId": "obra:mirabelem: escolha|"
+      "source": "https://www.catarse.com.br/cdm_escolha"
     },
     "São Paulo dos Mortos vol. 6": {
+      "editionId": "obra:sao paulo dos mortos vol. 6|zapata edicoes",
       "origin": "br",
       "kind": "historia",
       "state": "anunciada",
       "stage": "Edição anunciada",
       "detail": "O volume reúne três histórias novas. A campanha prevê entrega de recompensas na CCXP; não confirma venda aberta.",
-      "source": "https://www.catarse.com.br/spm6",
-      "editionId": "obra:sao paulo dos mortos vol. 6|zapata edicoes"
+      "source": "https://www.catarse.com.br/spm6"
     },
     "Ira dos Ventos: Kami Kaze": {
+      "editionId": "obra:ira dos ventos: kami kaze|",
       "origin": "br",
       "kind": "historia",
       "state": "anunciada",
       "stage": "Edição anunciada",
       "detail": "Talessak lista o título entre seus lançamentos na mesa M09-10.",
-      "source": "https://www.talessak.com/news/2026/8/2/ccxp-2026",
-      "editionId": "obra:ira dos ventos: kami kaze|"
+      "source": "https://www.talessak.com/news/2026/8/2/ccxp-2026"
     },
     "Minski: Rolê no shopping": {
+      "editionId": "obra:minski: role no shopping|",
       "origin": "br",
       "kind": "historia",
       "state": "publicada",
       "detail": "A Livraria da Vila anunciou uma sessão deste título em julho de 2018. A autora voltou a incluí-lo na programação da sua mesa em 2026.",
-      "source": "https://blog.livrariadavila.com.br/event/minski-um-role-no-shopping/",
-      "editionId": "obra:minski: role no shopping|"
+      "source": "https://blog.livrariadavila.com.br/event/minski-um-role-no-shopping/"
     },
     "Minski: Piscou! Sonhou!": {
+      "editionId": "obra:minski: piscou! sonhou!|independente / catarse",
       "origin": "br",
       "kind": "historia",
       "state": "anunciada",
       "detail": "HQ dos dez anos de Minski, com aventuras inéditas. A recompensa “Trilogia do Bolo” lista este livro e Um rolê no shopping em separado.",
-      "source": "https://www.catarse.com.br/minski-piscou",
-      "editionId": "obra:minski: piscou! sonhou!|independente / catarse"
+      "source": "https://www.catarse.com.br/minski-piscou"
     },
     "Jessica Jones: Alias #1": {
+      "editionId": "obra:jessica jones: alias #1|marvel",
       "origin": "int",
       "kind": "historia",
       "state": "prevista",
       "stage": "Edição original prevista",
-      "detail": "A série nova foi anunciada nos EUA. Não confundir com Alias, de 2001, já publicado no Brasil.",
-      "editionId": "obra:jessica jones: alias #1|marvel"
+      "detail": "A série nova foi anunciada nos EUA. Não confundir com Alias, de 2001, já publicado no Brasil."
     },
     "Zezé Butiá na Capital do Passado": {
+      "editionId": "obra:zeze butia na capital do passado|",
       "state": "anunciada",
       "origin": "br",
       "kind": "historia",
       "detail": "Novo título anunciado por Hyamara Ilustrações em colaboração com JururuArt. Não atribuímos à obra a editora mencionada para outro livro no perfil.",
-      "source": "https://ccxp.com.br/lineup-av/275578914/hyamara-ilustracoes/",
-      "editionId": "obra:zeze butia na capital do passado|"
+      "source": "https://ccxp.com.br/lineup-av/275578914/hyamara-ilustracoes/"
     },
     "Espalhando sementes": {
+      "editionId": "obra:espalhando sementes|independente",
       "state": "anunciada",
       "origin": "br",
       "kind": "historia",
       "detail": "Primeira HQ de ficção de Nirvs, cocriada com Raissa Costa. A campanha prevê retirada de recompensas no evento; isso não prova venda avulsa.",
-      "source": "https://www.catarse.com.br/espalhandosementes",
-      "editionId": "obra:espalhando sementes|independente"
+      "source": "https://www.catarse.com.br/espalhandosementes"
     },
     "Considerações Finais vol. 2": {
+      "editionId": "obra:consideracoes finais vol. 2|independente / catarse",
       "origin": "br",
       "kind": "historia",
       "state": "anunciada",
       "detail": "Melina assume o papel de protagonista do segundo volume. A campanha anunciou lançamento na CCXP26; o volume 1 saiu na CCXP25.",
-      "source": "https://www.catarse.com.br/consideracoes-finais2",
-      "editionId": "obra:consideracoes finais vol. 2|independente / catarse"
+      "source": "https://www.catarse.com.br/consideracoes-finais2"
     },
     "Mukō-Gawa: Bleeding Light": {
+      "editionId": "obra:muko-gawa: bleeding light|independente / catarse",
       "state": "anunciada",
       "origin": "br",
       "kind": "historia",
       "detail": "Primeiro título do universo de fantasia sombria de Israel Subirá e Guilherme Match. É mangá brasileiro, não tradução de série japonesa; a presença na CCXP não implica exclusividade.",
-      "source": "https://mukogawa.com/autores/",
-      "editionId": "obra:muko-gawa: bleeding light|independente / catarse"
+      "source": "https://mukogawa.com/autores/"
     },
     "The Ensenada Fish Taco Experience": {
+      "editionId": "obra:the ensenada fish taco experience|independente",
       "kind": "traducao",
       "state": "anunciada",
       "stage": "Edição em português anunciada",
-      "detail": "A versão impressa em português foi anunciada para 2027. A história já circula em inglês.",
-      "editionId": "obra:the ensenada fish taco experience|independente"
+      "detail": "A versão impressa em português foi anunciada para 2027. A história já circula em inglês."
     },
     "HQ-Repórter: Reportagens em Quadrinhos de Carol Ito": {
+      "editionId": "obra:hq-reporter: reportagens em quadrinhos de carol ito|independente",
       "origin": "br",
       "kind": "coletanea",
       "state": "anunciada",
-      "detail": "A edição reúne reportagens em quadrinhos, várias já publicadas na imprensa.",
-      "editionId": "obra:hq-reporter: reportagens em quadrinhos de carol ito|independente"
+      "detail": "A edição reúne reportagens em quadrinhos, várias já publicadas na imprensa."
     },
     "Metal Hero": {
+      "editionId": "obra:metal hero|taverna do rei",
       "origin": "br",
       "kind": "historia",
       "state": "anunciada",
       "stage": "Em pré-venda",
       "detail": "Um ex-astro de tokusatsu volta à ação depois de passar anos longe da TV.",
-      "source": "https://editora.tavernadorei.com.br/product/pre-venda-metal-hero/",
-      "editionId": "obra:metal hero|taverna do rei"
+      "source": "https://editora.tavernadorei.com.br/product/pre-venda-metal-hero/"
     },
     "Através de Três Olhos": {
+      "editionId": "obra:atraves de tres olhos|taverna do rei",
       "origin": "br",
       "kind": "coletanea",
       "state": "anunciada",
       "stage": "Em pré-venda",
-      "detail": "Coletânea de tiras e histórias curtas produzidas entre 2016 e 2026.",
-      "editionId": "obra:atraves de tres olhos|taverna do rei"
+      "detail": "Coletânea de tiras e histórias curtas produzidas entre 2016 e 2026."
     },
     "Quincas Borba": {
+      "editionId": "obra:quincas borba|via ludica",
       "origin": "br",
       "kind": "adaptacao",
       "detail": "É a primeira adaptação literária em quadrinhos de Thiago Souto. Não confundir com a adaptação de Jiro Takahashi e Eloar Guazzelli.",
       "state": "anunciada",
-      "source": "https://ccxp.com.br/lineup-av/275579113/thiago-souto/",
-      "editionId": "obra:quincas borba|via ludica"
+      "source": "https://ccxp.com.br/lineup-av/275579113/thiago-souto/"
     },
     "E Então Me Descobri": {
+      "editionId": "obra:e entao me descobri|independente",
       "origin": "br",
       "kind": "historia",
-      "detail": "Primeira HQ autoral de Lhaiza Morena. A campanha anunciou retirada para apoiadores.",
-      "editionId": "obra:e entao me descobri|independente"
+      "detail": "Primeira HQ autoral de Lhaiza Morena. A campanha anunciou retirada para apoiadores."
     },
     "A Revolução Felino-Brasileira": {
+      "editionId": "obra:a revolucao felino-brasileira|mistiforio",
       "origin": "br",
       "kind": "historia",
       "detail": "HQ brasileira de Mistifório com roteiro de Alexandre Esquitini e Tiago Santineli e arte de Janis.",
-      "source": "https://www.mistiforio.com/santineli",
-      "editionId": "obra:a revolucao felino-brasileira|mistiforio"
+      "source": "https://www.mistiforio.com/santineli"
     },
     "Testemunhos da Ira": {
+      "editionId": "obra:testemunhos da ira|mistiforio",
       "origin": "br",
       "kind": "historia",
       "detail": "História com roteiro de Alexandre Esquitini e arte de Maurício Owada. É uma HQ do universo da editora, não uma nova edição do Bestiário da Ira.",
-      "source": "https://www.mistiforio.com/testemunhosdaira",
-      "editionId": "obra:testemunhos da ira|mistiforio"
+      "source": "https://www.mistiforio.com/testemunhosdaira"
     },
     "Cara-Unicórnio: Baile do Pirulito e Outras Histórias": {
+      "editionId": "obra:cara-unicornio: baile do pirulito e outras historias|independente",
       "origin": "br",
-      "kind": "coletanea",
-      "editionId": "obra:cara-unicornio: baile do pirulito e outras historias|independente"
+      "kind": "coletanea"
     },
     "Todo Sonho é uma Quimera": {
+      "editionId": "obra:todo sonho e uma quimera|",
       "origin": "br",
-      "kind": "historia",
-      "editionId": "obra:todo sonho e uma quimera|"
+      "kind": "historia"
     },
     "Heterocromia": {
+      "editionId": "obra:heterocromia|",
       "origin": "br",
       "kind": "historia",
       "detail": "Erica Linhares anuncia a edição para a CCXP26. Já havia material do projeto no portfólio da artista, então o anúncio não prova que a história inteira nunca havia circulado.",
-      "source": "https://www.behance.net/ericalinhares1",
-      "editionId": "obra:heterocromia|"
+      "source": "https://www.behance.net/ericalinhares1"
     },
     "O Soldado e a Bruma": {
+      "editionId": "obra:o soldado e a bruma|",
       "origin": "br",
-      "kind": "historia",
-      "editionId": "obra:o soldado e a bruma|"
+      "kind": "historia"
     },
     "Nem Um Dia de Sossego 3": {
+      "editionId": "obra:nem um dia de sossego 3|",
       "origin": "br",
-      "kind": "coletanea",
-      "editionId": "obra:nem um dia de sossego 3|"
+      "kind": "coletanea"
     },
     "Arte Original": {
-      "origin": "br",
-      "editionId": "obra:arte original|risco editora"
+      "editionId": "obra:arte original|risco editora",
+      "origin": "br"
     },
     "Olhos de Mahin": {
+      "editionId": "obra:olhos de mahin|",
       "origin": "br",
       "kind": "historia",
       "detail": "Ficção histórica que reimagina Luísa Mahin a partir de uma carta de Luiz Gama; não é uma biografia documental.",
-      "source": "https://www.bnews.com.br/noticias/bnews-pop/ccxp-26-tera-12-quadrinistas-e-ilustradores-baianos-na-artists-valley-conheca.html",
-      "editionId": "obra:olhos de mahin|"
+      "source": "https://www.bnews.com.br/noticias/bnews-pop/ccxp-26-tera-12-quadrinistas-e-ilustradores-baianos-na-artists-valley-conheca.html"
     },
     "Muragô: Volume 2": {
+      "editionId": "obra:murago: volume 2|independente",
       "origin": "br",
       "kind": "historia",
       "state": "publicada",
       "detail": "A CCXP anuncia a apresentação do segundo volume. O próprio autor já havia anunciado lançamento em Salvador em 26/07/2026.",
-      "source": "https://www.catarse.com.br/murago_hq",
-      "editionId": "obra:murago: volume 2|independente"
+      "source": "https://www.catarse.com.br/murago_hq"
     },
     "Uma Viagem ao Japão": {
-      "origin": "br",
-      "editionId": "obra:uma viagem ao japao|independente / sapos voadores"
+      "editionId": "obra:uma viagem ao japao|independente / sapos voadores",
+      "origin": "br"
     },
     "Koé, Zé!": {
+      "editionId": "obra:koe, ze!|",
       "origin": "br",
       "kind": "historia",
       "detail": "HQ autobiográfica de Jéssica Góes. Reúne quatro episódios e tiras sobre a mudança do Rio para Belo Horizonte. O título já constava na vitrine do FIQ; a estreia na CCXP não foi estabelecida.",
-      "source": "https://quadrinhos.art/hq/koe-ze/",
-      "editionId": "obra:koe, ze!|"
+      "source": "https://quadrinhos.art/hq/koe-ze/"
     },
     "Favela Mágica": {
+      "editionId": "obra:favela magica|",
       "origin": "br",
       "state": "anunciada",
       "stage": "Formato a confirmar",
       "detail": "A CCXP anuncia um quadrinho baseado na animação do autor. Leo Ceszar descreve o material como mini artbook com ilustrações e três contos. Não está claro se são duas publicações.",
-      "source": "https://x.com/leoceszar/status/2126794000069763255",
-      "editionId": "obra:favela magica|"
+      "source": "https://x.com/leoceszar/status/2126794000069763255"
     },
     "Astronauta: Entropia": {
+      "editionId": "obra:astronauta: entropia|panini",
       "origin": "br",
       "kind": "historia",
       "detail": "Quarto álbum da série, lançado originalmente em 2018. A edição em capa dura de 2022 é posterior.",
-      "source": "https://panini.com.br/astronauta-entropia-graphic-msp-capa-cartao",
-      "editionId": "obra:astronauta: entropia|panini"
+      "source": "https://panini.com.br/astronauta-entropia-graphic-msp-capa-cartao"
     },
     "Astronauta: Parallax": {
+      "editionId": "obra:astronauta: parallax|panini",
       "origin": "br",
       "kind": "historia",
       "detail": "Quinto álbum, publicado originalmente em 2020. As reimpressões não mudam a data de estreia da história.",
-      "source": "https://venda.panini.com.br/astronauta-parallax-graphic-msp-capa-cartao",
-      "editionId": "obra:astronauta: parallax|panini"
+      "source": "https://venda.panini.com.br/astronauta-parallax-graphic-msp-capa-cartao"
     },
     "Astronauta: Convergência": {
+      "editionId": "obra:astronauta: convergencia|panini",
       "origin": "br",
       "kind": "historia",
       "detail": "Sexto álbum, de 2022. Conclui o arco principal e já existia antes da coletânea com a história extra Eclosão.",
-      "source": "https://panini.com.br/astronauta-convergencia-graphic-msp-capa-dura",
-      "editionId": "obra:astronauta: convergencia|panini"
+      "source": "https://panini.com.br/astronauta-convergencia-graphic-msp-capa-dura"
     },
     "Ed Mort: O Sequestro do Zagueiro Central": {
+      "editionId": "obra:ed mort: o sequestro do zagueiro central|l&pm",
       "origin": "br",
       "kind": "historia",
       "detail": "Álbum da série original da L&PM, posteriormente reunido em Ed Mort Integral.",
-      "source": "https://www.cyberpulp.com.br/ed-mort-integral",
-      "editionId": "obra:ed mort: o sequestro do zagueiro central|l&pm"
+      "source": "https://www.cyberpulp.com.br/ed-mort-integral"
     },
     "Ed Mort: Conexão Nazista": {
+      "editionId": "obra:ed mort: conexao nazista|l&pm",
       "origin": "br",
       "kind": "historia",
       "detail": "Álbum da série original da L&PM, posteriormente reunido em Ed Mort Integral.",
-      "source": "https://www.cyberpulp.com.br/ed-mort-integral",
-      "editionId": "obra:ed mort: conexao nazista|l&pm"
+      "source": "https://www.cyberpulp.com.br/ed-mort-integral"
     },
     "Ed Mort: Com a Mão no Milhão": {
+      "editionId": "obra:ed mort: com a mao no milhao|l&pm",
       "origin": "br",
       "kind": "historia",
       "detail": "Álbum da série original da L&PM, posteriormente reunido em Ed Mort Integral.",
-      "source": "https://www.cyberpulp.com.br/ed-mort-integral",
-      "editionId": "obra:ed mort: com a mao no milhao|l&pm"
+      "source": "https://www.cyberpulp.com.br/ed-mort-integral"
     },
     "Ed Mort: Disneyworld Blues": {
+      "editionId": "obra:ed mort: disneyworld blues|l&pm",
       "origin": "br",
       "kind": "historia",
       "detail": "Álbum da série original da L&PM, posteriormente reunido em Ed Mort Integral.",
-      "source": "https://www.cyberpulp.com.br/ed-mort-integral",
-      "editionId": "obra:ed mort: disneyworld blues|l&pm"
+      "source": "https://www.cyberpulp.com.br/ed-mort-integral"
     },
     "Frauzio (integral) vol. 1": {
+      "editionId": "obra:frauzio (integral) vol. 1|tabula",
       "origin": "br",
       "kind": "integral",
       "detail": "Primeiro de três volumes de republicação da Tábula. Reúne as primeiras histórias de Frauzio; este volume já foi lançado no FIQ.",
-      "source": "https://www.tabulaeditora.com.br/omnibus-do-frauzio-volume-01",
-      "editionId": "obra:frauzio (integral) vol. 1|tabula"
+      "source": "https://www.tabulaeditora.com.br/omnibus-do-frauzio-volume-01"
     },
     "Frauzio #42 – Galinha Preta": {
+      "editionId": "obra:frauzio #42 – galinha preta|independente / marcatti",
       "origin": "br",
       "kind": "historia",
       "stage": "Edição publicada",
       "detail": "Número avulso da série independente de Marcatti, não uma edição omnibus.",
-      "source": "https://www.marcattihq.com.br/frauzio-ct-2c57de",
-      "editionId": "obra:frauzio #42 – galinha preta|independente / marcatti"
+      "source": "https://www.marcattihq.com.br/frauzio-ct-2c57de"
     },
     "Frauzio #41 – Nem Gato, Nem Pardo": {
+      "editionId": "obra:frauzio #41 – nem gato, nem pardo|independente / marcatti",
       "origin": "br",
       "kind": "historia",
       "stage": "Edição publicada",
       "detail": "Número avulso da série independente de Marcatti, não uma edição omnibus.",
-      "source": "https://www.marcattihq.com.br/frauzio-ct-2c57de",
-      "editionId": "obra:frauzio #41 – nem gato, nem pardo|independente / marcatti"
+      "source": "https://www.marcattihq.com.br/frauzio-ct-2c57de"
     },
     "Frauzio #40 – Abjeto de Desejo": {
+      "editionId": "obra:frauzio #40 – abjeto de desejo|independente / marcatti",
       "origin": "br",
       "kind": "historia",
       "stage": "Edição publicada",
       "detail": "Número avulso da série independente de Marcatti, não uma edição omnibus.",
-      "source": "https://www.marcattihq.com.br/frauzio-ct-2c57de",
-      "editionId": "obra:frauzio #40 – abjeto de desejo|independente / marcatti"
+      "source": "https://www.marcattihq.com.br/frauzio-ct-2c57de"
     },
     "Frauzio #39 – Não Acredita": {
+      "editionId": "obra:frauzio #39 – nao acredita|independente / marcatti",
       "origin": "br",
       "kind": "historia",
       "stage": "Edição publicada",
       "detail": "Número avulso da série independente de Marcatti, não uma edição omnibus.",
-      "source": "https://www.marcattihq.com.br/frauzio-ct-2c57de",
-      "editionId": "obra:frauzio #39 – nao acredita|independente / marcatti"
+      "source": "https://www.marcattihq.com.br/frauzio-ct-2c57de"
     },
     "Labirinto": {
+      "editionId": "obra:labirinto|mino (2017); darkside (2022)",
       "origin": "br",
       "kind": "reedicao",
       "detail": "Já publicado pela Mino em 2017. A edição da DarkSide de 2022 é uma republicação da HQ, não estreia da história.",
-      "source": "https://darkside.blog.br/lancamento-labirinto-por-thiago-souto/",
-      "editionId": "obra:labirinto|mino (2017); darkside (2022)"
+      "source": "https://darkside.blog.br/lancamento-labirinto-por-thiago-souto/"
     },
     "Mikrokosmos": {
+      "editionId": "obra:mikrokosmos|conrad",
       "origin": "br",
       "kind": "historia",
       "detail": "HQ nacional publicada pela Conrad em edição digital. Não é uma reedição de Labirinto.",
-      "source": "https://editoraconrad.com.br/publicacoes/blog/o-teatro-fantasma-e-a-nova-hq-de-thiago-souto-pela-conrad/",
-      "editionId": "obra:mikrokosmos|conrad"
+      "source": "https://editoraconrad.com.br/publicacoes/blog/o-teatro-fantasma-e-a-nova-hq-de-thiago-souto-pela-conrad/"
     },
     "O Teatro Fantasma": {
+      "editionId": "obra:o teatro fantasma|conrad",
       "origin": "br",
       "kind": "historia",
       "detail": "Um título independente de Mikrokosmos e Labirinto. Estreou pela Conrad em 2024, com pré-lançamento no FIQ.",
-      "source": "https://editoraconrad.com.br/publicacoes/blog/o-teatro-fantasma-e-a-nova-hq-de-thiago-souto-pela-conrad/",
-      "editionId": "obra:o teatro fantasma|conrad"
+      "source": "https://editoraconrad.com.br/publicacoes/blog/o-teatro-fantasma-e-a-nova-hq-de-thiago-souto-pela-conrad/"
     },
     "O homem que sabia javanês": {
+      "editionId": "obra:o homem que sabia javanes|via ludica",
       "origin": "br",
       "kind": "adaptacao",
       "detail": "Adaptação de Lima Barreto por Davi Calil. Abriu a coleção Clássicos ao Quadrado da Via Lúdica em 2025, não em 2026.",
-      "source": "https://editoravialudica.com.br/livro/o-homem-que-sabia-javanes/",
-      "editionId": "obra:o homem que sabia javanes|via ludica"
+      "source": "https://editoravialudica.com.br/livro/o-homem-que-sabia-javanes/"
     },
     "Ordem Paranormal Vol. 1 — Iniciação": {
+      "editionId": "obra:ordem paranormal vol. 1 — iniciacao|jambo",
       "origin": "br",
       "kind": "adaptacao",
       "detail": "Roteiro de Fábio Yabu e arte de Akila na adaptação da primeira temporada da série de RPG de Cellbit.",
-      "source": "https://jamboeditora.com.br/produto/ordem-paranormal-iniciacao/",
-      "editionId": "obra:ordem paranormal vol. 1 — iniciacao|jambo"
+      "source": "https://jamboeditora.com.br/produto/ordem-paranormal-iniciacao/"
     },
     "Ordem Paranormal: Desconjuração — Parte 2": {
+      "editionId": "obra:ordem paranormal: desconjuracao — parte 2|jambo",
       "origin": "br",
       "kind": "adaptacao",
       "detail": "Quinto volume das HQs de Ordem Paranormal: adapta a segunda metade de Desconjuração. Não é uma reimpressão da Parte 1.",
-      "source": "https://jamboeditora.com.br/produto/pre-venda-ordem-paranormal-vol-5-desconjuracao-parte-2/",
-      "editionId": "obra:ordem paranormal: desconjuracao — parte 2|jambo"
+      "source": "https://jamboeditora.com.br/produto/pre-venda-ordem-paranormal-vol-5-desconjuracao-parte-2/"
     },
     "Pipa: Voo": {
+      "editionId": "obra:pipa: voo|panini / graphic msp",
       "origin": "br",
       "kind": "historia",
       "detail": "História da Graphic MSP em que Helô D’Angelo reinterpreta Pipa. A Panini lista versões em capa dura e capa cartão do mesmo título.",
-      "source": "https://panini.com.br/pipa-graphic-msp-capa-dura",
-      "editionId": "obra:pipa: voo|panini / graphic msp"
+      "source": "https://panini.com.br/pipa-graphic-msp-capa-dura"
     },
     "Turma da Mata: Muralha": {
+      "editionId": "obra:turma da mata: muralha|panini / graphic msp",
       "origin": "br",
       "kind": "historia",
       "detail": "Releitura da Turma da Mata por Artur Fujita, Roger Cruz e Davi Calil. A edição traz esboços, estudos de capa e material sobre as tiras originais.",
-      "source": "https://panini.com.br/turma-da-mata-muralha-graphic-msp-capa-dura",
-      "editionId": "obra:turma da mata: muralha|panini / graphic msp"
+      "source": "https://panini.com.br/turma-da-mata-muralha-graphic-msp-capa-dura"
     },
     "Do Contra: Herança": {
+      "editionId": "obra:do contra: heranca|panini / msp",
       "origin": "br",
       "kind": "historia",
       "detail": "Releitura de Do Contra por Yoshi Itice. A Panini oferece a mesma história em mais de um formato; a edição autografada lista pôster exclusivo.",
-      "source": "https://panini.com.br/do-contra-heranca-graphic-msp-capa-dura-edicao-autografada-poster-exclusivo",
-      "editionId": "obra:do contra: heranca|panini / msp"
+      "source": "https://panini.com.br/do-contra-heranca-graphic-msp-capa-dura-edicao-autografada-poster-exclusivo"
     },
     "Nos olhos de quem vê": {
+      "editionId": "obra:nos olhos de quem ve|harpercollins",
       "origin": "br",
       "kind": "historia",
       "detail": "HQ autobiográfica de Helô D’Angelo. Não é tradução nem nova edição de uma obra estrangeira.",
-      "source": "https://harpercollins.com.br/products/nos-olhos-de-quem-ve-helo-dangelo",
-      "editionId": "obra:nos olhos de quem ve|harpercollins"
+      "source": "https://harpercollins.com.br/products/nos-olhos-de-quem-ve-helo-dangelo"
     },
     "Turma da Mônica: Recomeços": {
+      "editionId": "obra:turma da monica: recomecos|panini / graphic msp",
       "origin": "br",
       "kind": "historia",
       "detail": "Obra de Phellip Willian e Melissa Garabeli, a 50ª Graphic MSP. Capas dura, cartão e variante são formatos da mesma história.",
-      "source": "https://panini.com.br/turma-da-monica-recomecos-graphic-msp-capa-dura",
-      "editionId": "obra:turma da monica: recomecos|panini / graphic msp"
+      "source": "https://panini.com.br/turma-da-monica-recomecos-graphic-msp-capa-dura"
     },
     "Jeremias: Estrela": {
+      "editionId": "obra:jeremias: estrela|panini / graphic msp",
       "origin": "br",
       "kind": "historia",
       "detail": "Terceiro título de Rafael Calça e Jefferson Costa com Jeremias, depois de Pele e Alma. Não é reedição dos anteriores.",
-      "source": "https://panini.com.br/jeremias-estrela-graphic-msp-capa-dura-ajerc001r3",
-      "editionId": "obra:jeremias: estrela|panini / graphic msp"
+      "source": "https://panini.com.br/jeremias-estrela-graphic-msp-capa-dura-ajerc001r3"
     },
     "Jeremias: Pele": {
+      "editionId": "obra:jeremias: pele|panini / graphic msp",
       "origin": "br",
       "kind": "historia",
       "detail": "Abre a sequência brasileira de Rafael Calça e Jefferson Costa, que continua em Alma e Estrela.",
-      "source": "https://panini.com.br/jeremias-pele-graphic-msp-capa-dura-amshc001r5",
-      "editionId": "obra:jeremias: pele|panini / graphic msp"
+      "source": "https://panini.com.br/jeremias-pele-graphic-msp-capa-dura-amshc001r5"
     },
     "Jeremias: Alma": {
+      "editionId": "obra:jeremias: alma|panini / graphic msp",
       "origin": "br",
       "kind": "historia",
       "detail": "Segundo título de Rafael Calça e Jefferson Costa com Jeremias, posterior a Pele e anterior a Estrela.",
-      "source": "https://panini.com.br/jeremias-alma-graphic-msp-capa-dura-agmje001r4",
-      "editionId": "obra:jeremias: alma|panini / graphic msp"
+      "source": "https://panini.com.br/jeremias-alma-graphic-msp-capa-dura-agmje001r4"
     },
     "A Vida de acordo com meus gatos": {
+      "editionId": "obra:a vida de acordo com meus gatos|",
       "origin": "br",
       "kind": "coletanea",
       "state": "anunciada",
       "detail": "Coletânea de tiras narradas do ponto de vista das duas gatas de Vi Marchetti. Não confundir com a publicação menor A Vida com Gatos.",
-      "source": "https://www.vimarchetti.com.br/portfolio-eventos/",
-      "editionId": "obra:a vida de acordo com meus gatos|"
+      "source": "https://www.vimarchetti.com.br/portfolio-eventos/"
     },
     "As Aventuras de Cãometa & Vira-Láctea vol. 1": {
+      "editionId": "obra:as aventuras de caometa & vira-lactea vol. 1|",
       "origin": "br",
       "kind": "historia",
       "state": "anunciada",
       "detail": "Primeiro volume de Daieny Schuttz, também apresentado como Cãometa e Vira-Láctea. Dois alienígenas passam a viver como cães em Vila Velha.",
-      "source": "https://quadrinhos.art/hq/caometa-e-vira-lactea/",
-      "editionId": "obra:as aventuras de caometa & vira-lactea vol. 1|"
+      "source": "https://quadrinhos.art/hq/caometa-e-vira-lactea/"
     },
     "Homem-Grilo: O Acelerador Genético": {
+      "editionId": "obra:homem-grilo: o acelerador genetico|zapata edicoes",
       "origin": "br",
       "kind": "historia",
       "state": "publicada",
       "detail": "Segundo volume da fase iniciada em 2021. A edição da Zapata é de 2025 e traz uma HQ curta de Daniel Esteves. A mesa E35 o destaca em 2026, sem nova edição confirmada.",
-      "source": "https://zapataedicoes.com.br/produto/homem-grilo-volume-02/",
-      "editionId": "obra:homem-grilo: o acelerador genetico|zapata edicoes"
+      "source": "https://zapataedicoes.com.br/produto/homem-grilo-volume-02/"
     },
     "Mayara & Annabelle: Conflitos Internos — Parte 1": {
+      "editionId": "obra:mayara & annabelle: conflitos internos — parte 1|conrad",
       "origin": "br",
       "kind": "historia",
       "detail": "Parte inicial do arco Conflitos Internos, criado por Pablo Casado e Talles Rodrigues. Não é o começo de toda a série.",
-      "source": "https://editoraconrad.com.br/publicacoes/blog/mayara-annabelle-conflitos-internos-nova-hq-da-dupla-criada-por-pablo-casado-e-talles-rodrigues/",
-      "editionId": "obra:mayara & annabelle: conflitos internos — parte 1|conrad"
+      "source": "https://editoraconrad.com.br/publicacoes/blog/mayara-annabelle-conflitos-internos-nova-hq-da-dupla-criada-por-pablo-casado-e-talles-rodrigues/"
     },
     "Mayara & Annabelle: Conflitos Internos — Parte 2": {
+      "editionId": "obra:mayara & annabelle: conflitos internos — parte 2|conrad",
       "origin": "br",
       "kind": "historia",
       "detail": "Continuação direta de Conflitos Internos — Parte 1. O número indica uma nova parte, não uma segunda edição da primeira.",
-      "source": "https://editoraconrad.com.br/publicacoes/blog/mayara-annabelle-conflitos-internos-parte-2/",
-      "editionId": "obra:mayara & annabelle: conflitos internos — parte 2|conrad"
+      "source": "https://editoraconrad.com.br/publicacoes/blog/mayara-annabelle-conflitos-internos-parte-2/"
     },
     "Madrugada dos monstros": {
+      "editionId": "obra:madrugada dos monstros|",
       "origin": "br",
       "kind": "historia",
       "state": "publicada",
       "detail": "Terror independente impresso em 2025. Está na vitrine da mesa D25; não há confirmação de nova edição para 2026.",
-      "source": "https://www.catarse.com.br/madrugada",
-      "editionId": "obra:madrugada dos monstros|"
+      "source": "https://www.catarse.com.br/madrugada"
     },
     "Desvios Transtornantes: Ribeirão Preto - São Paulo": {
+      "editionId": "obra:desvios transtornantes: ribeirao preto - sao paulo|",
       "origin": "br",
       "kind": "historia",
       "state": "publicada",
       "detail": "HQ-reportagem a partir de entrevistas. Teve lançamento em Manaus em abril de 2026, antes da CCXP.",
-      "source": "https://d24am.com/plus/obra-hq-sobre-vivencias-trans-sera-lancada-em-manaus-no-proximo-dia-1o/",
-      "editionId": "obra:desvios transtornantes: ribeirao preto - sao paulo|"
+      "source": "https://d24am.com/plus/obra-hq-sobre-vivencias-trans-sera-lancada-em-manaus-no-proximo-dia-1o/"
     },
     "Neocdn 3": {
+      "editionId": "obra:neocdn 3|independente",
       "origin": "br",
       "kind": "historia",
       "detail": "Nova edição numerada da série autoral de Daieny Schuttz. A artista apresenta o número na mesa D07.",
-      "source": "https://quadrinhos.art/hq/neocdn-3/",
-      "editionId": "obra:neocdn 3|independente"
+      "source": "https://quadrinhos.art/hq/neocdn-3/"
     },
     "Horário de Verão vol. 4 [DEMO]": {
+      "editionId": "obra:horario de verao vol. 4 [demo]|",
       "origin": "br",
       "detail": "O item do guia é uma amostra. O volume 4 completo é o último da série brasileira, com lançamento e retirada para apoiadores anunciados na feira.",
-      "source": "https://catarse.com.br/horario_de_verao_vol_4",
-      "editionId": "obra:horario de verao vol. 4 [demo]|"
+      "source": "https://catarse.com.br/horario_de_verao_vol_4"
     },
     "Sebastian Macabro #1": {
+      "editionId": "obra:sebastian macabro #1|independente",
       "origin": "br",
       "kind": "historia",
       "state": "publicada",
       "detail": "Primeiro número lançado na CCXP25. A página dos autores o mostra na vitrine de 2026, sem notícia de edição nova.",
-      "source": "https://quadrinhos.art/hq/sebastian-macabro-1/",
-      "editionId": "obra:sebastian macabro #1|independente"
+      "source": "https://quadrinhos.art/hq/sebastian-macabro-1/"
     },
     "Micuím": {
+      "editionId": "obra:micuim|",
       "origin": "br",
       "kind": "coletanea",
       "detail": "Projeto coletivo de oito artistas. A ficha descreve uma tiragem limitada e distribuição de páginas no FIQ; não confirma a repetição da atividade na CCXP.",
-      "source": "https://quadrinhos.art/hq/micuim/",
-      "editionId": "obra:micuim|"
+      "source": "https://quadrinhos.art/hq/micuim/"
     },
     "Spix e Martius na Terra das Palmeiras – Ep. 01: Os grandes prazeres": {
+      "editionId": "obra:spix e martius na terra das palmeiras – ep. 01: os grandes prazeres|independente",
       "origin": "br",
       "kind": "historia",
       "detail": "Primeiro episódio da HQ de aventura histórica de Mig Mendes. Anunciado na mesa M08; não foi confirmada estreia exclusiva no evento.",
-      "source": "https://quadrinhos.art/hq/spix-e-martius-na-terra-das-palmeiras-ep-01-os-grandes/",
-      "editionId": "obra:spix e martius na terra das palmeiras – ep. 01: os grandes prazeres|independente"
+      "source": "https://quadrinhos.art/hq/spix-e-martius-na-terra-das-palmeiras-ep-01-os-grandes/"
     },
     "A Última Revolta Malê": {
+      "editionId": "obra:a ultima revolta male|",
       "origin": "br",
       "kind": "historia",
       "state": "publicada",
       "detail": "HQ de Anderson Shon e Daniel Cesart. A Malê anunciou o lançamento em abril, na Bienal da Bahia; não há prova de nova edição na CCXP.",
-      "source": "https://www.editoramale.com.br/single-post/editora-mal%C3%AA-participa-da-bienal-do-livro-bahia-2026-com-estande-individual-e-lan%C3%A7amentos-de-livros",
-      "editionId": "obra:a ultima revolta male|"
+      "source": "https://www.editoramale.com.br/single-post/editora-mal%C3%AA-participa-da-bienal-do-livro-bahia-2026-com-estande-individual-e-lan%C3%A7amentos-de-livros"
     },
     "Lápis Cor de Melanina": {
+      "editionId": "obra:lapis cor de melanina|",
       "origin": "br",
       "kind": "coletanea",
       "detail": "Antologia organizada por Anderson Shon com artistas do Brasil e de Angola. A editora já lista o livro no catálogo; presença na feira não estabelece exclusividade.",
-      "source": "https://editoratremfantasma.com.br/produto/melanina/",
-      "editionId": "obra:lapis cor de melanina|"
+      "source": "https://editoratremfantasma.com.br/produto/melanina/"
     },
     "Yemanjá, a Mãe das Águas": {
+      "editionId": "obra:yemanja, a mae das aguas|",
       "origin": "br",
       "kind": "historia",
       "state": "prevista",
       "stage": "Edição prevista para 2027",
       "detail": "Em novembro, Hugo Canuto disse que a HQ ainda estava em produção, com edição prevista para o início de 2027. Não há confirmação de venda na CCXP26.",
-      "source": "https://www.bahianoticias.com.br/bnhall/noticia/11269-hugo-canuto-leva-quadrinhos-sobre-os-orixas-a-china-e-anuncia-novo-livro-em-homenagem-a-yemanja",
-      "editionId": "obra:yemanja, a mae das aguas|"
+      "source": "https://www.bahianoticias.com.br/bnhall/noticia/11269-hugo-canuto-leva-quadrinhos-sobre-os-orixas-a-china-e-anuncia-novo-livro-em-homenagem-a-yemanja"
     },
     "MSP 90": {
+      "editionId": "obra:msp 90|panini",
       "origin": "br",
       "kind": "coletanea",
       "detail": "Antologia de 2025 com releituras em homenagem a Mauricio de Sousa. Capa dura e cartão são formatos da mesma seleção.",
-      "source": "https://panini.com.br/msp-90-capa-cartao",
-      "editionId": "obra:msp 90|panini"
+      "source": "https://panini.com.br/msp-90-capa-cartao"
     },
     "MSP 90 – Mauricio de Sousa por 90 artistas": {
+      "editionId": "obra:msp 90 – mauricio de sousa por 90 artistas|",
       "origin": "br",
       "kind": "coletanea",
       "detail": "Antologia de 2025 com releituras em homenagem a Mauricio de Sousa. Capa dura e cartão são formatos da mesma seleção.",
-      "source": "https://panini.com.br/msp-90-capa-cartao",
-      "editionId": "obra:msp 90 – mauricio de sousa por 90 artistas|"
+      "source": "https://panini.com.br/msp-90-capa-cartao"
     },
     "Mesmo Delivery": {
+      "editionId": "obra:mesmo delivery|mino",
       "origin": "br",
       "kind": "reedicao",
       "detail": "A edição da Mino de 2019 retoma a obra já lançada no Brasil em 2008. Adiciona prefácio, entrevista e material de processo, não uma nova história.",
-      "source": "https://universohq.com/noticias/mesmo-delivery-de-rafael-grampa-ganha-especial-de-10-anos-pela-mino-com-bookplate-autografado/",
-      "editionId": "obra:mesmo delivery|mino"
+      "source": "https://universohq.com/noticias/mesmo-delivery-de-rafael-grampa-ganha-especial-de-10-anos-pela-mino-com-bookplate-autografado/"
     }
   },
   "instagram": {
@@ -3444,6 +3445,5 @@
   "review": {
     "date": "2 de dezembro de 2026",
     "scope": "Revisão parcial das sessões, das orientações de retirada e das fontes de algumas edições."
-  },
-  "editionLinks": 1
+  }
 }

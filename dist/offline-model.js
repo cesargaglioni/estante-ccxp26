@@ -36,12 +36,27 @@ const OfflineGuide = (() => {
 
   function identify(name) {
     const legacy = /^estante26-offline-feira([1-4])$/.exec(name);
-    if (legacy) return {name, generation:4 + Number(legacy[1]), savedAt:null};
+    if (legacy) {
+      const revision = Number(legacy[1]);
+      return {name, generation:4 + revision, revision, savedAt:null};
+    }
     const version = /^estante26-offline-v(\d+)-(\d+)(?:@([^@]+))?$/.exec(name);
     if (!version) return null;
     const savedAt = Number(version[2]);
     if (!Number.isFinite(new Date(savedAt).getTime())) return null;
     return {name, generation:Number(version[1]), savedAt};
+  }
+
+  async function legacyComplete(storage, copy, scope) {
+    // These workers wrote the index alongside the other files, so its presence alone is insufficient.
+    const n = copy.revision;
+    const required = ["./", "app.js?v=feira" + n, "style.css?v=feira" + n, "fair-model.js?v=1",
+      "fair-ui.js?v=" + n, "feira.json?v=" + n, "catalog.json", "capa-gibi.svg"];
+    if (n >= 2) required.push("pocket-model.js?v=1", "pocket-ui.js?v=1");
+    if (n >= 3) required.push("edition-model.js?v=" + (n - 2));
+    const cache = await storage.open(copy.name);
+    const available = new Set((await cache.keys()).map(request => request.url));
+    return required.every(path => available.has(new URL(path, scope).href));
   }
 
   async function copies(storage, scope) {
@@ -51,7 +66,8 @@ const OfflineGuide = (() => {
     const home = new URL("./", scope).href;
     // A published copy has a home entry for this specific guide scope.
     for (const copy of known) {
-      if (await storage.match(home, {cacheName:copy.name})) complete.push(copy);
+      if (!await storage.match(home, {cacheName:copy.name})) continue;
+      if (!copy.revision || await legacyComplete(storage, copy, scope)) complete.push(copy);
     }
     return complete;
   }

@@ -42,9 +42,11 @@ for(const w of rows){
  assert.ok(f.stage,w.title);
  assert.ok(!/^Inédita no Brasil|^Edição BR anunciada/.test(f.stage),w.title);
 }
+const notes=Object.values(fair.editions);
+assert.equal(new Set(notes.map(note=>Edition.id(note.editionId))).size,notes.length);
 for(const [title,note] of Object.entries(fair.editions)){
  assert.equal(catalogIndex.find(note.editionId)?.title,title);
- assert.ok(catalogIndex.profile(catalogIndex.find(note.editionId)).source===note.source);
+ assert.equal(catalogIndex.profile(catalogIndex.find(note.editionId)).source,note.source);
 }
 for(const [title,places] of Object.entries(fair.locations)){
  for(const place of places){
@@ -68,7 +70,16 @@ for(const [title,publisher] of [['Labirinto','Mino (2017); DarkSide (2022)'],['M
  assert.deepEqual(oldIndex.locations(ambiguous),[]);
  assert.deepEqual(oldIndex.appointments(confirmed),[]);
 }
+const other={title:'Metal Hero',publisher:'Outra editora'};
 const metal=rows.find(w=>w.title==='Metal Hero');
+const stop={editionId:Edition.id(metal),place:'Estande'};
+const signing={editionId:Edition.id(metal),work:'Metal Hero'};
+const eventOnly={work:'Metal Hero',id:'avulsa'};
+const linked=Edition.index([...rows,other],{editionLinks:1,locations:{'Metal Hero':[stop]},events:[signing,eventOnly]});
+assert.deepEqual(linked.locations(metal),[stop]);
+assert.deepEqual(linked.locations(other),[]);
+assert.deepEqual(linked.appointments(metal),[signing]);
+assert.deepEqual(linked.appointments(other),[]);
 const previous=Edition.index(rows,{locations:{'Metal Hero':[{place:'Mesa'}]},events:[{work:'Metal Hero'}]});
 assert.equal(previous.locations(metal)[0].place,'Mesa');
 assert.equal(previous.appointments(metal).length,1);

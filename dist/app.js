@@ -300,6 +300,7 @@ Promise.all([readJSON("catalog"),readJSON("fair")]).then(([catalogResponse,fairR
   Object.assign(w,{author:p.name,country:p.country,table:p.table});
   all.push(w);
  }
+ all.sort(order);
  editionIndex=Editions.index(all,fair);
  for(const w of all){
   w.editorial=editionIndex.profile(w);
@@ -309,7 +310,7 @@ Promise.all([readJSON("catalog"),readJSON("fair")]).then(([catalogResponse,fairR
    ...editionIndex.appointments(w).map(e=>e.place),...genresOf(w)].join(" "));
  }
  FairUI.init(fair,sources);
- all.sort(order);for(const p of data.people)p.works.sort(order);
+ for(const p of data.people)p.works.sort(order);
  const countries=[...new Set(data.people.map(profileCountry))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
  for(const c of countries){const opt=text("option",c);opt.value=c;$("country").append(opt)}
  for(const [kind,title] of Object.entries(Editions.types)){if(!all.some(w=>w.editorial.kind===kind))continue;const o=text("option",title);o.value=kind;$("edition-type").append(o);}

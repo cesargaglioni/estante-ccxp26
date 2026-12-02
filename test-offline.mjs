@@ -1,86 +1,182 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {runInNewContext} from 'node:vm';
+import {createContext,runInContext} from 'node:vm';
+import OfflineGuide from './dist/offline-model.js';
 
-const root = new URL('./dist/', import.meta.url);
+const root = new URL('./dist/',import.meta.url);
 const scope = 'https://estante.example/guia/';
-const address = path => new URL(path,scope).href;
-const listeners = new Map();
+const url = path => new URL(path,scope).href;
 const stores = new Map();
-const cacheNameV8 = 'estante26-offline-feira4';
-const cacheStorage = {
+let beforePut = async () => {};
+const caches = {
   keys: async () => [...stores.keys()],
   delete: async name => stores.delete(name),
+  match: async (address,{cacheName}) => stores.get(cacheName)?.get(address)?.clone(),
   async open(name) {
     if (!stores.has(name)) stores.set(name,new Map());
     const files = stores.get(name);
     return {
-      put: async (url,response) => files.set(url,response),
-      match: async url => files.get(url)?.clone(),
+      keys: async () => [...files.keys()].map(url=>({url})),
+      async put(address,response) {
+        await beforePut(address);
+        files.set(address,response.clone());
+      }
     };
-  },
+  }
 };
-const previous = await cacheStorage.open(cacheNameV8);
-await previous.put(address('./'),new Response('previous offline index'));
-await previous.put(address('./app.js?v=feira4'),new Response('previous offline script'));
 
-let online = false;
-let failedPath;
+const listeners = new Map();
+const lost = TypeError('offline');
+let connected = false;
+let reply = () => undefined;
+const downloads = [];
 async function fetchLocal(request) {
-  if (!online) throw new Error('offline');
-  const path = new URL(request.url ?? request).pathname.split('/').at(-1) || 'index.html';
-  if (path === failedPath) return new Response('Unavailable',{status:503});
-  return new Response(await readFile(new URL(path,root)));
+  const address = request.url ?? request;
+  downloads.push(address);
+  if (!connected) throw lost;
+  const override = reply(address);
+  if (override) return override;
+  const file = new URL(address).pathname.split('/').at(-1) || 'index.html';
+  return new Response(await readFile(new URL(file,root)));
 }
-runInNewContext(await readFile(new URL('feira-sw.js',root),'utf8'), {
-  self: { registration: {scope}, addEventListener: (name,fn) => listeners.set(name,fn) },
-  caches: cacheStorage, fetch: fetchLocal, URL, Response, Date,
+const workerSource = await readFile(new URL('feira-sw.js',root),'utf8');
+const modelSource = await readFile(new URL('offline-model.js',root),'utf8');
+const realm = createContext({
+  self:{registration:{scope},addEventListener:(name,fn)=>listeners.set(name,fn)},
+  importScripts(path) {
+    assert.ok(OfflineGuide.inventory(scope).some(entry=>entry.url===url(path)));
+    runInContext(modelSource,realm);
+  },
+  caches,fetch:fetchLocal,URL,Response,Headers,Date
 });
+runInContext(workerSource,realm);
 
-function serve(path,mode='cors') {
+function serve(path,mode='cors',method='GET') {
   let response;
-  listeners.get('fetch')({
-    request:{url:address(path),method:'GET',mode},
-    respondWith: p => {response=p;},
-  });
+  listeners.get('fetch')({request:{url:url(path),method,mode},respondWith:p=>{response=p;}});
   return response;
 }
 async function prepare() {
-  let done, message;
+  let done, ack;
   listeners.get('message')({
-    data: {kind:'PREPARE'}, ports:[{postMessage:data=>{message=data;}}],
-    waitUntil:p=>{done=p;},
+    data:{kind:'PREPARE'},ports:[{postMessage:data=>{ack=data;}}],
+    waitUntil:p=>{done=p;}
   });
   await done;
-  return message;
+  return ack;
 }
+async function seed(name,files) {
+  const cache = await caches.open(name);
+  for (const [path,body] of files) await cache.put(url(path),new Response(body));
+}
+const home = './';
+const legacy = 'estante26-offline-feira4';
+const v9 = 'estante26-offline-v9-100';
+const olderV9 = 'estante26-offline-v9-99';
+const incomplete = 'estante26-offline-v10-900';
+const otherScope = 'estante26-offline-v9-300';
+const index = () => serve('./index.html','navigate');
+const unavailable = new Response('Service unavailable',{status:503});
 
-assert.equal(await (await serve('./','navigate')).text(),'previous offline index');
-assert.equal(await (await serve('./app.js?v=feira4'))?.text(),'previous offline script','existing offline copy works before refresh');
-online=true;
-failedPath='catalog.json';
+assert.equal(await OfflineGuide.status(caches,scope),undefined);
+assert.equal(downloads.length,0,'checking availability never initiates a download');
+await assert.rejects(index(),error=>error===lost);
+connected=true;reply=()=>unavailable;
+assert.equal(await index(),unavailable,'a miss returns the original HTTP response');
+connected=false;
+await seed(legacy,[[home,'index v8'],['./app.js?v=feira4','script v8'],['./feira.json?v=4','{"generation":8}']]);
+assert.equal(await OfflineGuide.status(caches,scope),undefined,'v8 could write its index before a failed asset write');
+await assert.rejects(index(),error=>error===lost);
+await seed(legacy,['style.css?v=feira4','fair-model.js?v=1','fair-ui.js?v=4','catalog.json','capa-gibi.svg',
+  'pocket-model.js?v=1','pocket-ui.js?v=1','edition-model.js?v=2'].map(path=>[path,'legacy asset']));
+assert.equal(await (await index()).text(),'index v8');
+assert.equal(await (await serve('./app.js?v=feira4')).text(),'script v8');
+assert.equal((await serve('./feira.json?v=4')).headers.get(OfflineGuide.cacheHeader),'8');
+await seed(v9,[[home,'index v9'],['./catalog.json','{"generation":9}']]);
+await seed(olderV9,[[home,'older v9']]);
+await seed(incomplete,[['./catalog.json','unfinished']]);
+await seed(otherScope,[['https://estante.example/another/','another guide']]);
+assert.equal(await (await index()).text(),'index v9','sort generations and dates numerically; skip incomplete and unrelated copies');
+assert.equal((await serve('./catalog.json')).headers.get(OfflineGuide.cacheHeader),'9');
+await assert.rejects(serve('./app.js?v=absent'),error=>error===lost,'keep the asset query');
+assert.deepEqual(await OfflineGuide.status(caches,scope),{current:false,savedAt:100});
+
+connected=true;
+const fairURL = url(OfflineGuide.dataPaths.fair);
+const wasSaved = async () => {
+  const copy = await OfflineGuide.status(caches,scope);
+  assert.deepEqual(copy,{current:false,savedAt:100});
+};
+for (const bad of [()=>unavailable,()=>new Response('{"events":[]}'),()=>({ok:true,redirected:true})]) {
+  reply=address=>address===fairURL?bad():undefined;
+  assert.equal((await prepare()).ok,false);
+  await wasSaved();
+}
+reply=address=>address===url(home)?new Response('<html><p id="fair-stops">old release</p></html>'):undefined;
+assert.equal((await prepare()).ok,false,'a previous release of the index must not publish a mixed copy');
+reply=()=>undefined;
+beforePut=async address=>{if(address===fairURL)throw Error('quota exceeded');};
 assert.equal((await prepare()).ok,false);
-assert.ok(stores.has(cacheNameV8),'failed update preserves previous copy');
-failedPath=undefined;
-assert.equal((await prepare()).ok,true);
-failedPath='index.html';
-const degraded=await serve('./','navigate');
-assert.equal(degraded.status,200,'a prepared guide remains readable when the server returns HTTP 503');
-failedPath=undefined;
+await wasSaved();
+assert.deepEqual(new Set(await caches.keys()),new Set([legacy,v9,olderV9,incomplete,otherScope]),'discard staging after a write failure');
 
-online=false;
-const index=await (await serve('./index.html','navigate')).text();
-const assets=[...index.matchAll(/(?:src|href)="([^"#]+\.(?:js|css|svg)(?:\?[^"]*)?)"/g)].map(m=>m[1]);
-assert.ok(assets.length>=8);
-for (const path of assets) {
-  const res=await serve(path);
-  assert.ok(res?.ok,'offline asset: '+path);
-  assert.ok((await res.text()).length>0,path);
+// Stop immediately before publication and check the previous copy during the update.
+const writing = Promise.withResolvers(), unblock = Promise.withResolvers();
+beforePut=async address=>{
+  if(address===url(home)){writing.resolve();await unblock.promise;}
+};
+downloads.length=0;
+const first=prepare(), second=prepare();
+await writing.promise;
+await wasSaved();
+assert.equal(downloads.length,new Set(downloads).size,'simultaneous requests share the download');
+reply=()=>unavailable;
+assert.equal(await (await index()).text(),'index v9');
+unblock.resolve();
+const [one,two]=await Promise.all([first,second]);
+assert.equal(one.ok,true);assert.equal(one.generation,OfflineGuide.generation);
+assert.equal(one.savedAt,two.savedAt);
+assert.deepEqual(await OfflineGuide.status(caches,scope),{current:true,savedAt:one.savedAt});
+assert.ok(!stores.has(v9)&&!stores.has(legacy),'previous complete copies retire after publication');
+assert.ok(stores.has(otherScope),'another guide on the same origin retains its copy');
+
+for (const state of ['unavailable','disconnected']) {
+  connected=state==='unavailable';reply=()=>unavailable;
+  const body=await (await index()).text();
+  assert.match(body,/id="fair-stops"/);
+  const assets=Array.from(body.matchAll(/<(?:script|link|img)\b[^>]*?\s(?:src|href)="([^"]+)"/g),match=>match[1])
+    .filter(path=>new URL(path,scope).origin===new URL(scope).origin);
+  assert.ok(assets.some(path=>path.includes('app.js')));
+  for (const path of assets) {
+    const response=await serve(path);
+    assert.ok(response?.ok,'distributed HTML asset '+path);
+    assert.ok((await response.text()).length>0,path);
+  }
+  for (const [kind,path] of Object.entries(OfflineGuide.dataPaths)) {
+    const response=await serve(path);
+    assert.ok(OfflineGuide.fromCache(response));
+    assert.equal(response.headers.get(OfflineGuide.cacheHeader),String(OfflineGuide.generation));
+    assert.ok(OfflineGuide.validData(kind,await response.json()));
+  }
 }
-const scriptUrl=assets.find(s=>s.startsWith('app.js'));
-const script=await (await serve(scriptUrl)).text();
-const jsonUrls=[...script.matchAll(/readJSON\(["']([^"']+\.json(?:\?[^"']*)?)["']\)/g)].map(m=>m[1]);
-assert.equal(jsonUrls.length,2,'both catalogue data files are checked');
-for (const path of jsonUrls) assert.ok(await (await serve(path)).json());
-assert.equal(serve('https://example.net/programacao'),undefined,'external links use normal network');
-console.log('GUIA OFFLINE: atualização parcial, cópia anterior e navegação com todos os arquivos e dados da edição atual.');
+connected=true;
+for (const status of [500,502,503,504]) {
+  reply=()=>new Response('Unavailable',{status});
+  assert.equal((await index()).status,200);
+}
+for (const status of [302,404,501]) {
+  const original=new Response('Origin',{status});reply=()=>original;
+  assert.equal(await index(),original);
+}
+const followed={ok:false,status:503,redirected:true};
+reply=()=>followed;assert.equal(await index(),followed);
+reply=()=>unavailable;
+assert.equal(await serve('./catalog.json?v=absent'),unavailable);
+assert.equal(serve('https://external.example/guia/catalog.json'),undefined);
+assert.equal(serve('https://estante.example/outside/catalog.json'),undefined);
+assert.equal(serve('./other.js'),undefined);
+assert.equal(serve(OfflineGuide.dataPaths.catalog,'cors','POST'),undefined);
+const restored=new Response('fresh');reply=()=>restored;
+assert.equal(await serve(OfflineGuide.dataPaths.catalog),restored);
+assert.equal(OfflineGuide.fromCache(restored),false);
+console.log('Guia offline: publicação atômica, gerações antigas, atualização concorrente, escopo, dados e recuperação após falhas.');
