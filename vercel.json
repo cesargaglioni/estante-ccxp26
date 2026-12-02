@@ -29,7 +29,7 @@
       ]
     },
     {
-      "source": "/(.*)\\.(html|json)",
+      "source": "/(.*)\\.(html|json|webmanifest)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "source": "/((?!feira-sw\\.js$).*)\\.(js|css|svg)",
+      "source": "/((?!feira-sw\\.js$).*)\\.(js|css|svg|png)",
       "headers": [
         {
           "key": "Cache-Control",
