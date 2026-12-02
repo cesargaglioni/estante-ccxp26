@@ -235,4 +235,14 @@ const late=new Response('late but current');stalled.resolve(late);
 assert.equal(await noCopy,late);
 await Promise.all(background);
 
+// O ícone na tela inicial abre o guia sem rede: manifesto, ícones e a página de partida estão na cópia.
+const manifest = JSON.parse(await readFile(new URL('manifest.webmanifest',root),'utf8'));
+const copied = new Set(OfflineGuide.inventory(scope).map(entry=>entry.url));
+assert.ok(copied.has(url('./manifest.webmanifest')));
+for (const icon of manifest.icons) assert.ok(copied.has(url(icon.src)),'ícone '+icon.src+' na cópia offline');
+assert.ok(manifest.icons.some(icon=>icon.sizes==='192x192')&&manifest.icons.some(icon=>icon.sizes==='512x512'));
+assert.equal(new URL(manifest.start_url,scope).href.split('#')[0],url(home),'start_url abre a página guardada');
+assert.equal(new URL(manifest.scope,scope).href,scope,'o escopo não muda a origem dos favoritos');
+assert.equal(manifest.display,'standalone');
+
 console.log('Guia offline: rede travada, publicação atômica, gerações antigas, atualização concorrente, escopo, dados e recuperação após falhas.');

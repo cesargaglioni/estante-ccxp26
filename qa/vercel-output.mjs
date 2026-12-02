@@ -27,8 +27,8 @@ function respond(url) {
 
 const index = await readFile(new URL('static/index.html',out),'utf8');
 const assets = [...index.matchAll(/(?:href|src)="([^"#:]+)"/g)].map(match=>match[1]);
-const urls = ['/','/index.html','/feira-sw.js','/catalog.json','/feira.json','/changelog.html',...assets.map(asset=>'/'+asset)];
-const fresh = /^\/$|\.(html|json)$|^\/feira-sw\.js$/;
+const urls = ['/','/index.html','/feira-sw.js','/catalog.json','/feira.json','/changelog.html','/manifest.webmanifest','/icon-512.png',...assets.map(asset=>'/'+asset)];
+const fresh = /^\/$|\.(html|json|webmanifest)$|^\/feira-sw\.js$/;
 for (const url of urls) {
   const {status,headers} = respond(url);
   assert.equal(status,200,`${url} responde 200 sem redirect`);
@@ -36,5 +36,5 @@ for (const url of urls) {
   const path = new URL(url,'https://estante.example').pathname;
   assert.equal(headers['Cache-Control'],fresh.test(path)?'no-cache':'public, max-age=86400',url);
 }
-for (const url of ['/?v=15','/#paradas','/feira-sw.js?v=15']) assert.equal(respond(url).status,200,url);
+for (const url of ['/?v=16','/#paradas','/feira-sw.js?v=16']) assert.equal(respond(url).status,200,url);
 console.log(`Saída da Vercel: ${urls.length} endereços com status e cache esperados.`);

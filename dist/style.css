@@ -428,3 +428,77 @@ footer{font-weight:650}
 /* Polish final: no celular, a barra inferior já leva ao Modo Feira; abas do catálogo em grade 2×2 em vez de uma aba sozinha na segunda linha. */
 @media(max-width:620px){.fair-mode .fair-entry{display:none}}
 @media(max-width:440px){.tabs{display:grid;grid-template-columns:1fr 1fr;gap:.25rem .6rem}.tabs button{text-align:left;margin:0}}
+
+/* P0 da feira (#11–#15): selo offline, instalação, cabeçalho compacto, busca no topo e ficha da mesa sobre o mapa. */
+.screen-label{display:none}
+.agenda-note .note-short{display:none}
+.offline-badge .badge-time{font-weight:650}
+.install-hint{position:fixed;z-index:40;right:1rem;bottom:1rem;width:min(26rem,calc(100% - 2rem));padding:.85rem 1rem;border:2px solid var(--ink);background:var(--surface);box-shadow:4px 4px 0 var(--ink)}
+.install-hint p{margin:0 0 .6rem}
+.install-hint .stop-actions{margin:0}
+.install-hint button{min-height:44px;padding:.4rem .8rem;border:2px solid var(--ink);background:var(--surface);color:var(--ink);font-weight:800}
+.install-hint .install-now{background:var(--green);color:var(--surface)}
+.map-frame{position:relative}
+.map-row{position:absolute;top:.4rem;left:.4rem;transition:top .12s;z-index:2;padding:.15rem .5rem;border:2px solid var(--ink);background:var(--lime);color:var(--ink);font-weight:900;font-size:.875rem;pointer-events:none}
+.map-fav-name{fill:var(--ink);font-size:11px;font-weight:800;paint-order:stroke;stroke:#fff7df;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.sheet-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 .75rem}
+.sheet-head h4{margin:0;font-size:1.25rem}
+.sheet-who{grid-column:1/-1;margin:.15rem 0 .5rem;font-weight:750}
+#map-info .sheet-grip,#map-info .sheet-close{display:none}
+.sheet-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.map-person ul{margin:.3rem 0;padding-left:1.1rem}
+.event-hit .event-time{margin:.1rem 0}
+.search-hit .visit-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.4rem}
+@media(max-width:620px){
+ /* #15: uma barra de 48 px com logotipo, nome da tela e selo offline. */
+ .fair-mode .top{min-height:48px;gap:.6rem;justify-content:flex-start}
+ .fair-mode .wordmark{flex:none;font-size:1.1rem}
+ .fair-mode .screen-label{display:block;flex:1;min-width:0;font-weight:850;font-size:.875rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .fair-mode .offline-badge{flex:none;margin-left:auto}
+ .offline-badge .badge-time,.fair-mode .offline-badge .badge-ready{display:none}
+ .fair-mode .fair{padding-top:.5rem}
+ .fair-mode .fair-head{display:block;height:0;overflow:hidden}
+ .fair-mode .fair-head>div{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .fair-mode .fair-head>a{display:none}
+ .fair-mode .fair-area{margin-top:0}
+ .fair-mode #fair-agenda .fair-title h3,.fair-mode #fair-map .fair-title h3,.fair-mode #fair-stops .fair-title h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .fair-mode #fair-map .fair-title{justify-content:flex-start}
+ .fair-mode #fair-agenda{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.6rem;align-items:center}
+ .fair-mode #fair-agenda>.fair-title{grid-column:2;grid-row:1}
+ .fair-mode #fair-agenda>p.subtle{grid-column:1;grid-row:1;margin:0;line-height:1.35}
+ .fair-mode #fair-agenda>#agenda-items{grid-column:1/-1;min-width:0}
+ .fair-mode #fair-agenda .hour-group:first-child{margin-top:.6rem}
+ .fair-mode .agenda-note .note-long{display:none}
+ .fair-mode .agenda-note .note-short{display:inline}
+ .fair-mode .hour-head{padding:.2rem 0}
+ .install-hint{left:.75rem;right:.75rem;width:auto;bottom:calc(72px + env(safe-area-inset-bottom))}
+ /* #13: com texto no campo, só ficam o campo, o filtro compacto e os resultados. */
+ .fair-search.searching #offline-promo,.fair-search.searching .section-title,.fair-search.searching #quick-chips,.fair-search.searching #recent-searches,.fair-search.searching #tabs,.fair-search.searching #credit-help{display:none!important}
+ .fair-search.searching .catalog{padding-top:.25rem}
+ .fair-search.searching #catalog-search{font-size:0;scroll-margin-top:.5rem}
+ .fair-search.searching #catalog-search input{font-size:1rem;margin-top:0}
+ .fair-search.searching .search-hit>p.subtle{margin:.1rem 0}
+ .fair-search.searching .search-hit .visit-row{margin-top:.3rem}
+ .fair-search.searching #filter-panel{display:inline-block;margin:0 .6rem 0 0;vertical-align:middle}
+ .fair-search.searching #filter-panel:not([open]) summary{min-height:40px;display:flex;align-items:center;padding:.2rem .7rem;border:2px solid var(--ink);background:var(--surface)}
+ .fair-search.searching #filter-panel[open]{display:block;margin:0 0 .5rem}
+ .fair-search.searching .meta{display:inline-flex;padding:.25rem 0;vertical-align:middle}
+ .fair-search.searching .search-group>h3{margin:.6rem 0 .4rem;font-size:1.05rem}
+ .fair-search.searching .search-hit{padding:.65rem .8rem}
+ .fair-search.searching .search-hit h3{margin:0 0 .1rem}
+ .fair-search.searching .search-hit .sources{margin:0}
+ /* #14: a ficha da mesa abre por cima do mapa, acima da barra inferior. */
+ #map-scroll{max-height:46vh}
+ #map-info.map-sheet:not(.idle){position:fixed;left:0;right:0;bottom:calc(63px + env(safe-area-inset-bottom));z-index:25;max-height:min(40vh,24rem);overflow:auto;overscroll-behavior:contain;padding:.35rem 1rem 1rem;background:var(--surface);border-top:3px solid var(--ink);box-shadow:0 -8px 18px rgba(33,24,48,.22)}
+ #map-info.map-sheet:not(.idle) .sheet-head{position:sticky;top:-.35rem;z-index:1;margin:0 -1rem;padding:.35rem 1rem 0;background:var(--surface);touch-action:none}
+ #map-info.map-sheet:not(.idle) .sheet-grip{display:block;grid-column:1/-1;justify-self:center;width:44px;height:5px;margin:.1rem 0 .45rem;border-radius:3px;background:var(--line)}
+ #map-info.map-sheet:not(.idle) .sheet-close{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .75rem;border:2px solid var(--ink);background:var(--surface);color:var(--ink);font-weight:800;box-shadow:none}
+ #map-info:focus{outline:none}
+ #map-info.idle{padding-top:.5rem}
+ #map-info .map-person{margin-top:.75rem}
+}
+@media(prefers-reduced-motion:no-preference) and (max-width:620px){
+ #map-info.map-sheet:not(.idle):not([hidden]){animation:sheet-up .22s cubic-bezier(.22,1,.36,1)}
+}
+@media(max-width:360px){.fair-mode #fair-agenda{display:block}.fair-mode #fair-agenda>p.subtle{margin:0 0 .4rem}}
+@keyframes sheet-up{from{transform:translateY(30%);opacity:.4}to{transform:none;opacity:1}}
