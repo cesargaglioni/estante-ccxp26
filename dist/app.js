@@ -92,7 +92,7 @@ for(const id of filterIds)$(id).addEventListener(id==="query"?"input":"change",(
 $("more").addEventListener("click",()=>{limit+=24;render()});
 $("download").addEventListener("click",()=>{if(data)csv()});
 const readJSON=async path=>{const r=await fetch(path);if(!r.ok)throw new Error("Falha ao carregar");return r.json()};
-Promise.all([readJSON("./catalog.json"),readJSON("./feira.json?v=1").catch(()=>null)]).then(([json,fair])=>{
+Promise.all([readJSON("./catalog.json"),readJSON("./feira.json?v=2").catch(()=>null)]).then(([json,fair])=>{
  data=json;FairUI.init(fair);
  for(const p of data.people)for(const w of p.works){
   Object.assign(w,{author:p.name,country:p.country,table:p.table,search:norm([p.name,p.country,p.table,w.title,w.publisher,w.note,...FairUI.locations(w).map(l=>l.place),...FairUI.appointments(w).map(e=>e.place),...genresOf(w)].join(" "))});all.push(w);

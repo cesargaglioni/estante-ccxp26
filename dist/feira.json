@@ -245,7 +245,8 @@
       "work": "Sessão anunciada até 13h",
       "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual. O primeiro bloco começa antes da abertura geral.",
-      "source": "https://ccxp.com.br/experiencias/"
+      "source": "https://ccxp.com.br/experiencias/",
+      "end": "13:00"
     },
     {
       "id": "chi-03-1",
@@ -256,7 +257,8 @@
       "work": "Sessão anunciada até 15h",
       "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/"
+      "source": "https://ccxp.com.br/experiencias/",
+      "end": "15:00"
     },
     {
       "id": "chi-03-2",
@@ -267,7 +269,8 @@
       "work": "Sessão anunciada até 17h",
       "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/"
+      "source": "https://ccxp.com.br/experiencias/",
+      "end": "17:00"
     },
     {
       "id": "chi-03-3",
@@ -278,7 +281,8 @@
       "work": "Sessão anunciada até 19h",
       "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/"
+      "source": "https://ccxp.com.br/experiencias/",
+      "end": "19:00"
     },
     {
       "id": "chi-04-0",
@@ -289,7 +293,8 @@
       "work": "Sessão anunciada até 13h",
       "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual. O primeiro bloco começa antes da abertura geral.",
-      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara"
+      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara",
+      "end": "13:00"
     },
     {
       "id": "chi-04-1",
@@ -300,7 +305,8 @@
       "work": "Sessão anunciada até 15h",
       "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara"
+      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara",
+      "end": "15:00"
     },
     {
       "id": "chi-04-2",
@@ -311,7 +317,8 @@
       "work": "Sessão anunciada até 17h",
       "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara"
+      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara",
+      "end": "17:00"
     },
     {
       "id": "chi-04-3",
@@ -322,7 +329,8 @@
       "work": "Sessão anunciada até 19h",
       "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara"
+      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara",
+      "end": "19:00"
     },
     {
       "id": "chi-05-0",
@@ -333,7 +341,8 @@
       "work": "Sessão anunciada até 12h",
       "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual. O primeiro bloco começa antes da abertura geral.",
-      "source": "https://ccxp.com.br/experiencias/"
+      "source": "https://ccxp.com.br/experiencias/",
+      "end": "12:00"
     },
     {
       "id": "chi-05-1",
@@ -344,7 +353,8 @@
       "work": "Sessão anunciada até 14h",
       "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/"
+      "source": "https://ccxp.com.br/experiencias/",
+      "end": "14:00"
     },
     {
       "id": "chi-05-2",
@@ -355,7 +365,8 @@
       "work": "Sessão anunciada até 16h",
       "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/"
+      "source": "https://ccxp.com.br/experiencias/",
+      "end": "16:00"
     },
     {
       "id": "chi-05-3",
@@ -366,7 +377,8 @@
       "work": "Sessão anunciada até 18h",
       "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/"
+      "source": "https://ccxp.com.br/experiencias/",
+      "end": "18:00"
     },
     {
       "id": "chi-05-4",
@@ -377,7 +389,8 @@
       "work": "Sessão anunciada até 20h",
       "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/"
+      "source": "https://ccxp.com.br/experiencias/",
+      "end": "20:00"
     },
     {
       "id": "chi-06-0",
@@ -388,7 +401,8 @@
       "work": "Sessão anunciada até 12h",
       "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual. O primeiro bloco começa antes da abertura geral.",
-      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara"
+      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara",
+      "end": "12:00"
     },
     {
       "id": "chi-06-1",
@@ -399,7 +413,8 @@
       "work": "Sessão anunciada até 14h",
       "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara"
+      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara",
+      "end": "14:00"
     },
     {
       "id": "chi-06-2",
@@ -410,7 +425,8 @@
       "work": "Sessão anunciada até 16h",
       "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara"
+      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara",
+      "end": "16:00"
     },
     {
       "id": "chi-06-3",
@@ -421,7 +437,8 @@
       "work": "Sessão anunciada até 18h",
       "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara"
+      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara",
+      "end": "18:00"
     },
     {
       "id": "chi-06-4",
@@ -432,7 +449,8 @@
       "work": "Sessão anunciada até 20h",
       "place": "Chiaroscuro Studios · Artists’ Valley · nº 54 na planta geral",
       "access": "Fila por ordem de chegada. Não garante autógrafo individual.",
-      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara"
+      "source": "https://ccxp.com.br/experiencias/?p=1&s=Seara",
+      "end": "20:00"
     }
   ],
   "locations": {
@@ -759,5 +777,298 @@
       }
     ]
   },
-  "pavilion": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf"
+  "pavilion": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf",
+  "discovery": {
+    "entries": [
+      {
+        "artist": "Brian Michael Bendis",
+        "title": "Ultimate Homem-Aranha: Poder e Responsabilidade",
+        "edition": "Panini · edição brasileira",
+        "why": "Reconta a origem de Peter e abre a fase de Bendis e Mark Bagley. Não exige leitura anterior.",
+        "source": "https://panini.com.br/ultimate-homem-aranha",
+        "table": "F01-02"
+      },
+      {
+        "artist": "Inio Asano",
+        "title": "Decadência",
+        "edition": "JBC · edição brasileira",
+        "why": "Um volume único para conhecer o lado mais cotidiano e desconfortável de Asano antes de encarar uma série longa.",
+        "source": "https://editorajbc.com.br/2023/10/23/novidade-jbc-decadencia/"
+      },
+      {
+        "artist": "Liniers",
+        "title": "Macanudo 1",
+        "edition": "Zarabatana · edição brasileira",
+        "why": "Primeiro volume de tiras. Dá para entrar pelo humor e pelos personagens sem seguir uma trama contínua.",
+        "source": "https://www.zarabatana.com.br/macanudo1",
+        "table": "J19-20"
+      },
+      {
+        "artist": "Danilo Beyruth",
+        "title": "Astronauta Integral vol. 1",
+        "edition": "Panini / Graphic MSP · edição brasileira",
+        "why": "Reúne Magnetar, Singularidade e Assimetria. É onde começa a saga antes do segundo integral.",
+        "source": "https://mundosinfinitos.com.br/geek/produto/MSP-Astronauta-Integral-Vol-1-128774.aspx",
+        "table": "K11-12"
+      },
+      {
+        "artist": "Rafael Grampá",
+        "title": "Batman: A Gárgula de Gotham 01 (de 4)",
+        "edition": "Panini · edição brasileira",
+        "why": "Primeiro fascículo do arco escrito e desenhado por Grampá. A integral é alternativa, não pré-requisito.",
+        "source": "https://panini.com.br/batman-a-gargula-de-gotham-01-de-4"
+      },
+      {
+        "artist": "Marcatti",
+        "title": "Fráuzio: Ares da Primavera",
+        "edition": "Devir · edição brasileira histórica",
+        "why": "Uma aventura longa do anti-herói de Marcatti para conhecer seu humor underground.",
+        "source": "https://www.catarse.com.br/username_162768/about",
+        "table": "G03-04"
+      },
+      {
+        "artist": "Carol Ito",
+        "title": "HQ-Repórter",
+        "edition": "Independente · edição brasileira anunciada em campanha",
+        "why": "Nove reportagens reunidas para conhecer seu trabalho de campo em quadrinhos.",
+        "source": "https://catarse.com.br/reportagemcarolito",
+        "table": "K34"
+      },
+      {
+        "artist": "Gabriel Picolo",
+        "title": "Jovens Titãs: Ravena",
+        "edition": "Panini · edição brasileira",
+        "why": "Primeiro romance gráfico da série em dupla com Kami Garcia. Pode ser lido sem os gibis dos Titãs.",
+        "source": "https://www.comix.com.br/jovens-tit-s-ravena.html",
+        "table": "I01-02"
+      },
+      {
+        "artist": "Helô D’Angelo",
+        "title": "Nos olhos de quem vê",
+        "edition": "HarperCollins · edição brasileira",
+        "why": "HQ autobiográfica que usa humor para falar de autoimagem e padrões de beleza.",
+        "source": "https://harpercollins.com.br/products/nos-olhos-de-quem-ve-helo-dangelo",
+        "table": "E21-22"
+      },
+      {
+        "artist": "Jefferson Costa",
+        "title": "Jeremias: Pele",
+        "edition": "Panini / Graphic MSP · edição brasileira",
+        "why": "Abre a trilogia e funciona por si: Jeremias deixa de ser coadjuvante e encara o racismo.",
+        "source": "https://panini.com.br/jeremias-pele-graphic-msp-capa-dura-amshc001r5",
+        "table": "E09-10"
+      },
+      {
+        "artist": "John Romita Jr.",
+        "title": "Demolidor: O Homem Sem Medo",
+        "edition": "Panini · edição brasileira",
+        "why": "A origem do herói num arco fechado de Frank Miller e Romita Jr.",
+        "source": "https://panini.com.br/demolidor-o-homem-sem-medo",
+        "table": "L01-02"
+      },
+      {
+        "artist": "Mark Waid",
+        "title": "Reino do Amanhã",
+        "edition": "Panini · edição brasileira, DC de Bolso",
+        "why": "Minissérie fechada escrita por Waid e pintada por Alex Ross. Não precisa acompanhar as mensais.",
+        "source": "https://panini.com.br/reino-do-amanha-dc-de-bolso",
+        "table": "J01-02"
+      },
+      {
+        "artist": "Jock",
+        "title": "Gone: Nada é mais distante que um lar",
+        "edition": "Poptopia · edição brasileira",
+        "why": "Ficção científica com roteiro e arte de Jock, boa para conhecer o autor além dos trabalhos em franquias.",
+        "source": "https://editora.poptopia.com.br/gone-nada-e-mais-distante-que-um-lar",
+        "table": "C01-02"
+      },
+      {
+        "artist": "Lhaiza Morena",
+        "title": "E Então Me Descobri",
+        "edition": "Independente · edição brasileira anunciada em campanha",
+        "why": "Primeira HQ autoral, sobre identidade negra na infância, em 28 páginas.",
+        "source": "https://www.catarse.com.br/eentaomedescobri",
+        "table": "E03"
+      },
+      {
+        "artist": "Monge Han",
+        "title": "Através de Três Olhos",
+        "edition": "Taverna do Rei · edição brasileira em pré-venda no recorte",
+        "why": "A coletânea de tiras e histórias curtas dá uma amostra de dez anos de trabalho e pode ser lida fora de ordem.",
+        "source": "https://editora.tavernadorei.com.br/product/pre-venda-atraves-de-tres-olhos/",
+        "table": "M18"
+      },
+      {
+        "artist": "Todd McFarlane",
+        "title": "Spawn: Origens vol. 1",
+        "edition": "Panini · edição brasileira",
+        "why": "Reúne o começo da série de 1992 em vez de apenas o primeiro número comemorativo.",
+        "source": "https://panini.com.br/spawn-origens-vol-01-hbrsp001r2"
+      },
+      {
+        "artist": "Ram V",
+        "title": "As Muitas Mortes de Laila Starr",
+        "edition": "Devir · edição brasileira",
+        "why": "Fantasia de leitura independente ambientada em Mumbai, com arte de Filipe Andrade.",
+        "source": "https://lojaeditora.devir.com.br/quadrinhos/DEV111619E2",
+        "table": "H04-05"
+      },
+      {
+        "artist": "Gustavo Duarte",
+        "title": "Monstros!",
+        "edition": "Quadrinhos na Cia · edição brasileira",
+        "why": "Uma HQ muda em que monstros atacam Santos, boa amostra do humor visual de Duarte.",
+        "source": "https://www.companhiadasletras.com.br/livro/9788535921724/monstros",
+        "table": "J17-18"
+      },
+      {
+        "artist": "Andrei Bressan",
+        "title": "Birthright vol. 1",
+        "edition": "Comix Zone · edição brasileira",
+        "why": "Início da série de fantasia escrita por Joshua Williamson e desenhada por Bressan.",
+        "source": "https://comixzone.com.br/produto/birthright/",
+        "table": "K09-10"
+      },
+      {
+        "artist": "Paolo Mottura",
+        "title": "Moby Dick",
+        "edition": "Panini · edição brasileira",
+        "why": "Adaptação em história fechada, boa para conhecer a arte de Mottura fora das séries mensais.",
+        "source": "https://ppgletras.furg.br/images/DOCUMENTOS/LIVRO.pdf#page=169",
+        "table": "J39-40",
+        "extraSource": "https://elite-creator.com/en/artists/paolo-mottura/"
+      }
+    ],
+    "routes": [
+      {
+        "title": "Terror independente",
+        "intro": "De um pesadelo onírico ao folclore de Pernambuco.",
+        "stops": [
+          {
+            "table": "A25",
+            "name": "Dyo",
+            "why": "Todo Sonho é uma Quimera, terror onírico.",
+            "source": "https://www.bnews.com.br/noticias/bnews-pop/ccxp-26-tera-12-quadrinistas-e-ilustradores-baianos-na-artists-valley-conheca.html"
+          },
+          {
+            "table": "B37",
+            "name": "Erica Linhares",
+            "why": "Heterocromia mistura bruxaria e segredos numa ilha.",
+            "source": "https://new.ccxp.com.br/lineup-av/275578922/erica-linhares/"
+          },
+          {
+            "table": "D25",
+            "name": "jack azulita",
+            "why": "Madrugada dos Monstros leva vampiros a Goiás.",
+            "source": "https://quadrinhos.art/hq/madrugada-dos-monstros/"
+          },
+          {
+            "table": "E28",
+            "name": "Roberta Cirne",
+            "why": "Sombras do Recife faz terror a partir do folclore pernambucano.",
+            "source": "https://ccxp.com.br/lineup-av/275579192/sombras-do-recife-por-roberta-cirne/"
+          }
+        ]
+      },
+      {
+        "title": "Jornalismo e vida real em HQ",
+        "intro": "Três formas de transformar material real em quadrinhos: reportagem, entrevista e memória.",
+        "stops": [
+          {
+            "table": "E21-22",
+            "name": "Helô D’Angelo",
+            "why": "Nos olhos de quem vê é autobiografia sobre autoimagem.",
+            "source": "https://harpercollins.com.br/products/nos-olhos-de-quem-ve-helo-dangelo"
+          },
+          {
+            "table": "K15",
+            "name": "Luana Cristini",
+            "why": "Desvios Transtornantes constrói uma HQ dobrável a partir de entrevistas.",
+            "source": "https://quadrinhos.art/hq/desvios-transtornantes-ribeirao-preto-sao-paulo/"
+          },
+          {
+            "table": "K34",
+            "name": "Carol Ito",
+            "why": "HQ-Repórter reúne trabalhos publicados na imprensa.",
+            "source": "https://catarse.com.br/reportagemcarolito"
+          }
+        ]
+      },
+      {
+        "title": "Lançamentos brasileiros",
+        "intro": "Uma estreia autoral e dois lançamentos, do cotidiano ao tokusatsu.",
+        "stops": [
+          {
+            "table": "E03",
+            "name": "Lhaiza Morena",
+            "why": "E Então Me Descobri é a primeira HQ autoral de Lhaiza.",
+            "source": "https://www.catarse.com.br/eentaomedescobri"
+          },
+          {
+            "table": "E05",
+            "name": "Jéssica Góes",
+            "why": "Koé, Zé! usa humor para falar de uma carioca em Belo Horizonte.",
+            "source": "https://quadrinhos.art/hq/koe-ze/"
+          },
+          {
+            "table": "M05",
+            "name": "Akíla Gabriel e Felipe Pan",
+            "why": "Metal Hero é ficção científica brasileira inspirada em tokusatsu.",
+            "source": "https://foradoplastico.com.br/taverna-do-rei-anuncia-metal-hero-hq-nacional-de-felipe-pan-e-akila-gabriel-inspirada-nos-tokusatsus/"
+          }
+        ]
+      }
+    ],
+    "commissions": [
+      {
+        "artist": "Marcelo Matere",
+        "service": "Encomendas de desenho pela lista antecipada",
+        "access": "O artista anunciou retirada presencial de 3 a 6/12. Atendimento pela Camargo Comic Art. Ponto exato e data-limite não divulgados.",
+        "table": "",
+        "source": "https://marcelomatere.com/pages/appearances"
+      },
+      {
+        "artist": "Andrei Bressan",
+        "service": "Encomendas de desenho",
+        "access": "Lista presencial anunciada para abrir no primeiro dia, após a abertura ao público geral. Ordem de chegada, sujeita a vagas.",
+        "table": "K09-10",
+        "source": "https://echoesofnarratives.substack.com/p/os-ultimos-2-meses-de-2026"
+      },
+      {
+        "artist": "Márcio Menyz",
+        "service": "Encomendas de cor",
+        "access": "Recebe por ordem de chegada após a abertura geral. Capacidade limitada.",
+        "table": "L07-08",
+        "source": "https://echoesofnarratives.substack.com/p/os-ultimos-2-meses-de-2026"
+      },
+      {
+        "artist": "Frank Martin",
+        "service": "Cor para head sketches, capas em branco e peças A5",
+        "access": "Atendimento presencial por ordem de chegada após a abertura geral. Não confundir o preço de assinatura com encomenda de cor.",
+        "table": "C05-06",
+        "source": "https://echoesofnarratives.substack.com/p/os-ultimos-2-meses-de-2026"
+      },
+      {
+        "artist": "Paolo Mottura",
+        "service": "Encomendas anunciadas pela agência",
+        "access": "Retirada no evento de 3 a 6/12 ou envio. Modalidades marcadas como indisponíveis na consulta; exemplo útil só para quem já encomendou.",
+        "table": "J39-40",
+        "source": "https://elite-creator.com/en/artists/paolo-mottura/",
+        "price": "€100 a €2.000 publicados pela agência; sem vagas indicadas."
+      },
+      {
+        "artist": "Daniel HDR",
+        "service": "Encomendas de desenho",
+        "access": "A lista antecipada encerrou por lotação. O artista orientou novos pedidos presencialmente na mesa; disponibilidade no dia não confirmada.",
+        "table": "K01-02",
+        "source": "https://bsky.app/profile/danielhdr.bsky.social/post/3n2ywejrhkc2l"
+      },
+      {
+        "artist": "Ren Spiller",
+        "service": "Encomendas de cor e remarques coloridos",
+        "access": "Serviço anunciado pela agência. Mesa e condições de retirada não localizadas.",
+        "source": "https://echoesofnarratives.substack.com/p/os-ultimos-2-meses-de-2026"
+      }
+    ]
+  }
 }

@@ -13,7 +13,7 @@ const FairUI=(()=>{
   try{localStorage.setItem(key,JSON.stringify(saved))}catch{badStorage()}
   updateSaveButtons();
   if(screen==="paradas")stops();
-  if(screen==="mapa")drawMap();
+  if(["mapa","rota"].includes(screen))drawMap();
  }
  function saveBtn(item){
   const b=text("button",undefined,"save-stop");b.type="button";b.dataset.saveId=item.id;
@@ -39,10 +39,10 @@ const FairUI=(()=>{
    place:loc.map(x=>x.place).join(" / "), price:w.price||loc.find(x=>x.price)?.price||"",priceKind:w.price?Fair.priceKind(w.price):"",source:loc[0]?.source||w.url};
  }
  const itemPerson=p=>({id:Fair.personId(p),type:"Artista",title:p.name,table:p.table||"",place:p.location||"",source:p.url});
- const itemEvent=e=>({id:Fair.eventId(e),type:e.kind,title:e.who,who:e.work,date:e.date,time:e.time,place:e.place,source:e.source,access:e.access});
+ const itemEvent=e=>({id:Fair.eventId(e),type:e.kind,title:e.who,who:e.work,date:e.date,time:e.time,end:e.end,place:e.place,source:e.source,access:e.access});
  function brief(w){
   const box=text("div",undefined,"visit-brief");const loc=locations(w), times=appointments(w);
-  const row=text("div",undefined,"visit-row");add(row,saveBtn(itemWork(w)));add(box,row);
+  const row=text("div",undefined,"visit-row");add(row,saveBtn(itemWork(w)),PocketUI.shareButton("obra",Fair.workId(w)));add(box,row);
   if(loc.length){
    for(const p of loc){
     const line=text("p",undefined,"visit-location");
@@ -62,7 +62,7 @@ const FairUI=(()=>{
   return box;
  }
  function fairPerson(p){
-  const div=text("div",undefined,"visit-row");add(div,p.table?tableBtn(p.table):null,saveBtn(itemPerson(p)));return div;
+  const div=text("div",undefined,"visit-row");add(div,p.table?tableBtn(p.table):null,saveBtn(itemPerson(p)),PocketUI.shareButton("artista",Fair.personId(p)));return div;
  }
  const note=s=>$("fair-notice").textContent=s;
  function catalogLink(q,searchTab="work"){
@@ -83,7 +83,7 @@ const FairUI=(()=>{
    const card=text("article",undefined,"event-card");
    add(card,text("p",Fair.when(e)+" · "+e.kind,"event-time"),text("h4",e.who),
     text("p",e.place,"event-place"),e.work?text("p",e.work):null,text("p",e.access,"subtle"),
-    saveBtn(itemEvent(e)),link("Fonte da sessão",e.source));
+    saveBtn(itemEvent(e)),PocketUI.shareButton("evento",e.id),link("Fonte da sessão",e.source));
    add(box,card);
   }
  }
@@ -104,17 +104,19 @@ const FairUI=(()=>{
    svg.append(shape("rect",{x,y,width:w,height:h,class:"map-land"}),shape("text",{x:x+w/2,y:y+h/2+6,class:"map-land-label"},name));
   }
   for(const [y,row] of [[232,"1234"],[272,"5678"]])Array.from(row).forEach((n,i)=>{const x=1081+i*19;svg.append(shape("rect",{x:x-8.5,y:y-10,width:17,height:20,fill:"#e1d4ea",stroke:"#877493"}),shape("text",{x,y:y+4,"text-anchor":"middle","font-size":10,fill:"#5a4c62"},n));});
+  PocketUI.routeOverlay(svg,shape,false);
   for(const [k,[x,y]] of Object.entries(Fair.pos)){
    const decorated=selects.includes(k), favored=fav.has(k), dim=showFav&&!favored&&!decorated;
    const g=shape("a",{href:"#mapa="+k,"aria-label":"Mesa "+k,tabindex:decorated||favored?0:-1,class:"table-point"+(decorated?" selected":"")+(favored?" favorite":"")+(dim?" dim":"")});
    g.append(shape("rect",{x:x-8.5,y:y-10,width:17,height:20,rx:1}),shape("text",{x,y:y+4},k.slice(1)),shape("title",{},"Mesa "+k));
    svg.append(g);
   }
+  PocketUI.routeOverlay(svg,shape,true);
   svg.style.width=(zoom*1750)+"px";
   const p=$("map-info");p.replaceChildren();
   $("map-message").textContent=showFav?(fav.size?fav.size+(fav.size===1?" mesa salva em destaque.":" mesas salvas em destaque."):"Nenhuma mesa salva. Salve uma obra ou autor para destacar."):"";
   if(!selects.length){add(p,text("p","Selecione uma mesa para ver quem está lá e quais obras estão no catálogo.","subtle"));return;}
-  add(p,text("h4","Mesa "+mapTable));
+  add(p,text("h4","Mesa "+mapTable),PocketUI.routeAddBtn(mapTable),PocketUI.shareButton("mapa",mapTable));
   const candidates=(data?.people??[]).filter(a=>Fair.tables(a.table).some(t=>selects.includes(t)));
   const exact=Object.entries(deck.locations??{}).filter(([,v])=>v.some(x=>Fair.tables(x.table).some(t=>selects.includes(t))));
   if(exact.length){
@@ -144,14 +146,16 @@ const FairUI=(()=>{
   }
  }
  function describeStop(item){
-  const c=text("article",undefined,"stop-card");add(c,text("div",item.type,"event-time"),text("h4",item.title));
+  const c=text("article",undefined,"stop-card"+(item.type==="Obra"&&PocketUI.bought(item.id)?" purchased":""));add(c,text("div",item.type,"event-time"),text("h4",item.title));
   if(item.date)add(c,text("p",Fair.when(item),"event-place"));
   if(item.place)add(c,text("p",item.place,"event-place"));
   if(item.table){const row=text("div",undefined,"visit-row");add(row,...(item.tables??[item.table]).map(tableBtn));add(c,row,item.tableProof?text("p",item.tableProof,"subtle"):null);}
   if(item.who&&item.type!=="Artista")add(c,text("p",item.who,"subtle"));
   if(item.price)add(c,text("p",[item.price,item.priceKind].filter(Boolean).join(" · "),"subtle"));
   if(item.access)add(c,text("p",item.access,"subtle"));
-  add(c,saveBtn(item),link("Fonte",item.source));return c;
+  add(c,saveBtn(item),link("Fonte",item.source));
+  if(item.type==="Obra")add(c,PocketUI.stopPurchase(item,stops));
+  return c;
  }
  function groupStops(){
   const pinned=list();const timed=pinned.filter(x=>x.date).sort(Fair.ordered);
@@ -162,6 +166,7 @@ const FairUI=(()=>{
  function stops(){
   const box=$("stops-items");box.replaceChildren();
   $("export-stops").disabled=!list().length;
+  add(box,PocketUI.total(),PocketUI.alerts(list()));
   if(!list().length){add(box,text("p","Nenhuma parada ainda. Use “Salvar” nas fichas, no mapa ou na agenda.","empty"),navLink("Buscar obras e artistas","#busca-feira"));return}
   for(const [zone,items] of groupStops()){
    const sec=text("section",undefined,"stop-group");add(sec,text("h4",zone,"stop-group-title"),...items.map(describeStop));add(box,sec)
@@ -175,16 +180,17 @@ const FairUI=(()=>{
   const raw=location.hash.slice(1);screen=raw.startsWith("mapa=")?"mapa":raw;
   if(!raw&&matchMedia("(max-width: 620px)").matches)screen="busca-feira";
   if(initial&&screen==="busca-feira"&&tab==="launch")setTab("work");
-  const mode=screen==="busca-feira"||screen==="feira"||["hoje","autografos","agenda","mapa","paradas"].includes(screen)||screen.startsWith("evento=");
+  const mode=screen==="busca-feira"||screen==="feira"||["hoje","autografos","agenda","mapa","rota","descobrir","paradas"].includes(screen)||/^(evento|obra|artista)=/.test(screen);
   $("feira").hidden=!mode;document.body.classList.toggle("fair-mode",mode);
   const showCatalog=!mode||screen==="busca-feira"||screen==="feira";
   document.querySelector(".catalog").hidden=!showCatalog;
-  $("fair-agenda").hidden=!(["hoje","autografos","agenda"].includes(screen)||screen.startsWith("evento="));$("fair-map").hidden=screen!=="mapa";$("fair-stops").hidden=screen!=="paradas";
+  $("fair-agenda").hidden=!(["hoje","autografos","agenda"].includes(screen)||screen.startsWith("evento="));$("fair-map").hidden=!["mapa","rota"].includes(screen);$("fair-stops").hidden=screen!=="paradas";
   document.querySelectorAll(".fair-nav a").forEach(a=>a.hash==="#"+screen?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   if(screen==="hoje"&&Array.from($("agenda-day").options).some(o=>o.value===Fair.spDay()))$("agenda-day").value=Fair.spDay();
   else if(["agenda","autografos"].includes(screen))$("agenda-day").value="";
   if(!$("fair-agenda").hidden)agenda();
-  if(screen==="mapa"){
+  PocketUI.setPage(screen,deck);
+  if(["mapa","rota"].includes(screen)){
    if(raw.startsWith("mapa=")){try{locate(decodeURIComponent(raw.slice(5)));}catch{drawMap();}}
    else drawMap();
   }
@@ -214,7 +220,7 @@ const FairUI=(()=>{
  }
  function init(json){deck=json??{};ready=Boolean(json);if(!ready)note("Agenda e locais de venda não carregaram. O catálogo continua disponível.");route(true);}
  function update(){
-  updateSaveButtons();if(screen==="mapa")drawMap();if(screen==="paradas")stops();
+  updateSaveButtons();if(["mapa","rota"].includes(screen))drawMap();if(screen==="paradas")stops();PocketUI.setPage(screen,deck);
  }
  const b=$("offline-save");b.addEventListener("click",enableOffline);
  $("export-stops").addEventListener("click",exportStops);
@@ -225,8 +231,9 @@ const FairUI=(()=>{
  window.addEventListener("hashchange",()=>route());
  document.querySelector(".fair-nav").addEventListener("click",e=>{const a=e.target.closest("a");if(!a||a.hash!==location.hash)return;e.preventDefault();route();});
  route(true);
- if("caches" in window)caches.has("estante26-offline-feira1").then(v=>{
-  if(v)caches.match(new URL("./",location.href).href,{cacheName:"estante26-offline-feira1"}).then(c=>{if(c){offlineOK=true;redrawOffline();}}).catch(()=>{});
+ if("caches" in window)caches.has("estante26-offline-feira2").then(v=>{
+  if(v)caches.match(new URL("./",location.href).href,{cacheName:"estante26-offline-feira2"}).then(c=>{if(c){offlineOK=true;redrawOffline();}}).catch(()=>{});
  }).catch(()=>{});
- return {init,update,brief,fairPerson,locations,appointments};
+ function locateTable(code){locate(code);$("map-scroll").scrollIntoView({block:"nearest"});}
+ return {init,update,brief,fairPerson,locations,appointments,redrawMap:drawMap,locateTable,savedTables:()=>list().flatMap(v=>(v.tables??[v.table]).flatMap(Fair.tables))};
 })();

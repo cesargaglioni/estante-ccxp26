@@ -41,7 +41,7 @@ async function prepare(){
  await done;return ack;
 }
 assert.equal(await prepare(),true);
-assert.equal([...entries.values()][0].size,8);
+assert.equal([...entries.values()][0].size,10);
 redirected=true;assert.equal(await prepare(),false);redirected=false;
 disconnected=true;
 async function simulateFetch(url,mode='cors'){

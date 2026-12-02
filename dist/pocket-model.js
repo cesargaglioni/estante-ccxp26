@@ -1,0 +1,77 @@
+"use strict";
+const Pocket = (() => {
+ const F=typeof module!=="undefined"?require("./fair-model.js"):Fair;
+ const entrance="entrada", startPoint=[2105,437], central=[47,254,450,550,762,965,1070,1143,1252,1460,1656,1755,1968,2170];
+ const xy=k=>k===entrance?startPoint:F.pos[k];
+ function anchor(k){
+  const [x,y]=xy(k);
+  if(k===entrance)return [x,389];
+  if(k[0]==="C")return [x<500?451:550,250];
+  if(k[0]==="L")return [x<1705?1656:1755,250];
+  return [x,y<179?115:y<267?250:y<325?250:389];
+ }
+ function leg(a,b){
+  if(a===b)return {points:[xy(a)],length:0};
+  const from=xy(a),to=xy(b),aa=anchor(a),bb=anchor(b);
+  const xs=aa[1]===bb[1]?null:[...central].sort((x,y)=>Math.abs(x-aa[0])+Math.abs(x-bb[0])-Math.abs(y-aa[0])-Math.abs(y-bb[0]))[0];
+  const mid=xs==null?[]:[[xs,aa[1]],[xs,bb[1]]];
+  const points=[from,aa,...mid,bb,to];
+  return {points,length:points.slice(1).reduce((s,[x,y],i)=>s+Math.abs(x-points[i][0])+Math.abs(y-points[i][1]),0)};
+ }
+ function plan(start,selection){
+  if(!xy(start))start=entrance;
+  const stops=[...new Set(selection)].filter(k=>k!==start&&F.pos[k]);
+  const n=stops.length, costs=stops.map(a=>stops.map(b=>leg(a,b).length)), first=stops.map(a=>leg(start,a).length);
+  const measure=order=>order.reduce((s,j,i)=>s+(i?costs[order[i-1]][j]:first[j]),0);
+  let order=[];
+  if(n&&n<=12){
+   const full=(1<<n)-1, prev=new Int16Array((full+1)*n).fill(-1), score=new Float64Array((full+1)*n).fill(Infinity);
+   for(let j=0;j<n;j++)score[(1<<j)*n+j]=first[j];
+   for(let mask=1;mask<=full;mask++)for(let i=0;i<n;i++)if((mask&(1<<i))&&Number.isFinite(score[mask*n+i]))for(let j=0;j<n;j++)if(!(mask&(1<<j))){
+    const idx=(mask|(1<<j))*n+j, value=score[mask*n+i]+costs[i][j];
+    if(value<score[idx]){score[idx]=value;prev[idx]=i;}
+   }
+   let end=0;for(let j=1;j<n;j++)if(score[full*n+j]<score[full*n+end])end=j;
+   for(let mask=full;end>=0;){order.push(end);const p=prev[mask*n+end];mask^=1<<end;end=p;}
+   order.reverse();
+  }else if(n){
+   const left=new Set(stops.map((_,i)=>i));
+   while(left.size){
+    const last=order.at(-1), dist=last===undefined?first:costs[last];
+    const next=[...left].reduce((a,b)=>dist[a]<=dist[b]?a:b);
+    order.push(next);left.delete(next);
+   }
+   for(let pass=0;pass<4;pass++){
+    let changed=false;
+    for(let i=0;i<n-1;i++)for(let j=i+1;j<n;j++){
+     const a=order[i],b=order[j], preceding=i?costs[order[i-1]]:first,next=order[j+1];
+     const gain=preceding[a]-preceding[b]+(next===undefined?0:costs[b][next]-costs[a][next]);
+     if(gain>1e-6){order.splice(i,j-i+1,...order.slice(i,j+1).reverse());changed=true;}
+    }
+    if(!changed)break;
+   }
+  }
+  const original=stops.map((_,i)=>i);if(measure(order)>measure(original))order=original;
+  return {start,stops:order.map(i=>stops[i]),length:measure(order),baseline:measure(original),exact:n<=12};
+ }
+ const minutes=(t)=>/^\d\d:\d\d$/.test(t??"")?Number(t.slice(0,2))*60+Number(t.slice(3)):null;
+ function conflicts(events){
+  const timed=events.filter(e=>e.date&&minutes(e.time)!==null);
+  const out=[];
+  for(let i=0;i<timed.length;i++)for(let j=i+1;j<timed.length;j++){
+   const a=timed[i],b=timed[j];if(a.date!==b.date)continue;
+   const x=minutes(a.time),y=minutes(b.time),ex=minutes(a.end),ey=minutes(b.end);
+   if(x===y||(x<y&&ex!==null&&y<ex)||(y<x&&ey!==null&&x<ey))out.push([a,b]);
+  }
+  return out;
+ }
+ function cents(value){
+  const raw=String(value??"").trim();if(raw==="")return null;
+  const fmt=raw.includes(",")?raw.replace(/\./g,"").replace(",","."):raw;
+  if(!/^\d{1,7}(?:\.\d{1,2})?$/.test(fmt))return undefined;
+  return Math.round(Number(fmt)*100);
+ }
+ const url=(base,kind,id)=>{const u=new URL(base);u.search="";u.hash=kind+"="+encodeURIComponent(id);return u.href;};
+ return {entrance,xy,leg,plan,conflicts,cents,url};
+})();
+if(typeof module!=="undefined")module.exports=Pocket;

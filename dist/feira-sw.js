@@ -1,6 +1,6 @@
 "use strict";
-const prefix="estante26-offline-", version=prefix+"feira1";
-const paths=["./","./style.css?v=feira1","./app.js?v=feira1","./fair-model.js?v=1","./fair-ui.js?v=1","./feira.json?v=1","./catalog.json","./capa-gibi.svg"];
+const prefix="estante26-offline-", version=prefix+"feira2";
+const paths=["./","./style.css?v=feira2","./app.js?v=feira2","./fair-model.js?v=1","./fair-ui.js?v=2","./feira.json?v=2","./catalog.json","./capa-gibi.svg","./pocket-model.js?v=1","./pocket-ui.js?v=1"];
 const scope=self.registration.scope;
 const urls=paths.map(p=>new URL(p,scope).href), home=urls[0];
 self.addEventListener("install",e=>e.waitUntil(self.skipWaiting()));

@@ -6,3 +6,6 @@ Gêneros: `genres` é um array de categorias editoriais por crédito; vazio ou a
 
 ## Modo Feira
 Acesse a busca pelo fragmento `#busca-feira`, a agenda por `#agenda`, uma mesa por `#mapa=N08` e a lista pessoal por `#paradas`. Os favoritos residem apenas no navegador. O cache offline é opt-in e guarda somente os recursos estáticos do próprio site; o roteiro em texto oferece uma segunda opção. Fontes, locais de obra e regras de sessões estão em `dist/feira.json`; não inferir venda pelo número da mesa do artista. Coordenadas do esquema seguem a planta oficial (p. 10); números da planta geral são outra referência.
+
+## Rota pelos corredores
+`#rota` combina a seleção de mesas com a partida (entrada ou uma mesa) e mostra a sequência no mesmo mapa. O planejamento usa uma malha esquemática de corredores baseada na planta, com minimização exata para até 12 paradas e uma aproximação para listas maiores. Não calcula distâncias em metros, acessibilidade física, multidões ou horário real. Preferências, rota, valores pagos e favoritos ficam no navegador. Alertas na lista pessoal se baseiam em horários publicados e instruções de acesso da sessão; eventos sem horário não geram conflitos inventados.

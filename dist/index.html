@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Guia de quadrinhos da CCXP26: bibliografias, lançamentos, mesas e fontes."><title>Estante CCXP26 • Guia de quadrinhos</title><link rel="stylesheet" href="style.css?v=feira1"><script defer src="fair-model.js?v=1"></script><script defer src="app.js?v=feira1"></script><script defer src="fair-ui.js?v=1"></script>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Guia de quadrinhos da CCXP26: bibliografias, lançamentos, mesas e fontes."><title>Estante CCXP26 • Guia de quadrinhos</title><link rel="stylesheet" href="style.css?v=feira2"><script defer src="fair-model.js?v=1"></script><script defer src="app.js?v=feira2"></script><script defer src="pocket-model.js?v=1"></script><script defer src="pocket-ui.js?v=1"></script><script defer src="fair-ui.js?v=2"></script>
 <body><a class="skip" href="#catalogo">Ir para o catálogo</a><header class="bar"><div class="wrap top"><a class="wordmark" href="./">ESTANTE <b>26</b></a><span class="top-note">SÃO PAULO · 3–6 DEZ 2026</span><a href="#busca-feira" class="fair-entry">Modo Feira</a><a href="#criterios" class="methods">Critérios</a></div></header>
 <main id="conteudo"><section class="hero"><div class="wrap hero-grid">
 <div><p class="eyebrow">Guia de quadrinhos · CCXP26</p><h1>Da mesa à <em>estante.</em></h1><p class="intro">O que os artistas da CCXP26 publicaram recentemente, o que já saiu no Brasil e o que chega à feira.</p><div class="hero-index" aria-label="Resumo do catálogo"><span><b id="hero-total">…</b> perfis</span><span><b id="hero-works">…</b> créditos de obras</span><span><b id="hero-launch">…</b> lançamentos</span></div></div>
@@ -7,12 +7,25 @@
 </div></section><section class="wrap fair" id="feira" hidden aria-label="Modo Feira">
  <div class="fair-head"><div><p class="eyebrow">Guia de bolso</p><h2>Modo Feira</h2></div><a href="./#catalogo">Catálogo completo</a></div>
  <nav class="fair-nav" aria-label="Atalhos no pavilhão">
-  <a href="#busca-feira">Buscar</a><a href="#hoje">Hoje</a><a href="#agenda">Agenda</a><a href="#autografos">Autógrafos</a><a href="#mapa">Mapa</a><a href="#paradas">Minhas paradas <span id="save-count"></span></a>
+  <a href="#busca-feira">Buscar</a><a href="#hoje">Hoje</a><a href="#agenda">Agenda</a><a href="#autografos">Autógrafos</a><a href="#mapa">Mapa</a><a href="#rota">Montar rota</a><a href="#descobrir">Descobrir</a><a href="#paradas">Minhas paradas <span id="save-count"></span></a>
  </nav>
  <p class="subtle" id="fair-notice"></p>
+ <section class="fair-area" id="fair-discover" hidden><div class="fair-title"><h3>Descubra o que ler</h3></div><div id="discovery-items"></div></section>
+ <section class="fair-area" id="fair-share" hidden><div id="share-item"></div></section>
+
  <section class="fair-area" id="fair-agenda" hidden><div class="fair-title"><h3 id="agenda-title">Agenda</h3><label>Dia <select id="agenda-day"><option value="">Todos os dias</option><option value="2026-12-02">Qua · 02/12</option><option value="2026-12-03">Qui · 03/12</option><option value="2026-12-04">Sex · 04/12</option><option value="2026-12-05">Sáb · 05/12</option><option value="2026-12-06">Dom · 06/12</option></select></label></div><p class="subtle">Seleção de eventos de quadrinhos em horário de São Paulo. Pode mudar; confira a fonte antes de entrar na fila.</p><div class="event-list" id="agenda-items"></div></section>
  <section class="fair-area" id="fair-map" hidden><div class="fair-title"><h3>Mapa do Artists’ Valley</h3><label class="check"><input type="checkbox" id="only-saved"> Só minhas mesas</label></div>
   <p class="subtle">Esquema baseado na planta oficial. Deslize para o lado ou busque uma mesa. Não cobre os estandes fora do Artists’ Valley.</p>
+  <details class="route-box" id="route-box"><summary>Montar uma rota pelas mesas</summary>
+  <p class="subtle">Escolha o ponto de partida e as mesas. A sequência reduz deslocamentos no esquema; não considera filas, bloqueios ou acessos no dia.</p>
+  <div class="route-controls"><label>Partida <input id="route-start" list="map-table-codes" value="Entrada" maxlength="12"></label><datalist id="map-table-codes"></datalist>
+  <form id="route-add"><label>Adicionar mesa <input id="route-table" placeholder="Ex.: N08" list="map-table-codes" maxlength="8"></label><button>Adicionar</button></form>
+  <button type="button" id="route-import">Usar minhas mesas salvas</button></div>
+  <div id="route-selection" class="route-selection" aria-label="Mesas escolhidas"></div>
+  <p class="subtle" role="status" id="route-notice"></p>
+  <div class="stop-actions"><button id="route-optimize" type="button">Traçar rota</button><button id="route-clear" type="button">Limpar rota</button></div>
+  <div id="route-result"></div></details>
+
   <div class="map-controls"><form id="map-form"><label for="map-code">Código da mesa</label><input id="map-code" placeholder="Ex.: N08" maxlength="8" autocomplete="off"><button type="submit">Localizar</button></form><button type="button" id="zoom-out" aria-label="Reduzir zoom">−</button><button type="button" id="zoom-in" aria-label="Aumentar zoom">+</button></div>
   <p role="status" id="map-message" class="subtle"></p><div id="map-scroll" tabindex="0" aria-label="Planta rolável"><svg id="map-svg" viewBox="0 0 2200 470" aria-label="Mesas do Artists’ Valley"></svg></div>
   <div id="map-info" tabindex="-1"></div><p><a href="https://ccxp-production-files.s3.us-east-1.amazonaws.com/CCXP_26_AV_lista_de_artistas_e_mesas_ORDEM_NUMERICA_e3fcce2a49.pdf#page=10" target="_blank" rel="noopener noreferrer">Planta oficial do Artists’ Valley</a> · <a href="https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf" target="_blank" rel="noopener noreferrer">Mapa geral do pavilhão</a></p>
