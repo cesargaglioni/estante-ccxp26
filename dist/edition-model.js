@@ -10,6 +10,7 @@ const Editions=(()=>{
  for(const [canonical,...aliases] of [
   ["obra:rocky?|independente","obra:rocky? ta me ouvindo?|independente"],
   ["obra:death of silver surfer #5|marvel","obra:death of the silver surfer #5|marvel"],
+  ["obra:contos de ibejada|","obra:contos para ibejada|"],
   ["obra:onde dormem os gritos|independente","obra:onde dormem os gritos – parte 1|independente"],
   ["obra:braba – antologia brasileira de quadrinhos|mino","obra:braba: antologia brasileira de quadrinhos|mino"],
   ["obra:minski: role no shopping|","obra:minski - um role no shopping|"],
