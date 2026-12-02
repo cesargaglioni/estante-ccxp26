@@ -183,18 +183,47 @@ const FairUI=(()=>{
    return;
   }
   if(target!==null)add(box,navLink("Ver agenda de "+dayLabel(shown[0].date),"#agenda="+shown[0].date));
-  for(const e of shown){
+  const eventCard=e=>{
    const card=text("article",undefined,"event-card");
    if(e.accessSteps?.length){
     add(card,text("h4",e.who),e.work?text("p",e.work):null);
     showAccessSteps(card,e.accessSteps);
    }else{
-    add(card,text("p",dayLabel(e.date)+" · "+sessionTime(e)+" · "+e.kind,"event-time"),text("h4",e.who),e.work?text("p",e.work):null,text("p",e.place,"event-place"),text("p",e.access,"subtle"));
+    const stamp=(target!==null?dayLabel(e.date)+" · ":"")+sessionTime(e)+" · "+e.kind;
+    add(card,text("p",stamp,"event-time"),text("h4",e.who),e.work?text("p",e.work):null,text("p",e.place,"event-place"),text("p",e.access,"subtle"));
    }
    if(e.gateSource)add(card,link("Horários de entrada da CCXP",e.gateSource));
    add(card,saveBtn(itemEvent(e)),PocketUI.shareButton("evento",e.id),link("Fonte da sessão",e.source));
-   add(box,card);
+   return card;
+  };
+  if(target!==null){for(const e of shown)add(box,eventCard(e));return;}
+  const hourOf=e=>e.time?Number(e.time.slice(0,2)):null;
+  const groups=[];
+  for(const e of shown){
+   const h=hourOf(e),key=e.date+"|"+h;
+   let g=groups.at(-1);
+   if(!g||g.key!==key){g={key,date:e.date,hour:h,events:[]};groups.push(g);}
+   g.events.push(e);
   }
+  const nowHour=Fair.spHour();
+  const over=g=>screen==="hoje"&&g.hour!==null&&g.hour<nowHour&&day===today;
+  const done=groups.filter(over);
+  const section=g=>{
+   const wrap=text("section",undefined,"hour-group");
+   const label=g.hour===null?"Horário a confirmar":(day?"":dayLabel(g.date).split(",")[0].slice(0,3)+" "+Number(g.date.slice(8))+"/"+g.date.slice(5,7)+" · ")+g.hour+"h";
+   add(wrap,text("h4",label,"hour-head"));
+   const list=text("div",undefined,"event-list");
+   for(const e of g.events)add(list,eventCard(e));
+   add(wrap,list);
+   return wrap;
+  };
+  if(done.length){
+   const details=text("details",undefined,"hour-done");
+   add(details,text("summary","Já aconteceram hoje ("+done.reduce((n,g)=>n+g.events.length,0)+")"));
+   for(const g of done)add(details,section(g));
+   add(box,details);
+  }
+  for(const g of groups)if(!done.includes(g))add(box,section(g));
  }
  function navLink(label,href){const a=text("a",label);a.href=href;return a;}
  const SVG="http://www.w3.org/2000/svg";
@@ -342,7 +371,7 @@ const FairUI=(()=>{
   const raw=location.hash.slice(1);
   const schedule=/^(agenda|autografos)=(\d{4}-\d{2}-\d{2})$/.exec(raw);
   screen=schedule?schedule[1]:raw.startsWith("mapa=")?"mapa":raw;
-  if(!raw&&smallLayout.matches)screen="busca-feira";
+  if(!raw&&smallLayout.matches)screen="hoje";
   const mode=screen==="busca-feira"||screen==="feira"||["hoje","autografos","agenda","mapa","rota","descobrir","paradas"].includes(screen)||/^(evento|obra|artista)=/.test(screen);
   $("feira").hidden=!mode;document.body.classList.toggle("fair-mode",mode);
   const showCatalog=!mode||screen==="busca-feira"||screen==="feira";

@@ -256,7 +256,7 @@ function clearFacets(){
 $("clear").addEventListener("click",clearFacets);
 const smallLayout=matchMedia("(max-width: 620px)");
 function positionSearch(){
- const searchInFair=smallLayout.matches&&["","#busca-feira","#feira"].includes(location.hash);
+ const searchInFair=smallLayout.matches&&["#busca-feira","#feira"].includes(location.hash);
  document.body.classList.toggle("fair-search",searchInFair);
  const dest=$(searchInFair?"fair-search-slot":"catalog-search-slot");
  if($("catalog-search").parentNode!==dest)dest.append($("catalog-search"));

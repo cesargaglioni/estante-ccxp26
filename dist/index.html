@@ -17,9 +17,9 @@
  <div class="fair-head"><div><p class="eyebrow">Guia de bolso</p><h2>Modo Feira</h2></div><a href="./#catalogo">Catálogo completo</a></div>
  <div id="fair-search-slot"></div>
  <nav class="fair-nav" aria-label="Atalhos no pavilhão">
-  <a href="#hoje">Agenda de hoje</a><a href="#paradas">Minhas paradas <span id="save-count"></span></a>
+  <a href="#busca-feira">Buscar</a><a href="#hoje">Hoje</a><a href="#paradas">Minhas paradas <span id="save-count"></span></a>
   <button type="button" id="nav-toggle" aria-controls="extra-navigation" aria-expanded="false">Mais atalhos</button>
-  <div id="extra-navigation"><a href="#busca-feira">Buscar</a><a href="#agenda">Agenda completa</a><a href="#autografos">Autógrafos</a><a href="#mapa">Mapa</a><a href="#rota">Montar rota</a><a href="#descobrir">Descobrir</a><button type="button" id="open-visitor-info" aria-controls="visitor-details">Endereço e horários</button><a href="#criterios">Critérios do catálogo</a></div>
+  <div id="extra-navigation"><a href="#agenda">Agenda completa</a><a href="#autografos">Autógrafos</a><a href="#mapa">Mapa</a><a href="#rota">Montar rota</a><a href="#descobrir">Descobrir</a><button type="button" id="open-visitor-info" aria-controls="visitor-details">Endereço e horários</button><a href="#criterios">Critérios do catálogo</a></div>
  </nav>
  <p class="subtle" id="fair-notice"></p>
  <section class="fair-area" id="fair-discover" hidden><div class="fair-title"><h3>Descubra o que ler</h3></div><div id="discovery-items"></div></section>
@@ -50,7 +50,7 @@
  <input id="query" type="search" placeholder="Artista, @, obra, editora ou mesa" autocomplete="off"></label></div>
 <div class="tabs" id="tabs" aria-label="Visão do catálogo"><button data-tab="all" type="button" aria-pressed="true">Tudo</button><button data-tab="launch" type="button" aria-pressed="false">Lançamentos</button><button data-tab="work" type="button" aria-pressed="false">Obras</button><button data-tab="person" type="button" aria-pressed="false">Artistas e coletivos</button></div>
 <details id="filter-panel" open><summary id="filter-label">Filtrar</summary><div class="controls"><label>País do artista<select id="country"><option value="">Todos</option></select></label><label>Tipo de perfil<select id="profile-type"><option value="">Todos</option><option>Artista</option><option>Coletivo / marca</option></select></label><label>Origem da obra<select id="work-origin"><option value="">Todas</option><option value="br">HQ brasileira</option><option value="hib">Obra internacional com crédito BR</option><option value="int">Obra internacional</option></select></label><label>Status da edição<select id="status"><option value="">Todos</option><option value="publicada">Publicada</option><option value="anunciada">Anunciada / pré-venda</option><option value="prevista">Prevista</option><option value="incerta">Não verificada</option></select></label><label>Gênero<select id="genre"><option value="">Todos</option><option value="__unknown">Sem classificação</option></select></label><label>Tipo de edição<select id="edition-type"><option value="">Todos</option></select></label><button id="clear" type="button">Limpar filtros</button></div></details>
-<div class="meta"><p id="results" role="status" aria-live="polite">Carregando catálogo…</p><button type="button" id="download">Baixar catálogo CSV</button></div><p id="credit-help" class="subtle" hidden>Uma obra com coautores aparece uma vez por artista creditado.</p><div id="grid" class="cards"></div><button id="more" class="more" type="button" hidden>Mostrar mais</button></section>
+<div class="meta"><p id="results" role="status" aria-live="polite">Carregando catálogo…</p></div><p id="credit-help" class="subtle" hidden>Uma obra com coautores aparece uma vez por artista creditado.</p><div id="grid" class="cards"></div><button id="more" class="more" type="button" hidden>Mostrar mais</button></section>
 <aside class="wrap visitor-info" aria-label="Informações para a visita">
  <details id="visitor-details"><summary>Endereço e horários da CCXP26</summary>
  <p><strong>São Paulo Expo</strong> · Rodovia dos Imigrantes, km 1,5, São Paulo.</p>
@@ -62,4 +62,5 @@
 <footer class="wrap site-footer">
  <span>ESTANTE 26 · Guia de pesquisa, sem vínculo com a CCXP</span>
  <a href="./changelog.html">Histórico de versões</a>
+ <button type="button" id="download" class="footer-action">Baixar catálogo CSV</button>
 </footer></body></html>
