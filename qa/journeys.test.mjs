@@ -456,3 +456,10 @@ test('compras sob dois links antigos preservam seus valores individuais após du
   assert.deepEqual(app.savedStorage()[key],{[first]:0});
 });
 
+
+test('mapa só avisa falha depois que o carregamento termina sem as mesas',async t=>{
+  const app=await openGuide(t,{route:'#mapa',noAgenda:true});
+  assert.match(app.one('#map-message').textContent,/As mesas não carregaram/);
+  const ok=await openGuide(t,{route:'#mapa'});
+  assert.doesNotMatch(ok.one('#map-message').textContent,/não carregaram|Carregando/);
+});

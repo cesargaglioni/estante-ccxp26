@@ -1,7 +1,7 @@
 "use strict";
 const FairUI=(()=>{
  const key="estante26-roteiro-v1", badStorage=()=>{ $("fair-notice").textContent="Este navegador não guarda paradas entre visitas."; };
- let deck={}, mapTable="", zoom=matchMedia("(pointer:coarse)").matches?1.5:1, screen="", ready=false;
+ let initialized=false, deck={}, mapTable="", zoom=matchMedia("(pointer:coarse)").matches?1.5:1, screen="", ready=false;
  const saved=SavedStops.open({
   read:()=>JSON.parse(localStorage.getItem(key)||"{}")||{},
   write:items=>localStorage.setItem(key,JSON.stringify(items)),
@@ -238,7 +238,7 @@ const FairUI=(()=>{
  let mapError="";
  function drawMap(){
   const svg=$("map-svg");svg.replaceChildren();
-  if(!ready){$("map-message").textContent="As mesas não carregaram. Recarregue com internet ou abra a planta oficial em PDF, logo abaixo do mapa.";return;}
+  if(!ready){$("map-message").textContent=initialized?"As mesas não carregaram. Recarregue com internet ou abra a planta oficial em PDF, logo abaixo do mapa.":"Carregando as mesas…";return;}
   const fav=new Set(savedTables().flatMap(Fair.tables));
   const selects=Fair.tables(mapTable), showFav=$("only-saved").checked;
   for(const [t,x,y] of [["A",39,185],["B",39,332],["C",447,255],["D",551,185],["E",551,332],["F",965,185],["G",965,332],["H",1120,185],["I",1126,332],["J",1246,185],["K",1246,332],["L",1651,255],["M",1751,185],["N",1751,332]]){
@@ -456,7 +456,7 @@ const FairUI=(()=>{
   finally{btn.disabled=false;promoBtn.disabled=false;}
  }
  function init(json,availability){
-  deck=json??{};ready=Boolean(json);
+  deck=json??{};ready=Boolean(json);initialized=true;
   const complete=availability?.catalog==="current"&&availability?.fair==="current";
   if(!ready)note(availability?.catalog==="unavailable"
    ?"O catálogo, a agenda e os locais de venda não carregaram."
