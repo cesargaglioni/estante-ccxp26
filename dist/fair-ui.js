@@ -108,20 +108,22 @@ const FairUI=(()=>{
  const itemEvent=e=>({id:Fair.eventId(e),type:e.kind,title:e.who,who:e.work,date:e.date,time:e.time,end:e.end,place:e.place,source:e.source,access:e.access,accessKind:e.accessKind,accessSteps:e.accessSteps,fromTime:e.fromTime});
  function brief(w){
   const box=text("div",undefined,"visit-brief"),item=itemWork(w);
-  add(box,text("strong","Na feira"),visitPlace(item));
+  const visitActions=text("div",undefined,"visit-actions");
   if(item.priceRefs.length){
    for(const [label,source] of item.priceRefs){
     const price=text("p",label,"price");
     if(source)add(price,text("span"," · "),link("Ver preço na fonte",source));
-    add(box,price);
+    add(visitActions,price);
    }
-  }else add(box,text("p","Preço ainda não informado.","price-kind"));
+  }else add(visitActions,text("p","Preço ainda não informado.","price-kind"));
   for(const e of appointments(w)){
    const a=text("a",Fair.when(e)+" · "+e.kind+" · "+e.place);a.href="#evento="+e.id;
-   const row=text("p",undefined,"visit-time");add(row,a);add(box,row);
+   const row=text("p",undefined,"visit-time");add(row,a);add(visitActions,row);
   }
   const row=text("div",undefined,"visit-row");
-  add(row,saveBtn(w.credits?item:itemWork(editionIndex.find(item.id)??w)),PocketUI.shareButton("obra",item.id));add(box,row);
+  add(row,saveBtn(w.credits?item:itemWork(editionIndex.find(item.id)??w)),PocketUI.shareButton("obra",item.id));
+  add(visitActions,row);
+  add(box,text("strong","Na feira"),visitPlace(item),visitActions);
   return box;
  }
  function fairPerson(p){
