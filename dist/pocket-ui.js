@@ -78,10 +78,14 @@ const PocketUI=(()=>{
  function routeList(out,inStops){
   add(out,text("p","Partida: "+departure(),"event-place"));
   const ol=text("ol",undefined,"route-order");
+  let row=result.start===Pocket.entrance?"":result.start[0];
   for(const k of result.stops){
    const {label,artists}=destination(k),li=text("li"),been=visits.tableVisited(label);
+   // Instrução em texto: a rota também se entende sem ver o desenho.
+   const step=row===label[0]?"Na mesma fileira, siga até a mesa "+label+".":(row?"Volte ao corredor central e siga até a fileira "+label[0]+", mesa "+label+".":"Da entrada, siga pelo corredor central até a fileira "+label[0]+", mesa "+label+".");
+   row=label[0];
    if(been)li.className="visited";
-   add(li,inStops?mesa(label):elButton("Mesa "+label,()=>FairUI.locateTable(label)),been?text("span","✓ visitada","visit-mark"):null,artists.length?text("span",artists.join(" · "),"subtle"):null);add(ol,li);
+   add(li,inStops?mesa(label):elButton("Mesa "+label,()=>FairUI.locateTable(label)),been?text("span","✓ visitada","visit-mark"):null,artists.length?text("span",artists.join(" · "),"subtle"):null,text("span",step,"route-step"));add(ol,li);
   }
   add(out,ol,text("p",routeNote,"subtle"),elButton("Baixar rota em ordem de visita (.txt)",exportRoute));
  }
@@ -192,6 +196,16 @@ const PocketUI=(()=>{
   return outer;
  }
  function bought(id){return purchaseKeys(id).length>0;}
+ function spending(){
+  const costs=Object.values(purchases),known=costs.filter(Number.isInteger);
+  return {count:costs.length,cents:known.reduce((a,b)=>a+b,0),unknown:costs.length-known.length,label:BR.format(known.reduce((a,b)=>a+b,0)/100)};
+ }
+ // "Estou perto de…": a mesa vira a partida da rota, como se tivesse sido digitada.
+ function setStart(code){
+  if(!Fair.pos[code])return;
+  startField.value=code;startTouched=true;startField.removeAttribute("aria-invalid");
+  notice("Partida da rota: mesa "+code+".");
+ }
  function total(){
   const costs=Object.values(purchases), known=costs.filter(Number.isInteger);
   return costs.length?text("p",costs.length+" "+(costs.length===1?"compra marcada":"compras marcadas")+" · Gasto informado: "+BR.format(known.reduce((a,b)=>a+b,0)/100)+(costs.length>known.length?" · "+(costs.length-known.length)+" sem valor registrado":""),"spend-total"):null;
@@ -269,5 +283,5 @@ const PocketUI=(()=>{
  const options=document.createDocumentFragment();
  for(const code of Object.keys(Fair.pos)){const opt=text("option");opt.value=code;options.append(opt);}
  $("map-table-codes").append(options);
- return {useVisits,setPage,shareButton,routeAddBtn,routeOverlay,bought,total,stopPurchase,alerts,downloadText};
+ return {useVisits,setStart,spending,setPage,shareButton,routeAddBtn,routeOverlay,bought,total,stopPurchase,alerts,downloadText};
 })();

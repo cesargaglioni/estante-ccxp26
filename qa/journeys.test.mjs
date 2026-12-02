@@ -839,3 +839,88 @@ test('mudança de horário numa sessão salva aparece na abertura com rede e con
   const same=await openGuide(t,{route:'#hoje',now:'2026-12-05T09:00:00-03:00',storage});
   assert.equal(same.one('.changes-banner'),null,'sem mudança no JSON, sem aviso');
 });
+
+// P2 (#22–#25, #27)
+test('primeiro uso oferece três caminhos e some depois da primeira parada',async t=>{
+  const app=await openGuide(t,{route:'#hoje'});
+  const card=app.one('#first-use');
+  assert.equal(card.hidden,false);
+  assert.match(card.textContent,/conferidos e funcionando sem internet/);
+  card.querySelector('[data-path="lancamentos"]').click();
+  await app.nextHash();
+  assert.equal(app.window.location.hash,'#busca-feira');
+  assert.equal(app.one('[data-tab="launch"]').getAttribute('aria-pressed'),'true');
+  await app.go('#hoje');
+  app.one('#first-use [data-path="autografos"]').click();
+  await app.nextHash();
+  assert.equal(app.window.location.hash,'#autografos');
+  app.many('#agenda-items [data-save-id]')[0].click();
+  await app.go('#hoje');
+  assert.equal(app.one('#first-use').hidden,true,'depois da primeira parada não aparece mais');
+  const closed=await openGuide(t,{route:'#hoje'});
+  closed.one('#first-use-close').click();
+  const again=await openGuide(t,{route:'#hoje',storage:{'estante26-primeiro-uso':1}});
+  assert.equal(again.one('#first-use').hidden,true);
+});
+
+test('sugestões a partir das paradas explicam o motivo e não repetem quem já está salvo',async t=>{
+  const app=await openGuide(t,{route:'#busca-feira'});
+  for(const term of ['Felipe Pan','Adriano Ferrera','Clarice'])app.input('#query',term),app.one('#grid [data-save-id^="artista:"]').click();
+  await app.go('#paradas');
+  const cards=app.many('#stops-suggestions .suggestion');
+  assert.ok(cards.length>0&&cards.length<=5,String(cards.length));
+  const saved=new Set(app.many('#stops-items [data-save-id]').map(b=>b.dataset.saveId));
+  for(const card of cards){
+    assert.match(card.querySelector('.suggestion-reason').textContent,/^(Coautoria com|Mesma editora de|Mesmo gênero de)/);
+    assert.ok(!saved.has(card.querySelector('[data-save-id]').dataset.saveId));
+    assert.ok(card.querySelector('a[href^="#mapa="]'));
+  }
+  assert.match(app.one('#stops-suggestions').textContent,/Venda na feira não confirmada/);
+  assert.doesNotMatch(app.one('#stops-suggestions').textContent,/à venda|lançamento/i);
+  assert.match(app.one('#stops-suggestions').textContent,/Coautoria com Felipe Pan em Metal Hero|Coautoria com Akíla/);
+});
+
+test('ficha da mesa lista a fileira em ordem e Estou aqui vira a partida da rota',async t=>{
+  const app=await openGuide(t,{route:'#mapa=K13'});
+  const near=app.many('#map-info .neighbor-list li a').map(a=>a.textContent);
+  assert.deepEqual(near,['Mesa K10','Mesa K11','Mesa K12','Mesa K14','Mesa K15','Mesa K16']);
+  assert.match(app.one('#map-live').textContent,/Mesa K13 localizada: Adriano Di Benedetto/);
+  app.one('#map-info .route-here').click();
+  assert.equal(app.one('#route-start').value,'K13');
+  await app.go('#rota');
+  app.one('#route-table').value='N08';app.fire(app.one('#route-add'),'submit');
+  app.one('#route-optimize').click();
+  assert.match(app.one('#route-notice').textContent,/saindo da mesa K13/);
+  assert.match(app.one('#route-result .route-step').textContent,/corredor central e siga até a fileira N, mesa N08/);
+});
+
+test('o mapa vira lista navegável por fileiras e volta a ser mapa',async t=>{
+  const app=await openGuide(t,{route:'#mapa'});
+  const toggle=app.one('#map-list-toggle');
+  toggle.click();
+  assert.equal(toggle.getAttribute('aria-pressed'),'true');
+  assert.equal(app.one('#map-list').hidden,false);
+  assert.ok(app.one('#fair-map .map-frame').hidden);
+  const rows=app.many('#map-list h4').map(h=>h.textContent[8]);
+  assert.deepEqual(rows,[...rows].sort(),'fileiras em ordem');
+  assert.ok(app.many('#map-list a').some(a=>a.getAttribute('href')==='#mapa=K13'&&/Adriano Di Benedetto/.test(a.parentElement.textContent)));
+  await app.go('#mapa=K13');
+  assert.equal(app.one('#map-list a[aria-current="location"]').textContent,'Mesa K13');
+  toggle.click();
+  assert.equal(app.one('#map-list').hidden,true);
+  assert.equal(app.one('#fair-map .map-frame').hidden,false);
+});
+
+test('Minha CCXP26 aparece a partir de 6/12 com o gasto só se a pessoa quiser',async t=>{
+  const storage={'estante26-roteiro-v1':{'evento:grampa':grampaStop},'estante26-visitas-v1':{K13:Date.parse('2026-12-05T15:00:00-03:00'),N08:Date.parse('2026-12-05T16:00:00-03:00')},'estante26-compras-v1':{'obra:metal hero|taverna do rei':4790}};
+  const before=await openGuide(t,{route:'#paradas',now:'2026-12-05T18:00:00-03:00',storage});
+  assert.equal(before.one('.summary-card'),null);
+  const app=await openGuide(t,{route:'#paradas',now:'2026-12-06T19:00:00-03:00',storage,before:w=>{w.HTMLCanvasElement.prototype.getContext=()=>null;}});
+  const card=app.one('.summary-card');
+  assert.match(card.textContent,/2 mesas visitadas/);
+  assert.match(card.textContent,/1 sessão salva/);
+  assert.match(card.textContent,/1 obra comprada/);
+  assert.equal(app.one('#summary-spend').checked,false,'o gasto fica de fora por padrão');
+  card.querySelector('.summary-make').click();
+  assert.match(card.querySelector('.summary-out').textContent,/não gera a imagem/);
+});
