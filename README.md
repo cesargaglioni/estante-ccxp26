@@ -12,3 +12,6 @@ Acesse a busca pelo fragmento `#busca-feira`, a agenda por `#agenda`, uma mesa p
 
 ## Obra, edição e lançamento
 Os campos de `editions` em `dist/feira.json` separam a origem da obra, o tipo da edição, a situação da publicação e o que há de novo. Nunca inferimos origem pelo país do artista; um crédito brasileiro em publicação internacional não transforma a edição em HQ nacional. Pré-venda da edição e lançamento na feira são campos independentes. A ausência de evidência de uma edição não significa ineditismo.
+
+## Instagram
+`instagram` em `dist/feira.json` guarda o @ e a fonte pública por nome exato da ficha. O pareamento em lote exige correspondência do nome e da mesa no guia; contas de coletivos, editoras ou projetos não são tratadas como contas individuais. Em caso de dúvida, deixar o link em branco. A ausência de @ indica só que não houve confirmação.

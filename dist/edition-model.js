@@ -1,6 +1,6 @@
 "use strict";
 const Editions=(()=>{
- const types={integral:"Edição integral",coletanea:"Coletânea",reedicao:"Reedição",variante:"Capa variante",especial:"Edição especial",traducao:"Tradução / edição localizada",historia:"Novo título ou volume",adaptacao:"Adaptação"};
+ const types={integral:"Edição integral",coletanea:"Coletânea",reedicao:"Reedição",variante:"Capa variante",especial:"Edição especial",traducao:"Tradução / edição localizada",historia:"História ou volume original",adaptacao:"Adaptação"};
  const labels={publicada:"Edição publicada",anunciada:"Edição anunciada",prevista:"Edição prevista",incerta:"Edição não verificada"};
  const origins={br:"HQ brasileira",hib:"Créditos brasileiros · obra internacional",int:"Obra internacional"};
  const plain=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();

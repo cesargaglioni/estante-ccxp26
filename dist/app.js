@@ -6,9 +6,9 @@ const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLo
 const link=(t,url)=>{if(!/^https?:\/\//i.test(url??""))return null;const a=text("a",t);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a};
 const add=(el,...items)=>el.append(...items.filter(x=>x!=null));
 const badge=(v,type)=>text("span",v,"badge"+(type==="lancamento"?" launch":""));
-let data,tab="launch",limit=24,current=[],all=[];
+let data,instagram={},tab="launch",limit=24,current=[],all=[];
 const genresOf=w=>Array.isArray(w.genres)?w.genres:[];
-const filterIds=["query","country","status","genre","edition-type"];
+const filterIds=["query","country","status","genre","edition-type","work-origin"];
 function distinctReleases(works){
  const seen=new Map();
  for(const w of works){
@@ -23,8 +23,19 @@ function distinctReleases(works){
  }
  return Array.from(seen.values()).map(w=>({...w,author:w.credit.join(" · ")}));
 }
-const state=()=>({query:norm($("query").value.trim()),country:$("country").value,status:$("status").value,genre:$("genre").value,editionType:$("edition-type").value});
+const state=()=>({query:norm($("query").value.trim()),country:$("country").value,status:$("status").value,genre:$("genre").value,editionType:$("edition-type").value,origin:$("work-origin").value});
 const matches=(entry,q)=>!q||q.split(/\s+/).every(t=>entry.includes(t));
+const igOf=name=>Object.hasOwn(instagram,name)?instagram[name]:null;
+function socialRow(names,withSource=false){
+ const b=text("div",undefined,"artist-social");
+ for(const name of new Set(names)){
+  const ig=igOf(name);if(!ig||!/^[a-zA-Z0-9_.]{1,30}$/.test(ig.handle))continue;
+  const a=link("@"+ig.handle,"https://www.instagram.com/"+ig.handle+"/");a.setAttribute("aria-label",(ig.scope?ig.scope+" de ":"Instagram de ")+name+": @"+ig.handle);a.className="ig-chip";add(b,a);
+  if(withSource&&ig.scope)add(b,text("span",ig.scope,"subtle"));
+  if(withSource)add(b,link("Fonte do perfil",ig.source));
+ }
+ return b.children.length?b:null;
+}
 function workBlock(w,asCard){
  const box=text(asCard?"article":"div",undefined,asCard?"card "+w.event:"item");
  const badges=text("div",undefined,"badges");
@@ -35,7 +46,7 @@ function workBlock(w,asCard){
  add(box,badges.children.length?badges:null,text(asCard?"h3":"h4",w.title),row);
  if(ed.detail)add(box,text("p",ed.detail,"editorial-note"));
  add(box,FairUI.brief(w));
- if(asCard)add(box,text("p",[w.author,w.country].filter(Boolean).join(" · "),"subtle"));
+ if(asCard)add(box,text("p",[w.author,w.country].filter(Boolean).join(" · "),"subtle"),socialRow(w.credit??[w.author]));
  const metadata=[w.year,w.publisher,w.format].filter(Boolean).join(" · ");
  if(metadata)add(box,text("p",metadata));
  const tags=text("div",undefined,"genres");
@@ -53,7 +64,7 @@ function workBlock(w,asCard){
 function personBlock(p,works){
  const box=text("article",undefined,"card");const badges=text("div",undefined,"badges");
  add(badges,badge(p.country),null);
- add(box,badges,text("h3",p.name),text("p",p.location||"CCXP26","subtle"),FairUI.fairPerson(p));
+ add(box,badges,text("h3",p.name),text("p",p.location||"CCXP26","subtle"),FairUI.fairPerson(p),socialRow([p.name],true));
  if(!works.length)add(box,text("p","Nenhuma obra verificada nesta versão.","subtle"));
  else {
  const d=text("details",undefined,"details");d.open=works.length===1;
@@ -70,11 +81,11 @@ function setTab(t){
 }
 function render(){
  if(!data)return;
- const {query,country,status,genre,editionType}=state();
- const filt=w=>(!status||w.editorial.state===status)&&(!editionType||w.editorial.kind===editionType)&&(!genre||(genre==="__unknown"?!genresOf(w).length:genresOf(w).includes(genre)));
+ const {query,country,status,genre,editionType,origin}=state();
+ const filt=w=>(!origin||w.editorial.origin===origin)&&(!status||w.editorial.state===status)&&(!editionType||w.editorial.kind===editionType)&&(!genre||(genre==="__unknown"?!genresOf(w).length:genresOf(w).includes(genre)));
  const filtered=all.filter(w=>(!country||w.country===country)&&filt(w));
  if(tab==="person"){
- current=data.people.filter(p=>(!country||p.country===country)&&(!(status||genre||editionType)||p.works.some(filt))&&(matches(norm([p.name,p.table,p.country].join(" ")),query)||p.works.some(w=>filt(w)&&matches(w.search,query))))
+ current=data.people.filter(p=>(!country||p.country===country)&&(!(status||genre||editionType||origin)||p.works.some(filt))&&(matches(norm([p.name,p.table,p.country,igOf(p.name)?.handle,igOf(p.name)?"@"+igOf(p.name).handle:null].join(" ")),query)||p.works.some(w=>filt(w)&&matches(w.search,query))))
  .sort((a,b)=>Number(Boolean(b.works.length))-Number(Boolean(a.works.length))||a.name.localeCompare(b.name,"pt-BR"));
  }else {const hits=filtered.filter(w=>(tab!=="launch"||w.event==="lancamento")&&matches(w.search,query));current=tab==="launch"?distinctReleases(hits):hits;}
  $("grid").className="cards "+tab;$("grid").replaceChildren();
@@ -85,7 +96,7 @@ function render(){
  $("grid").append(frag);$("more").hidden=current.length<=limit;
 }
 function csv(){
- const rows=[["Artista","País do artista","Mesa","Título","Ano","Editora","Formato","Gênero","Preço","Origem da obra","Tipo de edição","Status da edição","O que há de novo","Fonte da edição","CCXP26","Fonte","Fonte CCXP","Notas"],...all.map(w=>[w.author,w.country,w.table,w.title,w.year,w.publisher,w.format,genresOf(w).join(", ")||"Sem classificação",w.price,w.editorial.originLabel,w.editorial.typeLabel,w.editorial.stage,w.editorial.detail,w.editorial.source,events[w.event],w.url,w.eventUrl,w.note])];
+ const rows=[["Artista","Instagram","País do artista","Mesa","Título","Ano","Editora","Formato","Gênero","Preço","Origem da obra","Tipo de edição","Status da edição","O que há de novo","Fonte da edição","CCXP26","Fonte","Fonte CCXP","Notas"],...all.map(w=>[w.author,igOf(w.author)?"@"+igOf(w.author).handle:"",w.country,w.table,w.title,w.year,w.publisher,w.format,genresOf(w).join(", ")||"Sem classificação",w.price,w.editorial.originLabel,w.editorial.typeLabel,w.editorial.stage,w.editorial.detail,w.editorial.source,events[w.event],w.url,w.eventUrl,w.note])];
  const clean=v=>{let a=String(v??"");if(/^[=+\-@\t\r]/.test(a))a="'"+a;return '"'+a.replaceAll('"','""')+'"'};
  const url=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(clean).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="estante-ccxp26.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
@@ -95,11 +106,11 @@ for(const id of filterIds)$(id).addEventListener(id==="query"?"input":"change",(
 $("more").addEventListener("click",()=>{limit+=24;render()});
 $("download").addEventListener("click",()=>{if(data)csv()});
 const readJSON=async path=>{const r=await fetch(path);if(!r.ok)throw new Error("Falha ao carregar");return r.json()};
-Promise.all([readJSON("./catalog.json"),readJSON("./feira.json?v=3").catch(()=>null)]).then(([json,fair])=>{
- data=json;
+Promise.all([readJSON("./catalog.json"),readJSON("./feira.json?v=4").catch(()=>null)]).then(([json,fair])=>{
+ data=json;instagram=fair?.instagram??{};
  for(const p of data.people)for(const w of p.works){
   w.editorial=Editions.profile(w,fair?.editions);
-  Object.assign(w,{author:p.name,country:p.country,table:p.table,search:norm([p.name,p.country,p.table,w.title,w.publisher,w.note,w.editorial.detail,w.editorial.originLabel,w.editorial.typeLabel,...(fair?.locations?.[w.title]||[]).map(l=>l.place),...(fair?.events||[]).filter(e=>e.work===w.title).map(e=>e.place),...genresOf(w)].join(" "))});all.push(w);
+  Object.assign(w,{author:p.name,country:p.country,table:p.table,search:norm([p.name,p.country,p.table,igOf(p.name)?.handle,igOf(p.name)?"@"+igOf(p.name).handle:null,w.title,w.publisher,w.note,w.editorial.detail,w.editorial.originLabel,w.editorial.typeLabel,...(fair?.locations?.[w.title]||[]).map(l=>l.place),...(fair?.events||[]).filter(e=>e.work===w.title).map(e=>e.place),...genresOf(w)].join(" "))});all.push(w);
  }
  FairUI.init(fair);
  all.sort(order);for(const p of data.people)p.works.sort(order);
@@ -110,6 +121,6 @@ Promise.all([readJSON("./catalog.json"),readJSON("./feira.json?v=3").catch(()=>n
  for(const g of categories){const opt=text("option",g);opt.value=g;$("genre").append(opt);}
  const withWorks=data.people.filter(p=>p.works.length>0).length, launches=distinctReleases(all.filter(w=>w.event==="lancamento")).length;
  $("hero-total").textContent=data.people.length;$("hero-works").textContent=all.length;$("hero-launch").textContent=launches;
- $("coverage").textContent="Recorte em "+data.asOf+". "+withWorks+" de "+data.people.length+" perfis têm pelo menos uma obra verificada. A meta é de até cinco registros recentes por autor; quando a cronologia ou o catálogo não são públicos, a seleção é parcial. Perfis sem obra permanecem no índice. Uma obra com coautores pode aparecer mais de uma vez na visão por créditos.";
+ $("coverage").textContent="Recorte em "+data.asOf+". "+withWorks+" de "+data.people.length+" perfis têm pelo menos uma obra verificada. A meta é de até cinco registros recentes por autor; quando a cronologia ou o catálogo não são públicos, a seleção é parcial. Perfis sem obra permanecem no índice. Uma obra com coautores pode aparecer mais de uma vez na visão por créditos. Instagram: "+Object.keys(instagram).length+" fichas com perfil identificado. Sem @ não significa ausência de conta.";
  render();FairUI.update();
 }).catch(()=>{$("results").textContent="Não foi possível carregar o catálogo. Recarregue a página para tentar de novo."});

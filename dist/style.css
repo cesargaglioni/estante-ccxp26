@@ -186,3 +186,14 @@ footer{font-weight:650}
 @media(max-width:1080px){.controls{grid-template-columns:repeat(4,minmax(0,1fr)) auto}.controls label:first-child{grid-column:1/-1}}
 @media(max-width:820px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.controls button{width:max-content}}
 @media(max-width:350px){.controls{grid-template-columns:1fr}.controls label:first-child{grid-column:auto}}
+
+/* Redirecionamento explícito para a rede social, separado da ficha. */
+.artist-social{display:flex;gap:.3rem .6rem;align-items:center;flex-wrap:wrap;margin:.35rem 0 .55rem}
+.artist-social a{font-size:.875rem}
+.ig-chip{display:inline-flex;align-items:center;min-height:34px;padding:.12rem .5rem;color:var(--ink);background:#f3e5fa;border:1px solid var(--ink);font-weight:750;text-decoration:none;overflow-wrap:anywhere}
+.ig-chip:hover{background:var(--lavender);color:var(--ink);text-decoration:underline}
+.controls{grid-template-columns:minmax(10rem,1.6fr) repeat(5,minmax(0,1fr)) auto}
+@media(max-width:1120px){.controls{grid-template-columns:repeat(5,minmax(0,1fr)) auto}.controls label:first-child{grid-column:1/-1}}
+@media(max-width:960px){.controls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.ig-chip{min-height:44px}}
+@media(max-width:350px){.controls{grid-template-columns:1fr}.controls label:first-child{grid-column:auto}}

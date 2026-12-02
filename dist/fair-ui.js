@@ -126,7 +126,7 @@ const FairUI=(()=>{
   if(candidates.length){
    add(p,text("p","Artistas e bibliografia da mesa","map-label"));
    for(const a of candidates){
-    const card=text("article",undefined,"map-person");add(card,text("strong",a.name),saveBtn(itemPerson(a)));
+    const card=text("article",undefined,"map-person");add(card,text("strong",a.name),socialRow([a.name]),saveBtn(itemPerson(a)));
     if(a.works.length){
      const d=text("details"),ul=text("ul");add(d,text("summary",a.works.length+" obras no catálogo · venda não confirmada"));
      for(const w of a.works){const li=text("li",w.title);add(li,text("span"," · "),catalogLink(w.title),saveBtn(itemWork(w)));add(ul,li)}
@@ -231,8 +231,8 @@ const FairUI=(()=>{
  window.addEventListener("hashchange",()=>route());
  document.querySelector(".fair-nav").addEventListener("click",e=>{const a=e.target.closest("a");if(!a||a.hash!==location.hash)return;e.preventDefault();route();});
  route(true);
- if("caches" in window)caches.has("estante26-offline-feira3").then(v=>{
-  if(v)caches.match(new URL("./",location.href).href,{cacheName:"estante26-offline-feira3"}).then(c=>{if(c){offlineOK=true;redrawOffline();}}).catch(()=>{});
+ if("caches" in window)caches.has("estante26-offline-feira4").then(v=>{
+  if(v)caches.match(new URL("./",location.href).href,{cacheName:"estante26-offline-feira4"}).then(c=>{if(c){offlineOK=true;redrawOffline();}}).catch(()=>{});
  }).catch(()=>{});
  function locateTable(code){locate(code);$("map-scroll").scrollIntoView({block:"nearest"});}
  return {init,update,brief,fairPerson,locations,appointments,redrawMap:drawMap,locateTable,savedTables:()=>list().flatMap(v=>(v.tables??[v.table]).flatMap(Fair.tables))};

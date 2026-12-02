@@ -775,6 +775,23 @@
         "table": "E08",
         "workSource": "https://quadrinhos.art/hq/micuim/"
       }
+    ],
+    "Espalhando sementes": [
+      {
+        "place": "Artists’ Valley · M13",
+        "status": "Retirada anunciada para apoiadores",
+        "source": "https://www.catarse.com.br/espalhandosementes",
+        "table": "M13",
+        "pickup": true
+      }
+    ],
+    "Mirabelem: Escolha": [
+      {
+        "place": "CCXP",
+        "status": "Retirada da edição física anunciada para apoiadores",
+        "source": "https://www.catarse.com.br/cdm_escolha",
+        "pickup": true
+      }
     ]
   },
   "pavilion": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf",
@@ -1082,13 +1099,16 @@
     },
     "A Fábrica – edição integral": {
       "origin": "br",
-      "kind": "integral"
+      "kind": "integral",
+      "detail": "A história já circulava antes da edição de 2026. A Trem Fantasma publica a integral de 248 páginas em capa dura; o autor não discrimina capítulos ou extras inéditos na ficha.",
+      "source": "https://www.danborgesart.com/product-page/a-f%C3%A1brica-edi%C3%A7%C3%A3o-integral"
     },
     "Ed Mort Integral": {
       "origin": "br",
       "kind": "integral",
       "state": "anunciada",
-      "detail": "Nova edição dos cinco álbuns já publicados, com roteiro de Luis Fernando Verissimo e arte de Miguel Paiva."
+      "detail": "Reúne pela primeira vez os cinco álbuns da L&PM, de 1985 a 1990. A Cyberpulp acrescenta 18 tiras restauradas que ficaram fora dos álbuns, 12 dominicais coloridas, textos inéditos e prefácio de Miguel Paiva.",
+      "source": "https://www.cyberpulp.com.br/ed-mort-integral"
     },
     "Batman: A Gárgula de Gotham – Edição de Luxo": {
       "origin": "hib",
@@ -1111,7 +1131,7 @@
       "kind": "traducao",
       "state": "anunciada",
       "stage": "Em pré-venda",
-      "detail": "Edição brasileira de Teen Titans: Together, com arte de Gabriel Picolo e roteiro de Kami Garcia.",
+      "detail": "Primeira edição brasileira de Teen Titans: Together, acompanhando a publicação original da DC em 2026. Arte de Gabriel Picolo, roteiro de Kami Garcia; não há extra inédito anunciado.",
       "source": "https://panini.com.br/jovens-titas-unidos"
     },
     "Spawn #1: Edição Comemorativa de 35 Anos": {
@@ -1197,25 +1217,32 @@
       "detail": "A série nova foi anunciada nos EUA. Não confundir com Alias, de 2001, já publicado no Brasil."
     },
     "Zezé Butiá na Capital do Passado": {
-      "state": "anunciada"
+      "state": "anunciada",
+      "origin": "br",
+      "kind": "historia",
+      "detail": "Novo título anunciado por Hyamara Ilustrações em colaboração com JururuArt. Não atribuímos à obra a editora mencionada para outro livro no perfil.",
+      "source": "https://new.ccxp.com.br/lineup-av/275578914/hyamara-ilustracoes/"
     },
     "Espalhando sementes": {
-      "state": "anunciada"
+      "state": "anunciada",
+      "origin": "br",
+      "kind": "historia",
+      "detail": "Primeira HQ de ficção de Nirvs, cocriada com Raissa Costa. A campanha prevê retirada de recompensas no evento; isso não prova venda avulsa.",
+      "source": "https://www.catarse.com.br/espalhandosementes"
     },
     "Considerações Finais vol. 2": {
       "origin": "br",
       "kind": "historia",
       "state": "anunciada",
-      "stage": "Edição anunciada",
-      "detail": "O segundo volume foi financiado no Catarse, com lançamento anunciado para a CCXP26.",
+      "detail": "Melina assume o papel de protagonista do segundo volume. A campanha anunciou lançamento na CCXP26; o volume 1 saiu na CCXP25.",
       "source": "https://www.catarse.com.br/consideracoes-finais2"
     },
     "Mukō-Gawa: Bleeding Light": {
       "state": "anunciada",
       "origin": "br",
       "kind": "historia",
-      "detail": "Mangá brasileiro de Israel Subira e Guilherme Match, com lançamento anunciado para a CCXP26.",
-      "source": "https://mobznews.com.br/search?q=CCXP+2026"
+      "detail": "Primeiro título do universo de fantasia sombria de Israel Subirá e Guilherme Match. É mangá brasileiro, não tradução de série japonesa; a presença na CCXP não implica exclusividade.",
+      "source": "https://mukogawa.com/autores/"
     },
     "The Ensenada Fish Taco Experience": {
       "kind": "traducao",
@@ -1246,7 +1273,9 @@
     "Quincas Borba": {
       "origin": "br",
       "kind": "adaptacao",
-      "detail": "Adaptação em quadrinhos do romance de Machado de Assis."
+      "detail": "É a primeira adaptação literária em quadrinhos de Thiago Souto. Não confundir com a adaptação de Jiro Takahashi e Eloar Guazzelli.",
+      "state": "anunciada",
+      "source": "https://new.ccxp.com.br/lineup-av/275579113/thiago-souto/"
     },
     "E Então Me Descobri": {
       "origin": "br",
@@ -1255,11 +1284,15 @@
     },
     "A Revolução Felino-Brasileira": {
       "origin": "br",
-      "kind": "historia"
+      "kind": "historia",
+      "detail": "HQ brasileira de Mistifório com roteiro de Alexandre Esquitini e Tiago Santineli e arte de Janis.",
+      "source": "https://www.mistiforio.com/santineli"
     },
     "Testemunhos da Ira": {
       "origin": "br",
-      "kind": "historia"
+      "kind": "historia",
+      "detail": "História com roteiro de Alexandre Esquitini e arte de Maurício Owada. É uma HQ do universo da editora, não uma nova edição do Bestiário da Ira.",
+      "source": "https://www.mistiforio.com/testemunhosdaira"
     },
     "Cara-Unicórnio: Baile do Pirulito e Outras Histórias": {
       "origin": "br",
@@ -1271,7 +1304,9 @@
     },
     "Heterocromia": {
       "origin": "br",
-      "kind": "historia"
+      "kind": "historia",
+      "detail": "Erica Linhares anuncia a edição para a CCXP26. Já havia material do projeto no portfólio da artista, então o anúncio não prova que a história inteira nunca havia circulado.",
+      "source": "https://www.behance.net/ericalinhares1"
     },
     "O Soldado e a Bruma": {
       "origin": "br",
@@ -1286,29 +1321,1881 @@
     },
     "Olhos de Mahin": {
       "origin": "br",
-      "kind": "historia"
+      "kind": "historia",
+      "detail": "Ficção histórica que reimagina Luísa Mahin a partir de uma carta de Luiz Gama; não é uma biografia documental.",
+      "source": "https://www.bnews.com.br/noticias/bnews-pop/ccxp-26-tera-12-quadrinistas-e-ilustradores-baianos-na-artists-valley-conheca.html"
     },
     "Muragô: Volume 2": {
       "origin": "br",
-      "kind": "historia"
+      "kind": "historia",
+      "state": "publicada",
+      "detail": "A CCXP anuncia a apresentação do segundo volume. O próprio autor já havia anunciado lançamento em Salvador em 26/07/2026.",
+      "source": "https://www.catarse.com.br/murago_hq"
     },
     "Uma Viagem ao Japão": {
       "origin": "br"
     },
     "Koé, Zé!": {
-      "origin": "br"
+      "origin": "br",
+      "kind": "historia",
+      "detail": "HQ autobiográfica de Jéssica Góes. Reúne quatro episódios e tiras sobre a mudança do Rio para Belo Horizonte. O título já constava na vitrine do FIQ; a estreia na CCXP não foi estabelecida.",
+      "source": "https://quadrinhos.art/hq/koe-ze/"
     },
     "Favela Mágica": {
-      "origin": "br"
+      "origin": "br",
+      "state": "anunciada",
+      "stage": "Formato a confirmar",
+      "detail": "A CCXP anuncia um quadrinho baseado na animação do autor. Leo Ceszar descreve o material como mini artbook com ilustrações e três contos. Não está claro se são duas publicações.",
+      "source": "https://x.com/leoceszar/status/2126794000069763255"
     },
     "Astronauta: Entropia": {
-      "origin": "br"
+      "origin": "br",
+      "kind": "historia",
+      "detail": "Quarto álbum da série, lançado originalmente em 2018. A edição em capa dura de 2022 é posterior.",
+      "source": "https://panini.com.br/astronauta-entropia-graphic-msp-capa-cartao"
     },
     "Astronauta: Parallax": {
-      "origin": "br"
+      "origin": "br",
+      "kind": "historia",
+      "detail": "Quinto álbum, publicado originalmente em 2020. As reimpressões não mudam a data de estreia da história.",
+      "source": "https://venda.panini.com.br/astronauta-parallax-graphic-msp-capa-cartao"
     },
     "Astronauta: Convergência": {
-      "origin": "br"
+      "origin": "br",
+      "kind": "historia",
+      "detail": "Sexto álbum, de 2022. Conclui o arco principal e já existia antes da coletânea com a história extra Eclosão.",
+      "source": "https://panini.com.br/astronauta-convergencia-graphic-msp-capa-dura"
+    },
+    "Ed Mort: O Sequestro do Zagueiro Central": {
+      "origin": "br",
+      "kind": "historia",
+      "detail": "Álbum da série original da L&PM, posteriormente reunido em Ed Mort Integral.",
+      "source": "https://www.cyberpulp.com.br/ed-mort-integral"
+    },
+    "Ed Mort: Conexão Nazista": {
+      "origin": "br",
+      "kind": "historia",
+      "detail": "Álbum da série original da L&PM, posteriormente reunido em Ed Mort Integral.",
+      "source": "https://www.cyberpulp.com.br/ed-mort-integral"
+    },
+    "Ed Mort: Com a Mão no Milhão": {
+      "origin": "br",
+      "kind": "historia",
+      "detail": "Álbum da série original da L&PM, posteriormente reunido em Ed Mort Integral.",
+      "source": "https://www.cyberpulp.com.br/ed-mort-integral"
+    },
+    "Ed Mort: Disneyworld Blues": {
+      "origin": "br",
+      "kind": "historia",
+      "detail": "Álbum da série original da L&PM, posteriormente reunido em Ed Mort Integral.",
+      "source": "https://www.cyberpulp.com.br/ed-mort-integral"
+    },
+    "Frauzio (integral) vol. 1": {
+      "origin": "br",
+      "kind": "integral",
+      "detail": "Primeiro de três volumes de republicação da Tábula. Reúne as primeiras histórias de Frauzio; este volume já foi lançado no FIQ.",
+      "source": "https://www.tabulaeditora.com.br/omnibus-do-frauzio-volume-01"
+    },
+    "Frauzio #42 – Galinha Preta": {
+      "origin": "br",
+      "kind": "historia",
+      "stage": "Edição publicada",
+      "detail": "Número avulso da série independente de Marcatti, não uma edição omnibus.",
+      "source": "https://www.marcattihq.com.br/frauzio-ct-2c57de"
+    },
+    "Frauzio #41 – Nem Gato, Nem Pardo": {
+      "origin": "br",
+      "kind": "historia",
+      "stage": "Edição publicada",
+      "detail": "Número avulso da série independente de Marcatti, não uma edição omnibus.",
+      "source": "https://www.marcattihq.com.br/frauzio-ct-2c57de"
+    },
+    "Frauzio #40 – Abjeto de Desejo": {
+      "origin": "br",
+      "kind": "historia",
+      "stage": "Edição publicada",
+      "detail": "Número avulso da série independente de Marcatti, não uma edição omnibus.",
+      "source": "https://www.marcattihq.com.br/frauzio-ct-2c57de"
+    },
+    "Frauzio #39 – Não Acredita": {
+      "origin": "br",
+      "kind": "historia",
+      "stage": "Edição publicada",
+      "detail": "Número avulso da série independente de Marcatti, não uma edição omnibus.",
+      "source": "https://www.marcattihq.com.br/frauzio-ct-2c57de"
+    },
+    "Labirinto": {
+      "origin": "br",
+      "kind": "reedicao",
+      "detail": "Já publicado pela Mino em 2017. A edição da DarkSide de 2022 é uma republicação da HQ, não estreia da história.",
+      "source": "https://www.darksidebooks.com.br/labirinto-1/p"
+    },
+    "Mikrokosmos": {
+      "origin": "br",
+      "kind": "historia",
+      "detail": "HQ nacional publicada pela Conrad em edição digital. Não é uma reedição de Labirinto.",
+      "source": "https://editoraconrad.com.br/publicacoes/blog/o-teatro-fantasma-e-a-nova-hq-de-thiago-souto-pela-conrad/"
+    },
+    "O Teatro Fantasma": {
+      "origin": "br",
+      "kind": "historia",
+      "detail": "Um título independente de Mikrokosmos e Labirinto. Estreou pela Conrad em 2024, com pré-lançamento no FIQ.",
+      "source": "https://editoraconrad.com.br/publicacoes/blog/o-teatro-fantasma-e-a-nova-hq-de-thiago-souto-pela-conrad/"
+    },
+    "O homem que sabia javanês": {
+      "origin": "br",
+      "kind": "adaptacao",
+      "detail": "Adaptação de Lima Barreto por Davi Calil. Abriu a coleção Clássicos ao Quadrado da Via Lúdica em 2025, não em 2026.",
+      "source": "https://editoravialudica.com.br/livro/o-homem-que-sabia-javanes/"
+    },
+    "Ordem Paranormal Vol. 1 — Iniciação": {
+      "origin": "br",
+      "kind": "adaptacao",
+      "detail": "Roteiro de Fábio Yabu e arte de Akila na adaptação da primeira temporada da série de RPG de Cellbit.",
+      "source": "https://jamboeditora.com.br/produto/ordem-paranormal-iniciacao/"
+    },
+    "Ordem Paranormal: Desconjuração — Parte 2": {
+      "origin": "br",
+      "kind": "adaptacao",
+      "detail": "Quinto volume das HQs de Ordem Paranormal: adapta a segunda metade de Desconjuração. Não é uma reimpressão da Parte 1.",
+      "source": "https://jamboeditora.com.br/produto/pre-venda-ordem-paranormal-vol-5-desconjuracao-parte-2/"
+    },
+    "Pipa: Voo": {
+      "origin": "br",
+      "kind": "historia",
+      "detail": "História da Graphic MSP em que Helô D’Angelo reinterpreta Pipa. A Panini lista versões em capa dura e capa cartão do mesmo título.",
+      "source": "https://panini.com.br/pipa-graphic-msp-capa-dura"
+    },
+    "Turma da Mata: Muralha": {
+      "origin": "br",
+      "kind": "historia",
+      "detail": "Releitura da Turma da Mata por Artur Fujita, Roger Cruz e Davi Calil. A edição traz esboços, estudos de capa e material sobre as tiras originais.",
+      "source": "https://panini.com.br/turma-da-mata-muralha-graphic-msp-capa-dura"
+    },
+    "Do Contra: Herança": {
+      "origin": "br",
+      "kind": "historia",
+      "detail": "Releitura de Do Contra por Yoshi Itice. A Panini oferece a mesma história em mais de um formato; a edição autografada lista pôster exclusivo.",
+      "source": "https://panini.com.br/do-contra-heranca-graphic-msp-capa-dura-edicao-autografada-poster-exclusivo"
+    },
+    "Nos olhos de quem vê": {
+      "origin": "br",
+      "kind": "historia",
+      "detail": "HQ autobiográfica de Helô D’Angelo. Não é tradução nem nova edição de uma obra estrangeira.",
+      "source": "https://harpercollins.com.br/products/nos-olhos-de-quem-ve-helo-dangelo"
+    },
+    "Turma da Mônica: Recomeços": {
+      "origin": "br",
+      "kind": "historia",
+      "detail": "Obra de Phellip Willian e Melissa Garabeli, a 50ª Graphic MSP. Capas dura, cartão e variante são formatos da mesma história.",
+      "source": "https://panini.com.br/turma-da-monica-recomecos-graphic-msp-capa-dura"
+    },
+    "Jeremias: Estrela": {
+      "origin": "br",
+      "kind": "historia",
+      "detail": "Terceiro título de Rafael Calça e Jefferson Costa com Jeremias, depois de Pele e Alma. Não é reedição dos anteriores.",
+      "source": "https://panini.com.br/jeremias-estrela-graphic-msp-capa-dura-ajerc001r3"
+    },
+    "Jeremias: Pele": {
+      "origin": "br",
+      "kind": "historia",
+      "detail": "Abre a sequência brasileira de Rafael Calça e Jefferson Costa, que continua em Alma e Estrela.",
+      "source": "https://panini.com.br/jeremias-pele-graphic-msp-capa-dura-amshc001r5"
+    },
+    "Jeremias: Alma": {
+      "origin": "br",
+      "kind": "historia",
+      "detail": "Segundo título de Rafael Calça e Jefferson Costa com Jeremias, posterior a Pele e anterior a Estrela.",
+      "source": "https://panini.com.br/jeremias-alma-graphic-msp-capa-dura-agmje001r4"
+    },
+    "A Vida de acordo com meus gatos": {
+      "origin": "br",
+      "kind": "coletanea",
+      "state": "anunciada",
+      "detail": "Coletânea de tiras narradas do ponto de vista das duas gatas de Vi Marchetti. Não confundir com a publicação menor A Vida com Gatos.",
+      "source": "https://www.vimarchetti.com.br/portfolio-eventos/"
+    },
+    "As Aventuras de Cãometa & Vira-Láctea vol. 1": {
+      "origin": "br",
+      "kind": "historia",
+      "state": "anunciada",
+      "detail": "Primeiro volume de Daieny Schuttz, também apresentado como Cãometa e Vira-Láctea. Dois alienígenas passam a viver como cães em Vila Velha.",
+      "source": "https://quadrinhos.art/hq/caometa-e-vira-lactea/"
+    },
+    "Homem-Grilo: O Acelerador Genético": {
+      "origin": "br",
+      "kind": "historia",
+      "state": "publicada",
+      "detail": "Segundo volume da fase iniciada em 2021. A edição da Zapata é de 2025 e traz uma HQ curta de Daniel Esteves. A mesa E35 o destaca em 2026, sem nova edição confirmada.",
+      "source": "https://zapataedicoes.com.br/produto/homem-grilo-volume-02/"
+    },
+    "Mayara & Annabelle: Conflitos Internos — Parte 1": {
+      "origin": "br",
+      "kind": "historia",
+      "detail": "Parte inicial do arco Conflitos Internos, criado por Pablo Casado e Talles Rodrigues. Não é o começo de toda a série.",
+      "source": "https://editoraconrad.com.br/publicacoes/blog/mayara-annabelle-conflitos-internos-nova-hq-da-dupla-criada-por-pablo-casado-e-talles-rodrigues/"
+    },
+    "Mayara & Annabelle: Conflitos Internos — Parte 2": {
+      "origin": "br",
+      "kind": "historia",
+      "detail": "Continuação direta de Conflitos Internos — Parte 1. O número indica uma nova parte, não uma segunda edição da primeira.",
+      "source": "https://editoraconrad.com.br/publicacoes/blog/mayara-annabelle-conflitos-internos-parte-2/"
+    },
+    "Madrugada dos monstros": {
+      "origin": "br",
+      "kind": "historia",
+      "state": "publicada",
+      "detail": "Terror independente impresso em 2025. Está na vitrine da mesa D25; não há confirmação de nova edição para 2026.",
+      "source": "https://www.catarse.com.br/madrugada"
+    },
+    "Desvios Transtornantes: Ribeirão Preto - São Paulo": {
+      "origin": "br",
+      "kind": "historia",
+      "state": "publicada",
+      "detail": "HQ-reportagem a partir de entrevistas. Teve lançamento em Manaus em abril de 2026, antes da CCXP.",
+      "source": "https://d24am.com/plus/obra-hq-sobre-vivencias-trans-sera-lancada-em-manaus-no-proximo-dia-1o/"
+    },
+    "Neocdn 3": {
+      "origin": "br",
+      "kind": "historia",
+      "detail": "Nova edição numerada da série autoral de Daieny Schuttz. A artista apresenta o número na mesa D07.",
+      "source": "https://quadrinhos.art/hq/neocdn-3/"
+    },
+    "Horário de Verão vol. 4 [DEMO]": {
+      "origin": "br",
+      "detail": "O item do guia é uma amostra. O volume 4 completo é o último da série brasileira, com lançamento e retirada para apoiadores anunciados na feira.",
+      "source": "https://catarse.com.br/horario_de_verao_vol_4"
+    },
+    "Sebastian Macabro #1": {
+      "origin": "br",
+      "kind": "historia",
+      "state": "publicada",
+      "detail": "Primeiro número lançado na CCXP25. A página dos autores o mostra na vitrine de 2026, sem notícia de edição nova.",
+      "source": "https://quadrinhos.art/hq/sebastian-macabro-1/"
+    },
+    "Micuím": {
+      "origin": "br",
+      "kind": "coletanea",
+      "detail": "Projeto coletivo de oito artistas. A ficha descreve uma tiragem limitada e distribuição de páginas no FIQ; não confirma a repetição da atividade na CCXP.",
+      "source": "https://quadrinhos.art/hq/micuim/"
+    },
+    "Spix e Martius na Terra das Palmeiras – Ep. 01: Os grandes prazeres": {
+      "origin": "br",
+      "kind": "historia",
+      "detail": "Primeiro episódio da HQ de aventura histórica de Mig Mendes. Anunciado na mesa M08; não foi confirmada estreia exclusiva no evento.",
+      "source": "https://quadrinhos.art/hq/spix-e-martius-na-terra-das-palmeiras-ep-01-os-grandes/"
+    },
+    "A Última Revolta Malê": {
+      "origin": "br",
+      "kind": "historia",
+      "state": "publicada",
+      "detail": "HQ de Anderson Shon e Daniel Cesart. A Malê anunciou o lançamento em abril, na Bienal da Bahia; não há prova de nova edição na CCXP.",
+      "source": "https://www.editoramale.com.br/single-post/editora-mal%C3%AA-participa-da-bienal-do-livro-bahia-2026-com-estande-individual-e-lan%C3%A7amentos-de-livros"
+    },
+    "Lápis Cor de Melanina": {
+      "origin": "br",
+      "kind": "coletanea",
+      "detail": "Antologia organizada por Anderson Shon com artistas do Brasil e de Angola. A editora já lista o livro no catálogo; presença na feira não estabelece exclusividade.",
+      "source": "https://editoratremfantasma.com.br/produto/melanina/"
+    },
+    "Yemanjá, a Mãe das Águas": {
+      "origin": "br",
+      "kind": "historia",
+      "state": "prevista",
+      "stage": "Edição prevista para 2027",
+      "detail": "Em novembro, Hugo Canuto disse que a HQ ainda estava em produção, com edição prevista para o início de 2027. Não há confirmação de venda na CCXP26.",
+      "source": "https://www.bahianoticias.com.br/bnhall/noticia/11269-hugo-canuto-leva-quadrinhos-sobre-os-orixas-a-china-e-anuncia-novo-livro-em-homenagem-a-yemanja"
+    },
+    "MSP 90": {
+      "origin": "br",
+      "kind": "coletanea",
+      "detail": "Antologia de 2025 com releituras em homenagem a Mauricio de Sousa. Capa dura e cartão são formatos da mesma seleção.",
+      "source": "https://panini.com.br/msp-90-capa-cartao"
+    },
+    "MSP 90 – Mauricio de Sousa por 90 artistas": {
+      "origin": "br",
+      "kind": "coletanea",
+      "detail": "Antologia de 2025 com releituras em homenagem a Mauricio de Sousa. Capa dura e cartão são formatos da mesma seleção.",
+      "source": "https://panini.com.br/msp-90-capa-cartao"
+    },
+    "Mesmo Delivery": {
+      "origin": "br",
+      "kind": "reedicao",
+      "detail": "A edição da Mino de 2019 retoma a obra já lançada no Brasil em 2008. Adiciona prefácio, entrevista e material de processo, não uma nova história.",
+      "source": "https://universohq.com/noticias/mesmo-delivery-de-rafael-grampa-ganha-especial-de-10-anos-pela-mino-com-bookplate-autografado/"
+    }
+  },
+  "instagram": {
+    "Abel": {
+      "handle": "abeloverdrive",
+      "source": "https://www.abeloverdrive.com.br/"
+    },
+    "Adri A.": {
+      "handle": "rextod",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B39-40"
+    },
+    "Adriano Di Benedetto": {
+      "handle": "adriano.dibenedetto",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K13"
+    },
+    "Adriano Ferrera": {
+      "handle": "adrianoferrerart",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K38"
+    },
+    "Akíla Gabriel": {
+      "handle": "_akihurlant",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M05"
+    },
+    "Alex Mir": {
+      "handle": "alexmir300",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M38"
+    },
+    "Alex Shibao": {
+      "handle": "alex_shibao",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=F05"
+    },
+    "Alexandre Callari": {
+      "handle": "alexandrecallari",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D08"
+    },
+    "Alexandre Carvalho": {
+      "handle": "alx_carvalho",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N17"
+    },
+    "Alexandre Esquitini": {
+      "handle": "esquitiniarte",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N39-40"
+    },
+    "Alexandre Nascimento": {
+      "handle": "anascimentostudio2",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K05"
+    },
+    "Aline Zouvi": {
+      "handle": "alinezouvi",
+      "source": "https://ambrosia.com.br/quadrinhos/quadrinhos-lgbt-na-ccxp-2018/"
+    },
+    "Amaury Filho": {
+      "handle": "amauryfilhoart",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D05"
+    },
+    "Anderson Shon": {
+      "handle": "andersonshon",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E04"
+    },
+    "André Caliman": {
+      "handle": "andre.caliman",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J08"
+    },
+    "André Freitas": {
+      "handle": "yescabrita",
+      "source": "https://andrefreitasillustrations.blogspot.com/2020/09/eu-decidi-reativar-algumas-midias.html"
+    },
+    "Andre Meister": {
+      "handle": "meister_art",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B33"
+    },
+    "Andrei Bressan": {
+      "handle": "andrei.bressan",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K09-10"
+    },
+    "Anjizu": {
+      "handle": "anjizu_",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N04"
+    },
+    "Bennê Oliveira": {
+      "handle": "leve.mente.insana",
+      "source": "https://linktr.ee/levementeinsana"
+    },
+    "Bianca Mól": {
+      "handle": "biancamol",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E06"
+    },
+    "Bruno Büll": {
+      "handle": "bruno_bull",
+      "source": "https://brunobull.wixsite.com/brunobull"
+    },
+    "Bruno Freire": {
+      "handle": "brunoomfr",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E34"
+    },
+    "Cadu Simões": {
+      "handle": "cadu42",
+      "source": "https://www.catarse.com.br/cosmogonias"
+    },
+    "Caio Martins": {
+      "handle": "caiomartins.art",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E26"
+    },
+    "Camilo Solano": {
+      "handle": "camilo.solano",
+      "source": "https://www.behance.net/camilosolano/"
+    },
+    "Carlos Magno": {
+      "handle": "carlosmagnocomics",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E01-02"
+    },
+    "Carlos Ruas": {
+      "handle": "umsabadoqualquer",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N29-30"
+    },
+    "Carol Cunha": {
+      "handle": "carolcunhac2",
+      "source": "https://carolcunha.artstation.com/resume"
+    },
+    "Carol Ito": {
+      "handle": "carolito.hq",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K34"
+    },
+    "Cecilia Marins": {
+      "handle": "ceciliatangerina",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B04"
+    },
+    "Chris Gonzatti": {
+      "handle": "chrisgonzatti",
+      "source": "https://www.youtube.com/watch?v=BJqTSKAi-8g"
+    },
+    "Chris Pereira": {
+      "handle": "projetoforcabr",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E36"
+    },
+    "Chris Tex": {
+      "handle": "chris_tex",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A39-40"
+    },
+    "Cidão Norberto": {
+      "handle": "cidaonorbertoilustra",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K39-40"
+    },
+    "Clarice França": {
+      "handle": "claricecomce",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N08"
+    },
+    "Claudio Alves": {
+      "handle": "claudioalveshq",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N03"
+    },
+    "Cris Bolson": {
+      "handle": "cris_bolson",
+      "source": "https://pradosartstudios.com/en/artists/cris-bolson"
+    },
+    "Cris Seixas": {
+      "handle": "crisseixas_",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=G07-08"
+    },
+    "Cristiane Yumi Muranaka": {
+      "handle": "yumimuranaka",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B13"
+    },
+    "Dan Aroeira": {
+      "handle": "daniloaroeira",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M35"
+    },
+    "Dan Borges": {
+      "handle": "danborgesart",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D29-30"
+    },
+    "Daniel Esteves": {
+      "handle": "zapata.edicoes",
+      "source": "https://www.catarse.com.br/japy_superacao",
+      "scope": "Editora Zapata"
+    },
+    "Daniel HDR": {
+      "handle": "danielhdr",
+      "source": "https://www.youtube.com/watch?v=_H2_i_4wbEY"
+    },
+    "Daniel Lopes": {
+      "handle": "danielgillopes",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D09-10"
+    },
+    "Danilo Beyruth": {
+      "handle": "necronauta",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K11-12"
+    },
+    "Davi Calil": {
+      "handle": "davicalil",
+      "source": "https://www.domestika.org/en/davicalil"
+    },
+    "Digo Freitas": {
+      "handle": "vidadecaohq",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M28"
+    },
+    "Dyo": {
+      "handle": "dyo_nisian",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A25"
+    },
+    "Ed Bortolotte": {
+      "handle": "edbortolotte",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N37"
+    },
+    "Ednei Marx": {
+      "handle": "tirinhasdofranjuca",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M23"
+    },
+    "Edu Souza": {
+      "handle": "edusouza.art",
+      "source": "https://edusouzaarte.artstation.com/"
+    },
+    "Eduardo Ferigato": {
+      "handle": "eduardoferigato",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K29-30"
+    },
+    "Eduardo Pansica": {
+      "handle": "edupansica",
+      "source": "https://www.sympla.com.br/evento/open-day-escola-de-artes-visuais-casa-dos-quadrinhos/452741"
+    },
+    "Eduardo Vieira": {
+      "handle": "eduardovieirart",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K18"
+    },
+    "Eliane Bonadio": {
+      "handle": "eliane_bonadio",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M37"
+    },
+    "Elton Thomasi": {
+      "handle": "eltonthomasi",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A31-32"
+    },
+    "Eric Peleias": {
+      "handle": "ericpeleias",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K01-02"
+    },
+    "Erica Linhares": {
+      "handle": "_erica.linhares_",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B37"
+    },
+    "Fabiano Neves": {
+      "handle": "fabneves_art",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B31-32"
+    },
+    "Fábio Yabu": {
+      "handle": "fabioyabu",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M19-20"
+    },
+    "Felipe Cagno": {
+      "handle": "fewandcursed",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B31-32"
+    },
+    "Felipe Castilho": {
+      "handle": "felcastilho",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N21-22"
+    },
+    "Felipe Folgosi": {
+      "handle": "felipe_folgosi",
+      "source": "https://felipefolgosi.com/contato/"
+    },
+    "Felipe Nunes": {
+      "handle": "nunes_nunes",
+      "source": "https://www.behance.net/gallery/154224043/CURIOSAS-CRIATURAS-%282022%29"
+    },
+    "Felipe Pan": {
+      "handle": "f.r.pan",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M05"
+    },
+    "Felipe Sobreiro": {
+      "handle": "sobreiro",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D39-40"
+    },
+    "Felipe Watanabe": {
+      "handle": "felipewatanabe",
+      "source": "https://www.felipewatanabe.com.br/sobre"
+    },
+    "Fido Nesti": {
+      "handle": "fidonesti",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J09-10"
+    },
+    "Franco de Rosa": {
+      "handle": "francoderosa.estudio",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N21-22"
+    },
+    "Frank Martin": {
+      "handle": "frankmartinbox",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=C05-06"
+    },
+    "George Quadros": {
+      "handle": "georgequadros",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=G09"
+    },
+    "Germana Viana": {
+      "handle": "germana_fazgibi",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K21-22"
+    },
+    "Gilmar Machado": {
+      "handle": "cartunistagilmar",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N14"
+    },
+    "Greg Tocchini": {
+      "handle": "gregtocchini_art",
+      "source": "https://www.catarse.com.br/posts/novidades-kung-fu-ganja-vol-2-137055"
+    },
+    "Gui Bon": {
+      "handle": "guibon__",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N28"
+    },
+    "Guilherme Balbi": {
+      "handle": "guilherme_balbi",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=G07-08"
+    },
+    "Guilherme Bandeira": {
+      "handle": "guilherme_bandeira",
+      "source": "https://vejasp.abril.com.br/cultura-lazer/quatro-perfis-instagram-ilustracoes-comica/"
+    },
+    "Guilherme de Sousa": {
+      "handle": "guilherme.desousa",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M31-32"
+    },
+    "Guilherme Infante": {
+      "handle": "o_capirotinho",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N09-10"
+    },
+    "Gustavo Borges": {
+      "handle": "gustavoborgesart",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K03"
+    },
+    "Gustavo Duarte": {
+      "handle": "_gustavoduarte",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J17-18"
+    },
+    "Gustavo Ravaglio": {
+      "handle": "gustavoravaglio",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A09-10"
+    },
+    "Hayde e Inko": {
+      "handle": "hayde_ink",
+      "source": "https://ccxp.com.br/lineup-av/275578973/hayde-e-inko/"
+    },
+    "Helô D’Angelo": {
+      "handle": "helodangeloarte",
+      "source": "https://www.sescsp.org.br/editorial/outro-verao-quadrinhos-por-helo-dangelo/"
+    },
+    "Hiro Kawahara": {
+      "handle": "hirokawahara",
+      "source": "https://www.instagram.com/hirokawahara/"
+    },
+    "Hugo Canuto": {
+      "handle": "hugocanuto_art",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E11-12"
+    },
+    "Ig Guara": {
+      "handle": "igguara",
+      "source": "https://aiptcomics.com/2021/01/21/boom-studios-preview-magic-1/"
+    },
+    "Ilustralu": {
+      "handle": "ilustralu",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E31-32"
+    },
+    "Isaac Santos": {
+      "handle": "isaacosantos",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N03"
+    },
+    "Isabella Ismile | Ei Pretinha": {
+      "handle": "eipretinha",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E19-20"
+    },
+    "Isadora Zeferino": {
+      "handle": "imzeferino",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B11-12"
+    },
+    "Ivan Reis": {
+      "handle": "ivanreisart",
+      "source": "https://music.amazon.co.jp/podcasts/dbac1ecf-5d8e-48e9-a662-9c5d1108ecb8/literata-%C3%A0-milanesa"
+    },
+    "J. Márcio Nicolosi": {
+      "handle": "jmarcionicolosi",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E39-40"
+    },
+    "JB Uchôa": {
+      "handle": "thecastcomicbook",
+      "source": "https://ccxp.com.br/lineup-av/275579845/the-cast/",
+      "scope": "Perfil do quadrinho The Cast"
+    },
+    "Jean Diaz": {
+      "handle": "jeandiazart",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A38"
+    },
+    "Jean Lins": {
+      "handle": "_jeanlins",
+      "source": "https://ccxp.com.br/lineup-av/275579820/jean-lins/"
+    },
+    "Jean Sinclair": {
+      "handle": "jean.sinclair",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A35"
+    },
+    "Jefferson Costa": {
+      "handle": "jeff_costa_rm",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E09-10"
+    },
+    "João Marcos Mendonça": {
+      "handle": "joaomarcos_mendonca",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M07"
+    },
+    "Jonas Trindade": {
+      "handle": "jonastrindade82",
+      "source": "https://pradosartstudios.com/en/artists/jonas-trindade"
+    },
+    "Kaol Porfírio": {
+      "handle": "kaolporfirio",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B07"
+    },
+    "Kione Ayo": {
+      "handle": "kione_ayo",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N06"
+    },
+    "Laerte": {
+      "handle": "laerteminotaura",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J11-12"
+    },
+    "Laudo Ferreira": {
+      "handle": "laudoferreira",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K21-22"
+    },
+    "Lelis": {
+      "handle": "aqualelis",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K16"
+    },
+    "Leo Finocchi": {
+      "handle": "leofinocchi",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D37"
+    },
+    "Leonardo Romero": {
+      "handle": "leo_romero11",
+      "source": "https://pradosartstudios.com/en/artists/leonardo-romero"
+    },
+    "Lhaiza Morena": {
+      "handle": "lhaizamorena",
+      "source": "https://ccxp.com.br/lineup-av/275578815/lhaiza-morena/"
+    },
+    "LittleGoat": {
+      "handle": "littlegoatcomic",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M14"
+    },
+    "Lucas Gehre": {
+      "handle": "quadradinhas.ltg",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D16"
+    },
+    "Lucas Meyer": {
+      "handle": "lucasmeyer_art",
+      "source": "https://linktr.ee/lucasmeyer_art"
+    },
+    "LUCAS ODA": {
+      "handle": "_lucas.oda_",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N34"
+    },
+    "Lucas Werneck": {
+      "handle": "lukaswerneck",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=F03-04"
+    },
+    "Magenta King": {
+      "handle": "magentaking",
+      "source": "https://www.catarse.com.br/kaiju"
+    },
+    "Magô Pool": {
+      "handle": "oimagopool",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D31-32"
+    },
+    "Manda": {
+      "handle": "manda_fritas",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B05"
+    },
+    "Manny Clark": {
+      "handle": "mannyclark",
+      "source": "https://teapaw.org/mannyclark"
+    },
+    "Marcatti": {
+      "handle": "marcatti_hq",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=G03-04"
+    },
+    "Marcello Fontana": {
+      "handle": "editoratremfantasma",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=I05"
+    },
+    "Marcelo Costa": {
+      "handle": "marcelocosta1977",
+      "source": "https://www.behance.net/marcelocostapro/"
+    },
+    "Marcelo Maiolo": {
+      "handle": "mmaiolo",
+      "source": "https://linktr.ee/Maiolo"
+    },
+    "Marcelo Matere": {
+      "handle": "marcelomatere",
+      "source": "https://marcelomatere.com/"
+    },
+    "Marcio Abreu": {
+      "handle": "marcioabreuarte",
+      "source": "https://boundingintocomics.com/comic-books/artist-marcio-abreu-mashes-up-batman-and-conan-the-barbarian"
+    },
+    "Marcio Fiorito": {
+      "handle": "marciofiorito",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K14"
+    },
+    "Márcio Hum": {
+      "handle": "marciohum_minico",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=I03-04"
+    },
+    "Marcio Menyz": {
+      "handle": "mmenyz",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=L07-08"
+    },
+    "Mario Cau": {
+      "handle": "mariocau",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N33"
+    },
+    "Mário César": {
+      "handle": "mas_que_mario",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E23"
+    },
+    "Mateus Manhanini": {
+      "handle": "tintanega",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D21-22"
+    },
+    "Mauro Fodra": {
+      "handle": "maurofodra",
+      "source": "https://www.wikidata.org/wiki/Q66110972"
+    },
+    "Max Andrade": {
+      "handle": "puffnopiripaf",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N11-12"
+    },
+    "Michel Borges": {
+      "handle": "michel_borges",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N19-20"
+    },
+    "Miguel Paiva": {
+      "handle": "miguelpaiva",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D39-40"
+    },
+    "Monge Han": {
+      "handle": "mongehan",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M18"
+    },
+    "Oliver Borges": {
+      "handle": "oliverborges.art",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D29-30"
+    },
+    "Orlandeli": {
+      "handle": "orlandeli",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M21-22"
+    },
+    "Ovelha": {
+      "handle": "rodrigo.ovelha.oficial",
+      "source": "https://gamingera.biz/evento-ablegamers-brasil-10a-edicao-acessibilidade/"
+    },
+    "Pablo Casado": {
+      "handle": "opablocasado",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D17"
+    },
+    "Paulo Borges": {
+      "handle": "pauloborges_art",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J24"
+    },
+    "Paulo Moreira": {
+      "handle": "paulomoreirap",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E29-30"
+    },
+    "Pedro Okuyama": {
+      "handle": "pedro_okuyama",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E15"
+    },
+    "Picolo": {
+      "handle": "_picolo",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=I01-02"
+    },
+    "PJ Kaiowá": {
+      "handle": "pjkaiowart",
+      "source": "https://errejotaliterario.wordpress.com/2024/05/22/rio-de-janeiro-em-tracos-entrevista-com-o-quadrinista-pj-kaiowa/"
+    },
+    "Procópio Patavino": {
+      "handle": "procopiopatavino",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D34"
+    },
+    "Rafa Kachec": {
+      "handle": "kachec.arte",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D13"
+    },
+    "rafabrilustra": {
+      "handle": "rafabrilustra2",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E24"
+    },
+    "Rafael Albuquerque": {
+      "handle": "rafaelalbuquerque81",
+      "source": "https://baltimorecomiccon.com/guest/rafael-albuquerque/"
+    },
+    "Rafael Calça": {
+      "handle": "rafaelcalca",
+      "source": "https://www.bienaldequadrinhos.com.br/pdf/publica/bienal-publica-saramago.pdf#page=37"
+    },
+    "Rafael Coutinho": {
+      "handle": "rafacoutinho80",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J11-12"
+    },
+    "Rafael Grampá": {
+      "handle": "rafael_grampa",
+      "source": "https://www.wikidata.org/wiki/Q7282160"
+    },
+    "Rafael Loureiro": {
+      "handle": "loureiro_art",
+      "source": "https://www.behance.net/rafaelloureiro"
+    },
+    "Rapha Lobosco": {
+      "handle": "raphalobosco",
+      "source": "https://maltacomiccon.com/rapha-lobosco/"
+    },
+    "Rapha Pinheiro": {
+      "handle": "raphacpinheiro",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N31-32"
+    },
+    "Raphael Fernandes": {
+      "handle": "raphaelfernandess",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A01-02"
+    },
+    "RB Silva": {
+      "handle": "rbsilva_comics",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=G05-06"
+    },
+    "Regi Braz": {
+      "handle": "regi_braz",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E09-10"
+    },
+    "Ricardo Tayra": {
+      "handle": "ricardotayra",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N18"
+    },
+    "Robson Moura": {
+      "handle": "robs_moura",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N35"
+    },
+    "Rodney Buchemi": {
+      "handle": "buchemi_art",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A31-32"
+    },
+    "Rodrigo Motta": {
+      "handle": "naturezamotta",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D37"
+    },
+    "Rogério Faria": {
+      "handle": "rogeriofariabr",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A03"
+    },
+    "Ronan Cliquet": {
+      "handle": "ronan_cliquet",
+      "source": "https://pradosartstudios.com/en/artists/ronan-cliquet"
+    },
+    "Rubens Menezes": {
+      "handle": "rv3en5",
+      "source": "https://federicodeaquino.art.br/2020/11/27/divulgahq-bordejo/"
+    },
+    "RYOT": {
+      "handle": "ryotokumoto",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N14"
+    },
+    "Sandro HOJO": {
+      "handle": "sandrohojo",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N15"
+    },
+    "Skailla": {
+      "handle": "skaillart",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A07-08"
+    },
+    "Sombras do Recife por Roberta Cirne": {
+      "handle": "sombrasdorecife",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E28"
+    },
+    "Tainan Rocha": {
+      "handle": "tainanilustra",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N23"
+    },
+    "Talessak": {
+      "handle": "talessak",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M09-10"
+    },
+    "Talles Rodrigues": {
+      "handle": "tallesfsr",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D17"
+    },
+    "Thiago Egg": {
+      "handle": "thiagoegg",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M03"
+    },
+    "Thiago Souto": {
+      "handle": "thiago.souto.pereira",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D38"
+    },
+    "Thiago Spyked": {
+      "handle": "thiagospyked_cras",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B27"
+    },
+    "Tiago Palma": {
+      "handle": "tiago_palma",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K31-32"
+    },
+    "Toni Caputo": {
+      "handle": "tonicaputobr",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A29-30"
+    },
+    "Wagner Willian": {
+      "handle": "wagner.willian",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A14"
+    },
+    "Will Conrad": {
+      "handle": "willconradart",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B29-30"
+    },
+    "Will Leite": {
+      "handle": "dona.anesia",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M29-30"
+    },
+    "Yonami": {
+      "handle": "yonami.official",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A29-30"
+    },
+    "Zé Carlos": {
+      "handle": "ze_carlos_art",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J31-32"
+    },
+    "Enrique Breccia": {
+      "handle": "e.breccia",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=I06-07"
+    },
+    "Gerardo Zaffino": {
+      "handle": "gerardozaffino",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J21-22"
+    },
+    "Juan Ferreyra": {
+      "handle": "jeferreyra",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=C07-08"
+    },
+    "Liniers": {
+      "handle": "porliniers",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J19-20"
+    },
+    "Lucas Ferreyra": {
+      "handle": "lucasferreyra.estudio",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K17"
+    },
+    "Zidrou": {
+      "handle": "benoitdrousie",
+      "source": "https://lupadelcuento.org/index.php/entidades/autor/id/ZIDROU"
+    },
+    "Todd McFarlane": {
+      "handle": "toddmcfarlane",
+      "source": "https://linktr.ee/toddmcfarlane"
+    },
+    "Javier Rodríguez": {
+      "handle": "javiercaster",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=H06-07"
+    },
+    "Rafa Sandoval": {
+      "handle": "rafasandoval_1975",
+      "source": "https://www.athenscon.gr/rafa-sandoval-athenscon-2022/?lang=en"
+    },
+    "Ben Bishop": {
+      "handle": "bishart",
+      "source": "https://www.inlovewiththeprocess.com/artists/ep163-ben-bishop"
+    },
+    "Brian Michael Bendis": {
+      "handle": "brianmbendis",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=F01-02"
+    },
+    "Dave Johnson": {
+      "handle": "davedevilpigjohnson",
+      "source": "https://baltimorecomiccon.com/guest/dave-johnson-2/"
+    },
+    "Evan Cagle": {
+      "handle": "hypermirage",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=H02-03"
+    },
+    "Howard Chaykin": {
+      "handle": "howardvictorchaykin",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=F06-07"
+    },
+    "John Romita Jr": {
+      "handle": "johnromitajr",
+      "source": "https://baltimorecomiccon.com/guest/john-romita-jr/"
+    },
+    "Mark Brooks": {
+      "handle": "markbrooksart",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=C03-04"
+    },
+    "Mark Waid": {
+      "handle": "markwaidwriter",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J01-02"
+    },
+    "Ryan Smallman": {
+      "handle": "ryansmallman",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A19-20"
+    },
+    "Scott Hanna": {
+      "handle": "inkerscott",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=L03-04"
+    },
+    "Tim Sheridan": {
+      "handle": "ilovetimsheridan",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=H08-09"
+    },
+    "David Sala": {
+      "handle": "davidsala.illustration",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=I08-09"
+    },
+    "Ram V": {
+      "handle": "ramvwrites",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=H04-05"
+    },
+    "Carmine Di Giandomenico": {
+      "handle": "oudeiscarminedigiandomenico",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K19-20"
+    },
+    "Fabio Celoni": {
+      "handle": "fabioceloni",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J37-38"
+    },
+    "Paolo Mottura": {
+      "handle": "paolo.mottura",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J39-40"
+    },
+    "Inio Asano": {
+      "handle": "asano_inio",
+      "source": "https://prtimes.jp/main/html/rd/p/000000185.000073594.html"
+    },
+    "Shintaro Kago": {
+      "handle": "shintarokago1969",
+      "source": "https://www.darksidebooks.com.br/shintaro-kago/p"
+    },
+    "Diego Olortegui": {
+      "handle": "diego.olorteguiart",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D01-02"
+    },
+    "Jock": {
+      "handle": "jock.co.uk",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=C01-02"
+    },
+    "Chang Sheng": {
+      "handle": "changsheng1221",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=F08-09"
+    },
+    "4nju": {
+      "handle": "4njuart",
+      "source": "https://ccxp.com.br/lineup-av/275578964/4nju/"
+    },
+    "Adrian Bathist": {
+      "handle": "adrianbatista.art",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J23"
+    },
+    "Al Stefano": {
+      "handle": "alstefano",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E14"
+    },
+    "Alê Magalhães": {
+      "handle": "alemaga15",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E04"
+    },
+    "Alex Rodrigues": {
+      "handle": "alex_rodriguesart",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E15"
+    },
+    "Ana Cardoso": {
+      "handle": "anacardos_art",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N25"
+    },
+    "Ana Mei": {
+      "handle": "_anamei",
+      "source": "https://viralist.ai/instagram/creators/_anamei"
+    },
+    "Andy Pereira": {
+      "handle": "_art.andy",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M06"
+    },
+    "Artes da Nat": {
+      "handle": "artes_da_nat",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A23"
+    },
+    "Aureliano": {
+      "handle": "oiaure",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E33"
+    },
+    "Banana Misa": {
+      "handle": "bananamisart",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J14"
+    },
+    "Barlo Moreira": {
+      "handle": "barlomoreira",
+      "source": "https://www.yellowtalk.com.br/post/as-curiosas-tirinhas-de-renato-nosferato-em-campanha-no-catarse"
+    },
+    "Batatinha Fantasma": {
+      "handle": "batatinhafantasma",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D36"
+    },
+    "Bauer": {
+      "handle": "castanha_mutante",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=H01"
+    },
+    "Bife de Unicórnio": {
+      "handle": "bifedeunicornio",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A15"
+    },
+    "Bolacha do Mar": {
+      "handle": "_bolachadomar",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B38"
+    },
+    "Box of Tales": {
+      "handle": "boxoftales",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K06"
+    },
+    "Brenda Bossato": {
+      "handle": "brendabossato",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A24"
+    },
+    "Broonarte": {
+      "handle": "broonarte",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A18"
+    },
+    "Bruno Abdias": {
+      "handle": "bruno.abd",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A34"
+    },
+    "Bubussauro": {
+      "handle": "bubussauro_",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A24"
+    },
+    "Cacau Braga": {
+      "handle": "escritoracacaubraga",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D03"
+    },
+    "Cahro Naka": {
+      "handle": "cahro.naka",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B34"
+    },
+    "Caio Os": {
+      "handle": "caioosart",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N04"
+    },
+    "Caio Yo": {
+      "handle": "caioyo",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J13"
+    },
+    "Calfa": {
+      "handle": "riscoeditora",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M34",
+      "scope": "Editora Risco"
+    },
+    "Cara de Fofa": {
+      "handle": "caradefofa",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B01-02"
+    },
+    "Caroline Favret": {
+      "handle": "cafavret_",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D23"
+    },
+    "Cartumante": {
+      "handle": "cartumante",
+      "source": "https://www.catarse.com.br/caixadequadrinhos"
+    },
+    "Cássia Dempsey": {
+      "handle": "akirustudio",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B16"
+    },
+    "Cherry": {
+      "handle": "cherrycherry.art",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E17"
+    },
+    "Chungie": {
+      "handle": "chungie_art",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J15"
+    },
+    "Cinthia Saty": {
+      "handle": "cinthiasaty",
+      "source": "https://www.behance.net/gallery/224323809/Tarsilinha-o-filme-Background-Design"
+    },
+    "Clarissa Paiva": {
+      "handle": "clarissapaiva",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A04"
+    },
+    "Cruella Ateliê": {
+      "handle": "cruellaatelie",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J16"
+    },
+    "Daieny Schuttz": {
+      "handle": "daienyschuttz",
+      "source": "https://daieny.carrd.co/"
+    },
+    "Daniê": {
+      "handle": "dan.m.a.g",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A18"
+    },
+    "Deba": {
+      "handle": "deba_ilustra",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N18"
+    },
+    "Defeito de Fábrica": {
+      "handle": "defeito_de_fabrica",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K34"
+    },
+    "Denise Ilustra": {
+      "handle": "deniseilustra",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B36"
+    },
+    "devaneioshq": {
+      "handle": "devaneioshq",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B35"
+    },
+    "Dharilya": {
+      "handle": "dharilya",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A27-28"
+    },
+    "Doki Rosi": {
+      "handle": "dokirosi",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A21-22"
+    },
+    "Ea Damaia": {
+      "handle": "eadamaia",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M14"
+    },
+    "Éster": {
+      "handle": "ester.tomdecha",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B26"
+    },
+    "Fefa Ilustras": {
+      "handle": "fefailustras",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D27"
+    },
+    "Felipe Mikha": {
+      "handle": "mikhairon",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N15"
+    },
+    "Fernando Goni": {
+      "handle": "fgoni",
+      "source": "https://www.fernandogoni.com.br/"
+    },
+    "Ferrante": {
+      "handle": "ferranteartes",
+      "source": "https://linktr.ee/ferranteartes"
+    },
+    "Fonseca": {
+      "handle": "gfonsecarts",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J03"
+    },
+    "Gabriel Garcia": {
+      "handle": "gabsgarcia_hq",
+      "source": "https://linktr.ee/gabsgarcia_hq"
+    },
+    "Gem.i.ni": {
+      "handle": "gem.i.ni",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B06"
+    },
+    "Ghostly.webp": {
+      "handle": "ghostly.webp",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M17"
+    },
+    "Gio Guimaraes": {
+      "handle": "gioguimarts",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J26"
+    },
+    "Guethe Art": {
+      "handle": "guetheart",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M17"
+    },
+    "Gui Lipari": {
+      "handle": "guilipari",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A07-08"
+    },
+    "Gui Lorandi": {
+      "handle": "lojamonstra",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A14"
+    },
+    "Guilherme MATCH": {
+      "handle": "yohke",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M24"
+    },
+    "Gustavo Nascimento": {
+      "handle": "comicsliverpool",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D15"
+    },
+    "Haruh": {
+      "handle": "ha_ruh",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A16"
+    },
+    "Hataoh": {
+      "handle": "hataaoh",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B24"
+    },
+    "Hazu": {
+      "handle": "hazwqste",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N07"
+    },
+    "Helena Cunha": {
+      "handle": "helenacunhas",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D33"
+    },
+    "Huiolla": {
+      "handle": "huiolla",
+      "source": "https://www.ivoox.com/podcast-xwars_sq_f11204169_6.html"
+    },
+    "Hyamara Ilustrações": {
+      "handle": "hyacspen",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N07"
+    },
+    "ilustraemi": {
+      "handle": "ilustraemi",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K37"
+    },
+    "ilustrara": {
+      "handle": "ilustrara",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M13"
+    },
+    "Ilustrauma": {
+      "handle": "ilustrauma",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J33"
+    },
+    "Ira Fook": {
+      "handle": "ira.fook",
+      "source": "https://www.teapaw.org/ira_fook_"
+    },
+    "Izadora Lima": {
+      "handle": "doraizzza",
+      "source": "https://linktr.ee/doraizzza"
+    },
+    "jack azulita": {
+      "handle": "themoniojack",
+      "source": "https://www.blucher.com.br/autores/jack-azulita"
+    },
+    "Janis": {
+      "handle": "jaaaaanis",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J06"
+    },
+    "Jéssica Góes": {
+      "handle": "jessicargoes",
+      "source": "https://ccxp.com.br/lineup-av/275579607/jessica-goes/"
+    },
+    "Jey Nunes": {
+      "handle": "oi.jey",
+      "source": "https://ccxp.com.br/lineup-av/275579370/jey-nunes/"
+    },
+    "Jezz Farias": {
+      "handle": "putzjubileu",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K25"
+    },
+    "Joco": {
+      "handle": "thejoco",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K35"
+    },
+    "Johnuribe": {
+      "handle": "jonathan_uribe_id",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J29-30"
+    },
+    "Joninha": {
+      "handle": "joninhaart",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J05"
+    },
+    "Jujikatk": {
+      "handle": "jujikatk",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B18"
+    },
+    "Juli Canton": {
+      "handle": "jujuli.art_",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B26"
+    },
+    "Juliana Lossio Art": {
+      "handle": "julianalossioart",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B03"
+    },
+    "Juliano Sousa": {
+      "handle": "julianodesousa",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A35"
+    },
+    "Julius Galhardo Ckvalheiyro": {
+      "handle": "juliusartstudio",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J28"
+    },
+    "Jun Sugiyama": {
+      "handle": "junraiya",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N17"
+    },
+    "Kabral": {
+      "handle": "__kabral",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J25"
+    },
+    "Kai Sodré": {
+      "handle": "wickedgentleman",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A37"
+    },
+    "Kaiju": {
+      "handle": "kaijueditora",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B19-20"
+    },
+    "Kaokki": {
+      "handle": "kaokki_art",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J14"
+    },
+    "Karol Cunha art": {
+      "handle": "karolcunha.art",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B03"
+    },
+    "Kethy Ilustra": {
+      "handle": "kethyilustra",
+      "source": "https://viralist.ai/instagram/creators/kethyilustra"
+    },
+    "Kikomauriz": {
+      "handle": "kikomauriz",
+      "source": "https://linktr.ee/kikomauriz/"
+    },
+    "Kiolilo": {
+      "handle": "kiolilo_",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D26"
+    },
+    "Koto": {
+      "handle": "kotirinhas",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B15"
+    },
+    "Kris Zullo": {
+      "handle": "kriszullo",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N35"
+    },
+    "Kurama (Kyuu)": {
+      "handle": "kyuumangaka",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M16",
+      "scope": "Perfil compartilhado da dupla"
+    },
+    "Kuromih0": {
+      "handle": "_kuromih0",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B15"
+    },
+    "Lari Cistia": {
+      "handle": "larisugarneko",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B18"
+    },
+    "Larissa Palmieri": {
+      "handle": "larissapalmieri",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N23"
+    },
+    "Lark": {
+      "handle": "larkness_",
+      "source": "https://ccxp.com.br/lineup-av/275579226/lark/"
+    },
+    "Lau Mazzo": {
+      "handle": "laumazzooo",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K36"
+    },
+    "Laura Jardim": {
+      "handle": "__laurajardim",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M35"
+    },
+    "Laurart’s": {
+      "handle": "_laurarts_23",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K27"
+    },
+    "Leo Ceszar": {
+      "handle": "leoceszar",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E25"
+    },
+    "Leon": {
+      "handle": "oclubedacriacajunkie",
+      "source": "https://2020.butantagibicon.com.br/category/beco/charge/page/2/",
+      "scope": "Perfil do quadrinho"
+    },
+    "Lil Curto": {
+      "handle": "lilcurto",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E07"
+    },
+    "linhadotrem": {
+      "handle": "linhadotrem",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N13"
+    },
+    "Lipe Diaz": {
+      "handle": "lipediazart",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B17"
+    },
+    "Little Witch Ana": {
+      "handle": "little_witch_ana",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J33"
+    },
+    "Luah Garcia": {
+      "handle": "luahgar",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D34"
+    },
+    "Luana Cristini": {
+      "handle": "aluanacristini",
+      "source": "https://www.catarse.com.br/axiomavetiti2"
+    },
+    "Mani": {
+      "handle": "ilustramani",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K26"
+    },
+    "Manu Sena": {
+      "handle": "amanusena",
+      "source": "https://www.agazeta.com.br/hz/cultura/quadrinhos-capixabas-artistas-ganham-espaco-na-ccxp-e-eventos-agitam-o-es-1225"
+    },
+    "Marcel Bartholo": {
+      "handle": "bartholomarcel",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D14"
+    },
+    "Marcel Ibaldo": {
+      "handle": "terexhq",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K33"
+    },
+    "Marcelli Ibaldo": {
+      "handle": "marcelli.ibaldo",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K33"
+    },
+    "Marco A Cortez": {
+      "handle": "marcoa.cortez",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N27"
+    },
+    "Marcus Leopoldino": {
+      "handle": "riscoeditora",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M33",
+      "scope": "Editora Risco"
+    },
+    "Mareoflores": {
+      "handle": "mareoflores",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J27"
+    },
+    "MARI": {
+      "handle": "mari.delimarezende",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A26"
+    },
+    "Mari Santtos": {
+      "handle": "mari_santtos",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E27"
+    },
+    "Mariane Gusmão": {
+      "handle": "marypotts",
+      "source": "https://www.catarse.com.br/prevenda_celeste"
+    },
+    "Marilia Aguiar": {
+      "handle": "mariliaaguiarte",
+      "source": "https://pt.wikipedia.org/wiki/Mar%C3%ADlia_Aguiar"
+    },
+    "Marina Schenkel": {
+      "handle": "schenkel.art",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J06"
+    },
+    "Mary": {
+      "handle": "artofmaryg",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K24"
+    },
+    "Matheus Mattos": {
+      "handle": "aventurasdoberry",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N38"
+    },
+    "Meka": {
+      "handle": "meka_ssi",
+      "source": "https://ccxp.com.br/lineup-av/275578886/meka/"
+    },
+    "Melissa Garabeli": {
+      "handle": "melissa_garabeli",
+      "source": "https://screamyell.com.br/site/2020/05/06/quadrinhos-doce-jazz-cafe-espacial-17-love-kills-e-space-dumplins/"
+    },
+    "Mhorgana Alessandra": {
+      "handle": "mhorganaalessandra",
+      "source": "https://ccxp.com.br/lineup-av/275579548/mhorgana-alessandra/"
+    },
+    "Mig Mendes": {
+      "handle": "migmendesreis",
+      "source": "https://ccxp.com.br/lineup-av/275578867/mig-mendes/"
+    },
+    "Mochi": {
+      "handle": "mochironmochi",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M15"
+    },
+    "Mushi Indeciso": {
+      "handle": "mushi.indeciso",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K07"
+    },
+    "Nagai Nagi": {
+      "handle": "nagai13",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B06"
+    },
+    "Natacha Leonelo": {
+      "handle": "natacha_leonelo_films",
+      "source": "https://ccxp.com.br/lineup-av/275579742/natacha-leonelo/"
+    },
+    "Natália Prata": {
+      "handle": "nyatche",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B08"
+    },
+    "Nathanna Érica": {
+      "handle": "theartofnathannaerica",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D06"
+    },
+    "Nerdola Comics": {
+      "handle": "nerdolacomics",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B28"
+    },
+    "Nirvs": {
+      "handle": "nirvsantos",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M13"
+    },
+    "Normolos": {
+      "handle": "normolos",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K38"
+    },
+    "Nycolas Di": {
+      "handle": "nycolas.di",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N05"
+    },
+    "Papoulas Douradas": {
+      "handle": "papoulasdouradas",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B23"
+    },
+    "Partes": {
+      "handle": "partes.art",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A06"
+    },
+    "Pedro Sotto": {
+      "handle": "pedropaulosotto",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J25"
+    },
+    "Phellip Willian": {
+      "handle": "phellipwillian",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M01-02"
+    },
+    "Pistashi": {
+      "handle": "postosho",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D15"
+    },
+    "Pri Mizuh": {
+      "handle": "pri_mizuh",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D28"
+    },
+    "Prips": {
+      "handle": "pr1ps",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A09-10"
+    },
+    "Pris Gallicchio": {
+      "handle": "prisgallicchio",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D24"
+    },
+    "Purin Naka": {
+      "handle": "purin_naka",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K36"
+    },
+    "Rafael Marçal": {
+      "handle": "rafaelmarcal",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M27"
+    },
+    "Rebeca Melo": {
+      "handle": "beca.cm",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J07"
+    },
+    "Ren Nolasco": {
+      "handle": "ren_nolasco",
+      "source": "https://rennolasco.com/sobre-mim/"
+    },
+    "Renata C B Lzz - Loucas Historinhas": {
+      "handle": "loucashistorinhas",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E27"
+    },
+    "Rick Troula": {
+      "handle": "ricktroula",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A36"
+    },
+    "Rod Freitas": {
+      "handle": "rodrigofcfreitas",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N38"
+    },
+    "S. Bittencourt": {
+      "handle": "s_bittencourt_",
+      "source": "https://ccxp.com.br/lineup-av/275578976/s-bittencourt/"
+    },
+    "Sailorjubs - Pompomtiras": {
+      "handle": "pompomzins",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A23"
+    },
+    "SANTTOS": {
+      "handle": "santtos.artist",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A39-40"
+    },
+    "Sayuritake": {
+      "handle": "sayuritake",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B05"
+    },
+    "Sou Petrus": {
+      "handle": "sou_petrus",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E07"
+    },
+    "Sunny Moum": {
+      "handle": "sunnymoum",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B13"
+    },
+    "Thamiris Soares": {
+      "handle": "_thamirissoares",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D27"
+    },
+    "Toni, le Fou / Zu Rodrigues": {
+      "handle": "toni_le_fou",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J36"
+    },
+    "Ture": {
+      "handle": "turetastico",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=E26"
+    },
+    "tutubola": {
+      "handle": "tutus.sketchbook",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=K15"
+    },
+    "VeronezLES": {
+      "handle": "veronezles",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=H01"
+    },
+    "Vi Marchetti": {
+      "handle": "vi_marchetti",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B25"
+    },
+    "Wagner LOUD": {
+      "handle": "w.loud",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A13"
+    },
+    "Wes Samp": {
+      "handle": "westrips.br",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M31-32"
+    },
+    "Wuta-Tumaki": {
+      "handle": "wutatumaki",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A25"
+    },
+    "YissopiArt": {
+      "handle": "yissopiart",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B16"
+    },
+    "Yoshi Itice": {
+      "handle": "yoshiitice",
+      "source": "https://podcasts.apple.com/us/podcast/pixta-me/id1785997868"
+    },
+    "Yuriico": {
+      "handle": "yuriico_",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=J15"
+    },
+    "Yuu (Kyuu)": {
+      "handle": "kyuumangaka",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=M16",
+      "scope": "Perfil compartilhado da dupla"
+    },
+    "AOW Studio": {
+      "handle": "aow_studios",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=B24"
+    },
+    "Dreamer Estúdio Criativo": {
+      "handle": "dreamer.ecriativo",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A17"
+    },
+    "Estúdio Molotov HQ": {
+      "handle": "molotovhq",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N36"
+    },
+    "Mordida Store": {
+      "handle": "mordida_store",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=A16"
+    },
+    "Pipoca & Nanquim": {
+      "handle": "zagaiada",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=D09-10"
+    },
+    "Quadrinhos A2": {
+      "handle": "paulocrumbim",
+      "source": "https://quadrinhos.art/festivais/ccxp-2026/?mesa=N16"
+    },
+    "Pedro Cobiaco": {
+      "handle": "pedrocobiaco",
+      "source": "https://thisisitcomics.substack.com/p/introducing-the-pedro-cobiaco-variant"
     }
   }
 }
