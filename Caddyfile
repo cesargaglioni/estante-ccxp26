@@ -13,10 +13,11 @@
 		-Server
 	}
 
-	# Página e service worker sempre revalidados; o resto é versionado por ?v=N.
-	@fresh path / /index.html /feira-sw.js
+	# Página, service worker e dados sempre revalidados (ETag/Last-Modified).
+	# Os dados podem mudar sem trocar o ?v=N; o resto é versionado.
+	@fresh path / /index.html /feira-sw.js *.json
 	header @fresh Cache-Control "no-cache"
-	@static not path / /index.html /feira-sw.js
+	@static not path / /index.html /feira-sw.js *.json
 	header @static Cache-Control "public, max-age=86400"
 
 	file_server

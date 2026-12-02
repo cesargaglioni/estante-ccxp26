@@ -47,4 +47,5 @@ jobs:
           check "/catalog.json?v=10"
           check "/feira.json?v=10"
           curl -sI http://localhost:8080/ | grep -i '^cache-control: no-cache'
+          curl -sI "http://localhost:8080/feira.json?v=10" | grep -i "^cache-control: no-cache"
           curl -sI "http://localhost:8080/feira-sw.js?v=10" | grep -i '^content-type: text/javascript'
