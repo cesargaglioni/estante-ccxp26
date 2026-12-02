@@ -1,0 +1,71 @@
+name: Guia no ar
+
+# Checagem externa grátis (repositório público) de https://estante26.vercel.app durante a feira.
+# Se falhar, o GitHub manda e-mail para quem fez o último commit deste arquivo na main
+# (Settings > Notifications > Actions: "Only notify for failed workflows").
+# Agendamentos só rodam a partir da branch padrão (main) e podem atrasar alguns minutos.
+
+on:
+  schedule:
+    # A cada 10 minutos, de 2 a 7 de dezembro (UTC), cobrindo a CCXP26 (3 a 6/12).
+    - cron: "*/10 * 2-7 12 *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Página, dados e cópia offline respondem e combinam
+        env:
+          SITE: https://estante26.vercel.app
+        run: |
+          node --input-type=module <<'EOF'
+          const site = process.env.SITE;
+          const fail = message => { console.log("::error::" + message); process.exitCode = 1; };
+          async function get(path) {
+            const started = Date.now();
+            for (let attempt = 1; attempt <= 3; attempt++) {
+              try {
+                const response = await fetch(site + path, {redirect: "manual", signal: AbortSignal.timeout(15000)});
+                const body = await response.text();
+                console.log(`${path} ${response.status} ${body.length} bytes ${Date.now() - started} ms`);
+                return {response, body};
+              } catch (error) {
+                console.log(`${path} tentativa ${attempt}: ${error.message}`);
+                await new Promise(resolve => setTimeout(resolve, 5000));
+              }
+            }
+            fail(`${path} não respondeu`);
+            return {};
+          }
+          const ok = ({response}, path) => {
+            if (!response) return false;
+            if (response.status !== 200) { fail(`${path} respondeu ${response.status} (o guia offline rejeita redirecionamento)`); return false; }
+            return true;
+          };
+
+          const home = await get("/");
+          const generation = /data-guide-generation="(\d+)"/.exec(home.body ?? "")?.[1];
+          if (ok(home, "/")) {
+            if (!generation || !home.body.includes('id="fair-stops"')) fail("A página inicial não parece o guia (sem geração ou sem Minhas paradas)");
+          }
+          if (generation) {
+            const v = "?v=" + generation;
+            const sw = await get("/feira-sw.js");
+            if (ok(sw, "/feira-sw.js") && !sw.body.includes("offline-model.js" + v)) fail("feira-sw.js não é da mesma geração da página");
+            const model = await get("/offline-model.js" + v);
+            if (ok(model, "/offline-model.js") && !model.body.includes("const generation = " + generation + ";")) fail("offline-model.js não é da mesma geração da página");
+            for (const [path, check] of [
+              ["/feira.json" + v, json => Array.isArray(json.events) && json.events.length > 0 && json.locations],
+              ["/catalog.json" + v, json => Array.isArray(json.people) && json.people.length > 0]
+            ]) {
+              const result = await get(path);
+              if (!ok(result, path)) continue;
+              try { if (!check(JSON.parse(result.body))) fail(`${path} veio sem os dados esperados`); }
+              catch { fail(`${path} não é JSON válido`); }
+            }
+          }
+          EOF

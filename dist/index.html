@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="pt-BR" data-guide-generation="18"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Guia de quadrinhos da CCXP26: bibliografias, lançamentos, mesas e fontes."><title>Estante CCXP26 • Guia de quadrinhos</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffe569"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Estante 26"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="stylesheet" href="style.css?v=18">
 <link rel="stylesheet" href="catalog-layout.css?v=18">
+<style>.fair-boot .hero,.fair-boot .criteria,.fair-boot .visitor-info,.fair-boot .site-footer,.fair-boot:not(.fair-boot-search) .catalog{display:none}</style>
+<script>
+/* Abertura sem salto: no celular (ou com link do Modo Feira) a tela da feira só aparece depois que a agenda
+   carrega. Até lá a capa do catálogo ficava visível e a página inteira pulava. Esta marca esconde a capa desde
+   o primeiro quadro, com a mesma regra do roteador (fair-ui.js), e sai quando o roteador assume. */
+(()=>{const raw=location.hash.slice(1),day=/^(agenda|autografos)=\d{4}-\d{2}-\d{2}$/.exec(raw);
+let s=day?day[1]:raw.startsWith("mapa=")?"mapa":raw.startsWith("lista=")?"lista":raw;
+if(!raw&&matchMedia("(max-width: 620px)").matches)s="hoje";
+const search=s==="busca-feira"||s==="feira";
+if(!search&&!["hoje","autografos","agenda","mapa","rota","descobrir","paradas","lista"].includes(s)&&!/^(evento|obra|artista)=/.test(s))return;
+const root=document.documentElement;root.classList.add("fair-mode","fair-boot");if(search)root.classList.add("fair-boot-search");
+let watch;const done=()=>{watch?.disconnect();removeEventListener("hashchange",done,true);root.classList.remove("fair-mode","fair-boot","fair-boot-search");};
+addEventListener("hashchange",done,true);
+const routed=()=>document.body.classList.contains("fair-mode")&&(done(),true);
+addEventListener("DOMContentLoaded",()=>{if(routed())return;watch=new MutationObserver(routed);watch.observe(document.body,{attributes:true,attributeFilter:["class"]});},{once:true});})();
+</script>
 <script defer src="uso.js?v=18"></script>
 <script defer src="fair-model.js?v=18"></script>
 <script defer src="edition-model.js?v=18"></script>
