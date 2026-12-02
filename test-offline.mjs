@@ -47,13 +47,16 @@ const realm = createContext({
     assert.ok(OfflineGuide.inventory(scope).some(entry=>entry.url===url(path)));
     runInContext(modelSource,realm);
   },
-  caches,fetch:fetchLocal,URL,Response,Headers,Date
+  caches,fetch:fetchLocal,URL,Response,Headers,Date,
+  // Worker timers run ten times faster here.
+  setTimeout:(fn,ms)=>setTimeout(fn,ms/10)
 });
 runInContext(workerSource,realm);
 
+const background = [];
 function serve(path,mode='cors',method='GET') {
   let response;
-  listeners.get('fetch')({request:{url:url(path),method,mode},respondWith:p=>{response=p;}});
+  listeners.get('fetch')({request:{url:url(path),method,mode},respondWith:p=>{response=p;},waitUntil:p=>{background.push(p);}});
   return response;
 }
 async function prepare() {
@@ -216,4 +219,20 @@ assert.equal(serve(OfflineGuide.dataPaths.catalog,'cors','POST'),undefined);
 const restored=new Response('fresh');reply=()=>restored;
 assert.equal(await serve(OfflineGuide.dataPaths.catalog),restored);
 assert.equal(OfflineGuide.fromCache(restored),false);
-console.log('Guia offline: publicação atômica, gerações antigas, atualização concorrente, escopo, dados e recuperação após falhas.');
+
+// A network that accepts the connection but never answers must not hide a ready copy.
+const stalled = Promise.withResolvers();
+reply=()=>stalled.promise;background.length=0;
+assert.match(await (await index()).text(),/id="fair-stops"/,'a stalled network falls back to the saved home');
+const stalledData=await serve(OfflineGuide.dataPaths.catalog);
+assert.ok(OfflineGuide.fromCache(stalledData),'stalled data comes from the copy and is marked as cached');
+assert.ok(background.length>0,'the network request keeps running in the background');
+let settled=false;
+const noCopy=serve('./catalog.json?v=absent').then(response=>{settled=true;return response;});
+await new Promise(resolve=>setTimeout(resolve,600));
+assert.equal(settled,false,'without a matching copy keep waiting for the network');
+const late=new Response('late but current');stalled.resolve(late);
+assert.equal(await noCopy,late);
+await Promise.all(background);
+
+console.log('Guia offline: rede travada, publicação atômica, gerações antigas, atualização concorrente, escopo, dados e recuperação após falhas.');

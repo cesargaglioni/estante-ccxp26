@@ -277,14 +277,26 @@ applyMedia();
 for(const id of filterIds)$(id).addEventListener(id==="query"?"input":"change",()=>{limit=24;render()});
 $("more").addEventListener("click",()=>{limit+=24;render()});
 $("download").addEventListener("click",()=>{if(data)csv()});
+// Data edits keep the same ?v=, so always revalidate; give up on a stalled network.
 async function readJSON(kind){
+ const stop=new AbortController(), timer=setTimeout(()=>stop.abort(),15000);
  try{
-  const response=await fetch(OfflineGuide.dataPaths[kind]);
+  const response=await fetch(OfflineGuide.dataPaths[kind],{cache:"no-cache",signal:stop.signal});
   if(response.ok){
    const json=await response.json();
-   if(OfflineGuide.validData(kind,json))return {json,state:OfflineGuide.fromCache(response)?"cached":"current"};
+   if(OfflineGuide.validData(kind,json)){
+    // One hand-edited session without a usable date must not break the agenda.
+    if(kind==="fair")json.events=json.events.filter(e=>{
+     const ok=/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&(!e.time||/^\d{1,2}:\d{2}$/.test(e.time));
+     if(!ok)console.error("Sessão ignorada por data ou horário inválido: "+e.id);
+     return ok;
+    });
+    return {json,state:OfflineGuide.fromCache(response)?"cached":"current"};
+   }
+   console.error("Dados inválidos em "+kind);
   }
- }catch{}
+ }catch(e){console.error(e)}
+ finally{clearTimeout(timer)}
  return {json:null,state:"unavailable"};
 }
 // Both deferred UI scripts must be available before the catalog is rendered.
@@ -315,7 +327,8 @@ Promise.all([readJSON("catalog"),readJSON("fair")]).then(([catalogResponse,fairR
    w.editorial.detail,w.editorial.originLabel,w.editorial.typeLabel,otherCredits(w),...editionIndex.locations(w).map(l=>l.place),
    ...editionIndex.appointments(w).map(e=>e.place),...genresOf(w)].join(" "));
  }
- FairUI.init(fair,sources);
+ // A broken fair entry must not take the catalog down with it.
+ try{FairUI.init(fair,sources)}catch(e){console.error(e);FairUI.init(null,{...sources,fair:"unavailable"})}
  for(const p of data.people)p.works.sort(order);
  const countries=[...new Set(data.people.map(profileCountry))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
  for(const c of countries){const opt=text("option",c);opt.value=c;$("country").append(opt)}
@@ -328,7 +341,7 @@ Promise.all([readJSON("catalog"),readJSON("fair")]).then(([catalogResponse,fairR
  $("coverage").textContent="Recorte em "+data.asOf+". "+withWorks+" de "+data.people.length+" perfis têm pelo menos uma obra verificada. A meta é de até cinco registros recentes por autor; quando a cronologia ou o catálogo não são públicos, a seleção é parcial. Perfis sem obra permanecem no índice. Uma obra com coautores pode aparecer mais de uma vez na visão por créditos. Instagram: "+Object.keys(instagram).length+" fichas com perfil identificado. Sem @ não significa ausência de conta.";
  if(data.review?.scope)$("coverage").append(" Revisão de "+data.review.date+": "+data.review.scope);
  render();FairUI.update();
-}).catch(()=>{$("results").textContent="Não foi possível carregar o catálogo. Recarregue a página para tentar de novo."});
+}).catch(e=>{console.error(e);$("results").textContent="Não foi possível carregar o catálogo. Recarregue a página para tentar de novo."});
 }, {once:true});
 
 /* Atalhos de busca e buscas recentes (ficam só neste navegador) */

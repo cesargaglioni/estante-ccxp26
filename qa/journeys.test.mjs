@@ -456,3 +456,31 @@ test('compras sob dois links antigos preservam seus valores individuais após du
   assert.deepEqual(app.savedStorage()[key],{[first]:0});
 });
 
+
+test('lista pessoal danificada não derruba o guia nem bloqueia novas paradas',async t=>{
+  for(const damaged of ['{texto quebrado',[1],{'obra:x|y':null}]){
+    const app=await openGuide(t,{storage:{'estante26-roteiro-v1':damaged}});
+    assert.doesNotMatch(app.one('#results').textContent,/Não foi possível/);
+    app.one('[data-tab="work"]').click();
+    app.input('#query','Metal Hero');
+    app.one('#grid article [data-save-id]').click();
+    assert.doesNotMatch(app.one('#fair-notice').textContent,/não guarda/);
+    const stored=app.savedStorage()['estante26-roteiro-v1'];
+    assert.equal(Object.values(stored).filter(item=>item&&typeof item==='object'&&!Array.isArray(item)).length,1);
+    if(!Array.isArray(damaged)&&typeof damaged==='object')continue;
+    assert.deepEqual(app.savedStorage()['estante26-roteiro-v1-recuperacao'],damaged,'keep the unreadable list for recovery');
+  }
+});
+
+test('uma sessão sem data é ignorada e o catálogo e a agenda continuam',async t=>{
+  let dropped;
+  const app=await openGuide(t,{route:'#agenda',editData:(name,data)=>{
+    if(name!=='feira.json')return;
+    dropped=data.events[0].id;
+    delete data.events[0].date;
+  }});
+  assert.doesNotMatch(app.one('#results').textContent,/Não foi possível/);
+  assert.ok(app.many('#grid article').length>0);
+  assert.ok(app.many('#agenda-items > *').length>0);
+  assert.ok(dropped);
+});

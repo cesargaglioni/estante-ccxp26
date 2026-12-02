@@ -3,7 +3,15 @@ const FairUI=(()=>{
  const key="estante26-roteiro-v1", badStorage=()=>{ $("fair-notice").textContent="Este navegador não guarda paradas entre visitas."; };
  let deck={}, mapTable="", zoom=matchMedia("(pointer:coarse)").matches?1.5:1, screen="", ready=false;
  const saved=SavedStops.open({
-  read:()=>JSON.parse(localStorage.getItem(key)||"{}")||{},
+  read:()=>{
+   const raw=localStorage.getItem(key);
+   let value;
+   try{value=JSON.parse(raw||"{}")}catch{}
+   if(value && typeof value==="object" && !Array.isArray(value))return value;
+   // Unreadable list: keep a copy for recovery and start over instead of blocking every save.
+   if(raw){try{localStorage.setItem(key+"-recuperacao",raw)}catch{}}
+   return {};
+  },
   write:items=>localStorage.setItem(key,JSON.stringify(items)),
   canonicalId:id=>Editions.id(id)
  });

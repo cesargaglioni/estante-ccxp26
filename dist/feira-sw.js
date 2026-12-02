@@ -74,11 +74,24 @@ async function fallback(url, kind, legacyOnly) {
   }
 }
 
-async function serve(request, entry, url) {
+// A network that connects but never answers (crowded venue) must not hide a ready copy.
+const slowNetwork = 4000;
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function serve(event, entry, url) {
   let response;
   let error;
   try {
-    response = await fetch(request);
+    const network = fetch(event.request);
+    response = await Promise.race([network, wait(slowNetwork)]);
+    if (!response) {
+      const copy = await fallback(url, entry.kind, false).catch(() => undefined);
+      if (copy) {
+        event.waitUntil(network.catch(() => undefined));
+        return copy;
+      }
+      response = await network;
+    }
     if (response.redirected) return response;
     if (!recoverable.has(response.status)) {
       // The static host ignores cache-busting queries. An old HTML page needs its matching assets.
@@ -104,5 +117,5 @@ self.addEventListener("fetch", event => {
   const navigation = event.request.mode === "navigate" && (url.pathname === homeURL.pathname || url.pathname === indexPath);
   const entry = navigation ? start : resources.get(url.pathname);
   if (!entry || (!navigation && entry.kind === "index")) return;
-  event.respondWith(serve(event.request, entry, navigation ? home : url.href));
+  event.respondWith(serve(event, entry, navigation ? home : url.href));
 });
