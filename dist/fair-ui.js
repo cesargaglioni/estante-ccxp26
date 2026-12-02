@@ -1,7 +1,7 @@
 "use strict";
 const FairUI=(()=>{
  const key="estante26-roteiro-v1", badStorage=()=>{ $("fair-notice").textContent="Este navegador não guarda paradas entre visitas."; };
- let deck={}, mapTable="", zoom=matchMedia("(pointer:coarse)").matches?1.5:1, screen="", ready=false;
+ let initialized=false, deck={}, mapTable="", zoom=matchMedia("(pointer:coarse)").matches?1.5:1, screen="", ready=false;
  const saved=SavedStops.open({
   read:()=>JSON.parse(localStorage.getItem(key)||"{}")||{},
   write:items=>localStorage.setItem(key,JSON.stringify(items)),
@@ -188,11 +188,12 @@ const FairUI=(()=>{
   if(target!==null)add(box,navLink("Ver agenda de "+dayLabel(shown[0].date),"#agenda="+shown[0].date));
   const eventCard=e=>{
    const card=text("article",undefined,"event-card");
+   const stamp=(target!==null?dayLabel(e.date)+" · ":"")+sessionTime(e)+" · "+e.kind;
    if(e.accessSteps?.length){
-    add(card,text("h4",e.who),e.work?text("p",e.work):null);
+    add(card,text("p",stamp,"event-time"),text("h4",e.who),e.work?text("p",e.work):null);
+    if(e.accessKind==="pulseira")add(card,text("span","Pulseira","badge access-badge"));
     showAccessSteps(card,e.accessSteps);
    }else{
-    const stamp=(target!==null?dayLabel(e.date)+" · ":"")+sessionTime(e)+" · "+e.kind;
     add(card,text("p",stamp,"event-time"),text("h4",e.who),e.work?text("p",e.work):null,text("p",e.place,"event-place"),text("p",e.access,"subtle"));
    }
    if(e.gateSource)add(card,link("Horários de entrada da CCXP",e.gateSource));
@@ -237,6 +238,7 @@ const FairUI=(()=>{
  let mapError="";
  function drawMap(){
   const svg=$("map-svg");svg.replaceChildren();
+  if(!ready){$("map-message").textContent=initialized?"As mesas não carregaram. Recarregue com internet ou abra a planta oficial em PDF, logo abaixo do mapa.":"Carregando as mesas…";return;}
   const fav=new Set(savedTables().flatMap(Fair.tables));
   const selects=Fair.tables(mapTable), showFav=$("only-saved").checked;
   for(const [t,x,y] of [["A",39,185],["B",39,332],["C",447,255],["D",551,185],["E",551,332],["F",965,185],["G",965,332],["H",1120,185],["I",1126,332],["J",1246,185],["K",1246,332],["L",1651,255],["M",1751,185],["N",1751,332]]){
@@ -385,7 +387,7 @@ const FairUI=(()=>{
   if(screen==="hoje")$("agenda-day").value="hoje";
   if(["agenda","autografos"].includes(screen))$("agenda-day").value=schedule?schedule[2]:"";
   if(!$("fair-agenda").hidden)agenda();
-  PocketUI.setPage(screen,deck);
+  PocketUI.setPage(screen,deck);redrawPromo();
   if(["mapa","rota"].includes(screen)){
    if(raw.startsWith("mapa=")){
     let code="";
@@ -400,8 +402,16 @@ const FairUI=(()=>{
  }
  const cacheHome=new URL("./",location.href).href;
  let offlineCopy;
+ const promoKey="estante26-offline-aviso";
+ let promoDismissed=false;
+ try{promoDismissed=localStorage.getItem(promoKey)==="1";}catch{}
+ function redrawPromo(){
+  const supported="serviceWorker" in navigator&&"caches" in window;
+  $("offline-promo").hidden=!supported||promoDismissed||Boolean(offlineCopy?.current)||!["hoje","busca-feira","feira"].includes(screen)||$("feira").hidden;
+ }
  function redrawOffline(){
   $("offline-badge").hidden=!offlineCopy?.current;
+  redrawPromo();
   if(!offlineCopy)return;
   if(!offlineCopy.current){
    $("offline-note").textContent="Há uma cópia anterior neste aparelho. Conecte-se para atualizar o guia offline.";
@@ -415,8 +425,8 @@ const FairUI=(()=>{
   if(!offlineCopy){offlineCopy=copy;redrawOffline();}
  }
  async function enableOffline(){
-  const btn=$("offline-save");btn.disabled=true;
-  $("offline-note").textContent="Preparando cópia para uso offline…";
+  const btn=$("offline-save"),promoBtn=$("offline-promo-save");btn.disabled=true;promoBtn.disabled=true;
+  $("offline-note").textContent="Preparando cópia para uso offline…";$("offline-promo-text").textContent="Preparando cópia para uso offline…";
   try {
    const workerURL=new URL(OfflineGuide.workerPath,cacheHome).href;
    const registration=await navigator.serviceWorker.register(workerURL,{updateViaCache:"none"});
@@ -442,11 +452,11 @@ const FairUI=(()=>{
     worker.postMessage({kind:"PREPARE"},[channel.port2]);
    });
    offlineCopy={current:true,savedAt};redrawOffline();
-  }catch{$("offline-note").textContent="O guia offline não foi atualizado. Com internet, tente novamente. Você também pode baixar a lista de paradas ou a rota em texto.";}
-  finally{btn.disabled=false;}
+  }catch{$("offline-note").textContent="O guia offline não foi atualizado. Com internet, tente novamente. Você também pode baixar a lista de paradas ou a rota em texto.";$("offline-promo-text").textContent="O guia offline não foi preparado. Com internet, tente novamente.";}
+  finally{btn.disabled=false;promoBtn.disabled=false;}
  }
  function init(json,availability){
-  deck=json??{};ready=Boolean(json);
+  deck=json??{};ready=Boolean(json);initialized=true;
   const complete=availability?.catalog==="current"&&availability?.fair==="current";
   if(!ready)note(availability?.catalog==="unavailable"
    ?"O catálogo, a agenda e os locais de venda não carregaram."
@@ -458,6 +468,8 @@ const FairUI=(()=>{
   updateSaveButtons();if(["mapa","rota"].includes(screen))drawMap();if(screen==="paradas")stops();PocketUI.setPage(screen,deck);
  }
  const b=$("offline-save");b.addEventListener("click",enableOffline);
+ $("offline-promo-save").addEventListener("click",enableOffline);
+ $("offline-promo-close").addEventListener("click",()=>{promoDismissed=true;try{localStorage.setItem(promoKey,"1");}catch{}redrawPromo();});
  $("export-stops").addEventListener("click",exportStops);
  $("agenda-day").addEventListener("change",()=>{
   const day=$("agenda-day").value;
