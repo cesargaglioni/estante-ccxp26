@@ -10,7 +10,7 @@ const settle = () => new Promise(resolve=>setImmediate(resolve));
 const legacy = JSON.parse(await readFile(new URL('./saved-v8.json',import.meta.url),'utf8'));
 
 // Load the shipped entry point and scripts in document order with real JSON and isolated storage.
-async function openGuide(t,{route='',mobile=true,storage={},now='2026-12-02T14:00:00-03:00',noAgenda=false,editData,cached=[]}={}) {
+async function openGuide(t,{route='',mobile=true,storage={},now='2026-12-02T14:00:00-03:00',noAgenda=false,editData,cached=[],before}={}) {
   const console = new VirtualConsole();
   const errors = [];
   console.on('jsdomError',error=>errors.push(error.message));
@@ -45,6 +45,7 @@ async function openGuide(t,{route='',mobile=true,storage={},now='2026-12-02T14:0
     if(!this.download)return regularClick.call(this);
   };
   for(const [key,value] of Object.entries(storage))window.localStorage.setItem(key,JSON.stringify(value));
+  before?.(window);
   for(const script of document.querySelectorAll('script[src]')){
     const filename = new URL(script.src).pathname.split('/').at(-1);
     runInContext(await read(filename),dom.getInternalVMContext(),{filename});
@@ -490,4 +491,176 @@ test('mapa só avisa falha depois que o carregamento termina sem as mesas',async
   assert.match(app.one('#map-message').textContent,/As mesas não carregaram/);
   const ok=await openGuide(t,{route:'#mapa'});
   assert.doesNotMatch(ok.one('#map-message').textContent,/não carregaram|Carregando/);
+});
+
+// P0 da feira (#11–#15)
+
+// Service worker e Cache Storage de mentira: registram o pedido e respondem como o feira-sw.js.
+function fakeOffline(window,{saveData=false,copies=[],fail=false}={}){
+  const calls={register:0,prepare:0};
+  const generation=15;
+  window.caches={keys:async()=>copies.map(c=>c.name),match:async(url,{cacheName})=>copies.some(c=>c.name===cacheName)?{ok:true}:undefined,open:async()=>({keys:async()=>[]})};
+  window.MessageChannel=class{constructor(){const a={onmessage:null,close(){}},b={postMessage:data=>setTimeout(()=>a.onmessage?.({data}))};this.port1=a;this.port2=b;}};
+  const worker={state:'activated',addEventListener(){},removeEventListener(){},postMessage(message,[port]){calls.prepare++;port.postMessage(fail?{ok:false}:{ok:true,generation,savedAt:Date.now()});}};
+  Object.defineProperty(window.navigator,'serviceWorker',{value:{register:async url=>{calls.register++;worker.scriptURL=url;return {active:worker};}}});
+  if(saveData)Object.defineProperty(window.navigator,'connection',{value:{saveData:true}});
+  return calls;
+}
+const autoDelay=()=>new Promise(resolve=>setTimeout(resolve,1700));
+
+test('o guia offline se prepara sozinho depois do primeiro carregamento com rede',async t=>{
+  let calls;
+  const app=await openGuide(t,{route:'#hoje',before:w=>{calls=fakeOffline(w);}});
+  assert.equal(calls.register,0,'nada é baixado antes de a página terminar de carregar');
+  await autoDelay();await settle();
+  assert.equal(calls.register,1);assert.equal(calls.prepare,1);
+  assert.equal(app.one('#offline-badge').hidden,false);
+  assert.match(app.one('#offline-badge').getAttribute('aria-label'),/Pronto para usar sem internet · cópia de \d\dh\d\d/);
+  assert.equal(app.one('#offline-promo').hidden,true,'nenhum toque extra é pedido');
+  await app.go('#paradas');
+  assert.equal(app.one('#offline-save').textContent,'Atualizar cópia agora');
+});
+
+test('em economia de dados, sem rede completa ou com cópia recente o guia não baixa sozinho',async t=>{
+  let calls;
+  const saver=await openGuide(t,{route:'#hoje',before:w=>{calls=fakeOffline(w,{saveData:true});}});
+  await autoDelay();await settle();
+  assert.equal(calls.register,0);
+  assert.equal(saver.one('#offline-promo').hidden,false,'pergunta antes');
+  assert.match(saver.one('#offline-promo-text').textContent,/economizando dados/);
+  saver.one('#offline-promo-save').click();
+  await new Promise(resolve=>setTimeout(resolve,50));await settle();
+  assert.equal(calls.register,1);assert.equal(saver.one('#offline-promo').hidden,true);
+
+  let fromCopy;
+  await openGuide(t,{route:'#hoje',cached:['catalog.json','feira.json'],before:w=>{fromCopy=fakeOffline(w);}});
+  await autoDelay();await settle();
+  assert.equal(fromCopy.register,0,'dados vindos da cópia offline não disparam um novo preparo');
+
+  let recent;
+  const name='estante26-offline-v15-'+Date.parse('2026-12-02T13:00:00-03:00')+'@%2F';
+  await openGuide(t,{route:'#hoje',before:w=>{recent=fakeOffline(w,{copies:[{name}]});}});
+  await autoDelay();await settle();
+  assert.equal(recent.register,0,'uma cópia desta versão com menos de seis horas é mantida');
+});
+
+test('Android: dica única de instalação depois da primeira parada salva',async t=>{
+  const app=await openGuide(t,{route:'#busca-feira'});
+  let prompted=0;
+  const install=new app.window.Event('beforeinstallprompt');install.prompt=async()=>{prompted++;};
+  app.window.dispatchEvent(install);
+  app.input('#query','Adriano Di Benedetto');
+  const save=()=>app.many('#grid button[data-save-id]')[0];
+  save().click();
+  assert.equal(app.one('#install-hint').hidden,false);
+  app.many('#install-hint button').find(b=>b.textContent==='Instalar').click();
+  await settle();
+  assert.equal(prompted,1);assert.equal(app.one('#install-hint').hidden,true);
+  save().click();save().click();
+  assert.equal(app.one('#install-hint').hidden,true,'a dica aparece uma vez só');
+  assert.equal(app.window.localStorage.getItem('estante26-instalar-dica'),'1');
+});
+
+test('iPhone: a dica explica Compartilhar e Adicionar à Tela de Início; sem suporte não aparece',async t=>{
+  const iphone=await openGuide(t,{route:'#busca-feira'});
+  Object.defineProperty(iphone.window.navigator,'userAgent',{value:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)'});
+  iphone.input('#query','Adriano Di Benedetto');
+  iphone.many('#grid button[data-save-id]')[0].click();
+  assert.match(iphone.one('#install-hint').textContent,/Compartilhar.+Adicionar à Tela de Início/);
+  const other=await openGuide(t,{route:'#busca-feira'});
+  other.input('#query','Adriano Di Benedetto');
+  other.many('#grid button[data-save-id]')[0].click();
+  assert.equal(other.one('#install-hint').hidden,true);
+});
+
+test('busca do Modo Feira mostra resultados agrupados logo abaixo do campo, com mesa, Salvar e sessões',async t=>{
+  const app=await openGuide(t,{route:'#busca-feira',now:'2026-12-04T15:00:00-03:00'});
+  app.one('[data-tab="work"]').click();
+  assert.equal(app.one('body').classList.contains('searching'),false);
+  app.input('#query','beyruth');
+  assert.equal(app.one('body').classList.contains('searching'),true,'o CSS esconde chips, abas e aviso enquanto há texto');
+  const titles=app.many('#grid .search-group>h3').map(h=>h.textContent);
+  assert.deepEqual(titles.map(t=>t.replace(/ \(\d+\)$/,'')),['Artistas e coletivos','Obras','Sessões'],'agrupa mesmo com outra aba escolhida antes');
+  const person=app.one('#grid .search-group .search-hit');
+  assert.ok(person.querySelector('a.table-link[href="#mapa=K11-12"]'));
+  assert.ok(person.querySelector('button[data-save-id^="artista:"]'));
+  const session=app.many('#grid .event-hit').find(card=>/Danilo Beyruth/.test(card.textContent));
+  assert.ok(session.querySelector('a[href="#evento=danilo"]'));
+  assert.ok(session.querySelector('button[data-save-id="evento:danilo"]'));
+  assert.match(app.one('#results').textContent,/1 sessão/);
+  assert.doesNotMatch(app.one('#results').textContent,/0 mesas/,'a mesa que repete o cartão do artista não vira outro resultado');
+  app.input('#query','N08');
+  assert.equal(app.one('#grid .search-group>h3').textContent.replace(/ \(\d+\)$/,''),'Mesas','um código de mesa põe as mesas primeiro');
+  app.input('#query','');
+  assert.equal(app.one('body').classList.contains('searching'),false);
+  const desktop=await openGuide(t,{mobile:false,route:'#busca-feira'});
+  desktop.input('#query','beyruth');
+  assert.equal(desktop.one('body').classList.contains('searching'),false,'no computador a tela de busca não muda');
+});
+
+test('a ficha da mesa abre sobre o mapa, mostra quem está lá e fecha com botão ou Esc devolvendo o foco',async t=>{
+  const app=await openGuide(t,{route:'#mapa=N08'});
+  const sheet=app.one('#map-info');
+  assert.equal(sheet.hidden,false);
+  assert.equal(sheet.querySelector('h4').textContent,'Mesa N08');
+  assert.match(sheet.querySelector('.sheet-who').textContent,/Clarice França · Izadora Lima/);
+  assert.equal(sheet.getAttribute('aria-label'),'Ficha da mesa N08');
+  assert.equal(app.one('#map-row').textContent,'Fileira N');
+  assert.equal(app.one('#screen-label').textContent,'Mapa · N08');
+  for(const person of sheet.querySelectorAll('.map-person'))assert.ok(person.querySelectorAll(':scope > ul > li').length<=3,'até três obras à vista');
+  const save=sheet.querySelector('.map-person button[data-save-id]');const id=save.dataset.saveId;
+  save.focus();save.click();
+  assert.equal(app.window.document.activeElement.dataset.saveId,id,'salvar na ficha mantém o foco no mesmo botão');
+  assert.equal(app.window.document.activeElement.getAttribute('aria-pressed'),'true');
+  assert.equal(sheet.hidden,false);
+  sheet.querySelector('.sheet-close').click();
+  assert.equal(sheet.hidden,true);
+  const point=app.one('#map-svg a[href="#mapa=N08"]');
+  assert.equal(app.window.document.activeElement,point);
+  point.dispatchEvent(new app.window.MouseEvent('click',{bubbles:true,cancelable:true}));
+  assert.equal(sheet.hidden,false,'tocar de novo na mesa reabre a ficha');
+  app.window.document.dispatchEvent(new app.window.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+  assert.equal(sheet.hidden,true);
+  assert.equal(app.window.document.activeElement,point);
+  await app.go('#paradas');await app.go('#mapa');
+  assert.equal(app.one('#map-info').hidden,true,'voltar ao mapa pela barra não reabre a ficha sozinha');
+});
+
+test('Destacar minhas mesas mostra o nome curto de quem está nas mesas salvas',async t=>{
+  const app=await openGuide(t,{route:'#busca-feira'});
+  app.input('#query','Adriano Di Benedetto');
+  app.many('#grid button[data-save-id^="artista:"]')[0].click();
+  await app.go('#mapa');
+  assert.equal(app.many('#map-svg .map-fav-name').length,0);
+  const box=app.one('#only-saved');box.checked=true;app.fire(box,'change');
+  assert.deepEqual(app.many('#map-svg .map-fav-name').map(n=>n.textContent),['Adriano']);
+});
+
+test('cabeçalho compacto nomeia a tela e a agenda começa pelo que vem a seguir',async t=>{
+  const app=await openGuide(t,{route:'#hoje',now:'2026-12-05T15:30:00-03:00'});
+  assert.equal(app.one('#screen-label').textContent,'Hoje · Sáb 05/12');
+  const items=app.many('#agenda-items > *');
+  assert.ok(items[0].matches('.hour-group'),'a próxima hora vem primeiro');
+  assert.ok(items.at(-1).matches('details.hour-done'),'o que já passou fica recolhido no fim');
+  await app.go('#agenda=2026-12-04');
+  assert.equal(app.one('#screen-label').textContent,'Agenda · Sex 04/12');
+  await app.go('#paradas');
+  assert.equal(app.one('#screen-label').textContent,'Minhas paradas');
+  assert.ok(app.many('#extra-navigation a').some(a=>a.textContent==='Catálogo completo'),'o catálogo completo continua a um toque, em Mais');
+});
+
+test('falha no preparo automático pede um toque e a mensagem de erro não some',async t=>{
+  let calls;
+  const app=await openGuide(t,{route:'#hoje',before:w=>{calls=fakeOffline(w,{fail:true});}});
+  await autoDelay();await settle();await new Promise(resolve=>setTimeout(resolve,20));
+  assert.equal(calls.prepare,1);
+  assert.equal(app.one('#offline-badge').hidden,true);
+  assert.equal(app.one('#offline-promo').hidden,false);
+  assert.match(app.one('#offline-promo-text').textContent,/ainda não foi guardado/);
+  await app.go('#paradas');
+  assert.match(app.one('#offline-note').textContent,/ainda não foi guardado/);
+  app.one('#offline-save').click();
+  await new Promise(resolve=>setTimeout(resolve,20));await settle();
+  assert.equal(calls.prepare,2);
+  assert.match(app.one('#offline-note').textContent,/não foi atualizado/);
 });

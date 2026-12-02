@@ -27,6 +27,9 @@ const OfflineGuide = (() => {
       [dataPaths.catalog, "catalog"], [dataPaths.fair, "fair"],
       [versioned("style.css"), "style"], ["./capa-gibi.svg?v=3", "image"],
       [versioned("catalog-layout.css"), "style"],
+      // Instalação na tela inicial: o manifesto e os ícones também abrem sem rede.
+      ["./manifest.webmanifest", "manifest"], ["./icon-192.png", "image"],
+      ["./icon-512.png", "image"], ["./apple-touch-icon.png", "image"],
       ...scripts.map(name => [versioned(name + ".js"), "script"])
     ];
     return paths.map(([path, kind]) => ({url:new URL(path, scope).href, kind}));

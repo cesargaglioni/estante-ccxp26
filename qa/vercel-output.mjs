@@ -27,8 +27,8 @@ function respond(url) {
 
 const index = await readFile(new URL('static/index.html',out),'utf8');
 const assets = [...index.matchAll(/(?:href|src)="([^"#:]+)"/g)].map(match=>match[1]);
-const urls = ['/','/index.html','/feira-sw.js','/catalog.json','/feira.json','/changelog.html',...assets.map(asset=>'/'+asset)];
-const fresh = /^\/$|\.(html|json)$|^\/feira-sw\.js$/;
+const urls = ['/','/index.html','/feira-sw.js','/catalog.json','/feira.json','/changelog.html','/manifest.webmanifest','/icon-512.png',...assets.map(asset=>'/'+asset)];
+const fresh = /^\/$|\.(html|json|webmanifest)$|^\/feira-sw\.js$/;
 for (const url of urls) {
   const {status,headers} = respond(url);
   assert.equal(status,200,`${url} responde 200 sem redirect`);
