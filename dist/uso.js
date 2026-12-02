@@ -1,5 +1,5 @@
 "use strict";
-/* Medição de uso anônima: Vercel Web Analytics, sem cookies e sem armazenamento no navegador.
+/* Medição de uso anônima: Vercel Web Analytics e Speed Insights, sem cookies e sem armazenamento no navegador.
    O plano Hobby da Vercel não aceita eventos customizados, então cada tela ou ação vira uma
    página virtual em /uso/… (por exemplo /uso/tela/mapa ou /uso/acao/salvar), contada uma vez
    por carregamento da página. Nunca envia termos buscados, mesas, paradas ou qualquer texto
@@ -20,6 +20,17 @@ const Uso = (() => {
     script.dataset.disableAutoTrack = "1";
     window.va("pageview", {route: "/", path: "/"});
     document.head.append(script);
+
+    // Speed Insights (Web Vitals reais dos visitantes). O endereço enviado é sempre a raiz: o fragmento
+    // pode levar uma lista compartilhada (#lista=…) ou uma ficha, e nada disso sai do aparelho.
+    window.siq = window.siq || [];
+    window.siq.push(["beforeSend", data => ({...data, url: location.origin + "/"})]);
+    const vitals = document.createElement("script");
+    vitals.defer = true;
+    vitals.src = "/_vercel/speed-insights/script.js";
+    vitals.dataset.route = "/";
+    vitals.dataset.softNavs = "false";
+    document.head.append(vitals);
   }
 
   function send(kind, name) {
