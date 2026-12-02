@@ -58,8 +58,8 @@ A fonte editorial proposta é `docs/releases/X.Y.Z.md`. Em cada feature, registr
 
 1. Abrir `release/X.Y.Z` a partir de `develop`, ou `hotfix/X.Y.Z` a partir da versão em produção em `main`. Confirmar o incremento, fechar a nota com a data prevista para a publicação e gerar o HTML. Se a data mudar antes de fechar a release, atualizar a nota e gerar a página novamente.
 2. Rodar a validação de notas, conferir o HTML gerado e executar as verificações do guia descritas no [README](../README.md). Testar o conteúdo de `dist/` no navegador, incluindo o acesso offline.
-3. Integrar em `main` e criar a tag anotada `vX.Y.Z` no commit resultante. Conferir se a tag, o nome do arquivo e o título da nota têm o mesmo número. Integrar as correções finais nas branches de desenvolvimento conforme o [GitFlow do repositório](../AGENTS.md).
-4. Publicar o `dist/` do commit marcado e abrir a âncora da versão no site publicado. Só depois publicar a GitHub Release dessa tag com a mesma nota. A [configuração de hospedagem](../.openai/hosting.json) informa o diretório servido. A confirmação da entrega é a versão acessível no endereço público.
+3. Integrar em `main`. O workflow [Release](../.github/workflows/release.yml) cria a tag `X.Y.Z` no commit resultante e a GitHub Release “Versão X.Y.Z” com a nota, sem o título. Conferir se o nome do arquivo e o título da nota têm o mesmo número. Integrar as correções finais nas branches de desenvolvimento conforme o [GitFlow do repositório](../AGENTS.md).
+4. Publicar o `dist/` do commit marcado e abrir a âncora da versão no site publicado. A GitHub Release já sai publicada pelo workflow; se a entrega falhar, corrigir com uma nova versão. A [configuração de hospedagem](../.openai/hosting.json) informa o diretório servido. A confirmação da entrega é a versão acessível no endereço público.
 
 Uma correção posterior ao lançamento entra em uma nova versão, com uma nova nota e uma nova tag. O link da versão anterior continua levando ao registro original. [Modelo GitFlow](https://nvie.com/posts/a-successful-git-branching-model/)
 

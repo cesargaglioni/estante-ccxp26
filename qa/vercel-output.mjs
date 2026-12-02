@@ -36,5 +36,5 @@ for (const url of urls) {
   const path = new URL(url,'https://estante.example').pathname;
   assert.equal(headers['Cache-Control'],fresh.test(path)?'no-cache':'public, max-age=86400',url);
 }
-for (const url of ['/?v=17','/#paradas','/feira-sw.js?v=17']) assert.equal(respond(url).status,200,url);
+for (const url of ['/?v=18','/#paradas','/feira-sw.js?v=18']) assert.equal(respond(url).status,200,url);
 console.log(`Saída da Vercel: ${urls.length} endereços com status e cache esperados.`);

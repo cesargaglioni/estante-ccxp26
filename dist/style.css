@@ -550,3 +550,32 @@ footer{font-weight:650}
 }
 .table-point.selected.visited rect:not(.table-hit){fill:var(--ink);stroke:var(--ink)}
 .event-actions{margin-top:.6rem}.event-actions .save-stop{margin-right:0}
+
+/* P2 (#22–#25, #27): primeiro uso, sugestões, fileira, resumo e mapa como lista. */
+.first-use{margin:.6rem 0 1rem;padding:.9rem 1rem;border:3px solid var(--ink);background:#f9cfef;box-shadow:4px 4px 0 var(--ink)}
+.first-use h3{margin:0 0 .3rem;font-size:1.15rem;line-height:1.25}
+.first-use p{margin:0 0 .6rem}
+.first-use-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.5rem}
+.first-use button{min-height:48px;padding:.5rem .7rem;border:2px solid var(--ink);background:var(--surface);color:var(--ink);font-weight:800;box-shadow:2px 2px 0 var(--ink);text-align:left}
+.first-use-paths button:hover,.first-use button:hover{background:var(--sky)}
+.first-use .first-use-close{margin-top:.6rem;box-shadow:none;background:transparent;font-weight:700}
+.row-neighbors{margin-top:.8rem}
+.neighbor-list{margin:.3rem 0 0;padding-left:1.2rem}
+.neighbor-list li{margin:.25rem 0}
+.neighbor-list li.visited>a{text-decoration:line-through}
+.route-step{display:block;font-size:.875rem;color:var(--muted)}
+.map-list-row h4{margin:1rem 0 .3rem;padding:.2rem .4rem;background:var(--lavender);border:1px solid var(--ink)}
+.map-list ul{margin:0;padding-left:1.2rem}
+.map-list-table{margin:.3rem 0}
+.map-list-table.selected{font-weight:800}
+.suggestions{margin-top:1.2rem}
+.suggestions>h4{margin:0 0 .2rem}
+.suggestion{margin-bottom:.6rem;border:1px solid var(--ink);border-top:5px solid var(--lavender);padding:.8rem;min-width:0;overflow-wrap:anywhere}.suggestion h4{margin:.2rem 0}
+.suggestion-reason{font-weight:750}
+.summary-card{margin:0 0 1rem;padding:.9rem 1rem;border:3px solid var(--ink);background:var(--lime);box-shadow:4px 4px 0 var(--ink)}
+.summary-card h4{margin:0 0 .3rem;font:900 italic 1.6rem/1 var(--face)}
+.summary-stats{margin:.4rem 0 .7rem;padding-left:1.2rem;font-weight:750}
+.summary-card button{min-height:44px;padding:.4rem .65rem;border:2px solid var(--ink);background:var(--surface);font-weight:750;box-shadow:2px 2px 0 var(--ink);margin-top:.5rem}
+.summary-preview{display:block;width:min(100%,16rem);margin:.7rem 0;border:2px solid var(--ink)}
+.map-view{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.map-controls input{min-width:5.5rem}
