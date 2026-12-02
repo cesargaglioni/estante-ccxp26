@@ -62,3 +62,13 @@ A fonte editorial proposta é `docs/releases/X.Y.Z.md`. Em cada feature, registr
 4. Publicar o `dist/` do commit marcado e abrir a âncora da versão no site publicado. Só depois publicar a GitHub Release dessa tag com a mesma nota. A [configuração de hospedagem](../.openai/hosting.json) informa o diretório servido. A confirmação da entrega é a versão acessível no endereço público.
 
 Uma correção posterior ao lançamento entra em uma nova versão, com uma nova nota e uma nova tag. O link da versão anterior continua levando ao registro original. [Modelo GitFlow](https://nvie.com/posts/a-successful-git-branching-model/)
+
+## Correções de dados durante a feira (hotfix só de dados)
+
+A partir da 1.3.0, uma correção em `dist/feira.json` ou `dist/catalog.json` chega ao visitante sem nova geração offline e sem trocar o endereço:
+
+- com rede, o guia lê o JSON novo (servido com `no-cache`) e o service worker grava o arquivo validado na cópia offline da geração atual;
+- na abertura com rede, cada sessão salva é comparada com a cópia guardada no aparelho (dia, horário, fim, local, pulseira e mesa) e o aviso "Agenda atualizada às HHhMM · N mudanças nas suas paradas" fica até a pessoa dispensar, também offline;
+- com o guia aberto, ele confere a programação a cada 20 minutos e oferece "Atualizar agenda".
+
+Fluxo: `hotfix/X.Y.Z` a partir de `main`, só com o JSON, `sh check.sh`, merge em `main` e de volta em `develop`. Não é preciso trocar `?v=` nem a geração. Reescrever o texto de acesso não gera aviso; só campos objetivos.

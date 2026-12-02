@@ -235,6 +235,25 @@ const late=new Response('late but current');stalled.resolve(late);
 assert.equal(await noCopy,late);
 await Promise.all(background);
 
+// Correção de dados durante a feira: a agenda que chega pela rede substitui a da cópia, sem nova geração.
+const fairJSON = JSON.parse(await readFile(new URL('feira.json',root),'utf8'));
+fairJSON.events[0].time = '23:45';
+connected=true;background.length=0;
+reply=address=>address===url(OfflineGuide.dataPaths.fair)?new Response(JSON.stringify(fairJSON)):undefined;
+const fresh=await serve(OfflineGuide.dataPaths.fair);
+assert.equal((await fresh.json()).events[0].time,'23:45','a página recebe a agenda da rede');
+await Promise.all(background);
+connected=false;
+const kept=await serve(OfflineGuide.dataPaths.fair);
+assert.ok(OfflineGuide.fromCache(kept));
+assert.equal((await kept.json()).events[0].time,'23:45','sem rede, a cópia já tem a agenda corrigida');
+connected=true;background.length=0;
+reply=address=>address===url(OfflineGuide.dataPaths.fair)?new Response('{"events":"quebrado"}'):undefined;
+await serve(OfflineGuide.dataPaths.fair);await Promise.all(background);
+connected=false;
+assert.equal((await (await serve(OfflineGuide.dataPaths.fair)).json()).events[0].time,'23:45','dados inválidos não substituem a cópia');
+connected=true;reply=()=>undefined;
+
 // O ícone na tela inicial abre o guia sem rede: manifesto, ícones e a página de partida estão na cópia.
 const manifest = JSON.parse(await readFile(new URL('manifest.webmanifest',root),'utf8'));
 const copied = new Set(OfflineGuide.inventory(scope).map(entry=>entry.url));

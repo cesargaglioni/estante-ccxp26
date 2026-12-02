@@ -382,7 +382,9 @@ test('uma atualização completa arquiva a obra e a sessão até sua volta ao gu
   assert.equal(absent.one('.route-alerts'),null);
   assert.match(absent.one('#stops-items').textContent,/45,90/);
   absent.one('#export-stops').click();
-  assert.equal((await absent.downloadText()).match(/fora do guia atual/gi)?.length,2);
+  const exported=await absent.downloadText();
+  assert.match(exported,/^# Fora do guia atual$/m);
+  assert.equal(exported.match(/Última referência salva/g)?.length,2);
   await absent.go('#rota');
   absent.one('#route-import').click();
   assert.match(absent.one('#route-notice').textContent,/nenhuma parada.*mesa/i);
@@ -642,7 +644,8 @@ test('cabeçalho compacto nomeia a tela e a agenda começa pelo que vem a seguir
   const app=await openGuide(t,{route:'#hoje',now:'2026-12-05T15:30:00-03:00'});
   assert.equal(app.one('#screen-label').textContent,'Hoje · Sáb 05/12');
   const items=app.many('#agenda-items > *');
-  assert.ok(items[0].matches('.hour-group'),'a próxima hora vem primeiro');
+  assert.ok(items[0].matches('.next-up'),'a próxima sessão vem primeiro');
+  assert.ok(items[1].matches('.hour-group'),'depois, o que está acontecendo e as próximas horas');
   assert.ok(items.at(-1).matches('details.hour-done'),'o que já passou fica recolhido no fim');
   await app.go('#agenda=2026-12-04');
   assert.equal(app.one('#screen-label').textContent,'Agenda · Sex 04/12');
@@ -665,4 +668,174 @@ test('falha no preparo automático pede um toque e a mensagem de erro não some'
   await new Promise(resolve=>setTimeout(resolve,20));await settle();
   assert.equal(calls.prepare,2);
   assert.match(app.one('#offline-note').textContent,/não foi atualizado/);
+});
+
+// P1 da feira (#16–#20)
+const grampaStop={id:'evento:grampa',type:'Autógrafos',title:'Rafael Grampá',who:'Batman: A Gárgula de Gotham – Edição de Luxo',date:'2026-12-05',time:'13:00',place:'Estande Panini · nº 80 na planta geral',source:'https://www.jwave.com.br/'};
+
+test('Hoje às 15h40 abre pela próxima sessão, com contagem, linha agora e encerradas recolhidas, também offline',async t=>{
+  for(const cached of [[],['feira.json','catalog.json']]){
+    const app=await openGuide(t,{route:'#hoje',now:'2026-12-05T15:40:00-03:00',cached});
+    const first=app.one('#agenda-items > *');
+    assert.ok(first.matches('.next-up'),'a primeira coisa é a próxima sessão');
+    assert.match(first.textContent,/A seguir hoje · começa em 20 min/);
+    assert.match(first.textContent,/16h/);
+    const line=app.one('#agenda-items .now-line');
+    assert.equal(line.textContent,'Agora · 15h40');
+    const after=line.nextElementSibling;
+    assert.match(after.querySelector('.hour-head').textContent,/16h/,'a linha agora fica antes das sessões que ainda não começaram');
+    const ongoing=app.many('#agenda-items > .hour-group').filter(g=>g.compareDocumentPosition(line)&4);
+    assert.ok(ongoing.some(g=>/Chiaroscuro/.test(g.textContent)&&/14h/.test(g.textContent)),'a sessão das 14h às 16h segue visível');
+    const done=app.one('#agenda-items details.hour-done');
+    assert.match(done.querySelector('summary').textContent,/Já aconteceram hoje \(\d+\)/);
+    assert.match(done.textContent,/Rafael Grampá/,'o autógrafo das 13h já terminou');
+    assert.doesNotMatch(done.textContent,/14h45/);
+  }
+});
+
+test('A seguir prefere a sessão salva e mostra o cartão só no dia de hoje',async t=>{
+  const universo={id:'evento:pipoca',type:'Painel',title:'Pipoca & Nanquim',date:'2026-12-05',time:'16:00',place:'Palco Omni',source:'https://x'};
+  const app=await openGuide(t,{route:'#hoje',now:'2026-12-05T11:00:00-03:00',storage:{'estante26-roteiro-v1':{'evento:pipoca':universo}}});
+  const card=app.one('#agenda-items .next-up');
+  assert.match(card.textContent,/A seguir nas suas paradas · começa em 5h/);
+  assert.match(card.textContent,/Palco Omni/);
+  await app.go('#agenda=2026-12-05');
+  assert.equal(app.one('#agenda-items .next-up'),null);
+  assert.equal(app.one('#agenda-items .now-line'),null);
+});
+
+test('Lembrar gera um .ics com alarme 30 min antes; Minhas paradas junta as sessões futuras',async t=>{
+  const app=await openGuide(t,{route:'#hoje',now:'2026-12-05T12:00:00-03:00',storage:{'estante26-roteiro-v1':{'evento:grampa':grampaStop}}});
+  const remind=app.one('#agenda-items .next-up .remind');
+  assert.match(remind.getAttribute('aria-label'),/Rafael Grampá/);
+  remind.click();
+  let file=await app.downloadText();
+  assert.match(file,/DTSTART:20261205T160000Z/);
+  assert.match(file,/TRIGGER:-PT30M/);
+  assert.match(file.replace(/\r\n /g,''),/confira a fonte/);
+  assert.match(app.one('#save-status').textContent,/alarme 30 minutos antes/);
+  const past=app.many('#agenda-items article').find(el=>/Chiaroscuro/.test(el.textContent)&&/10h/.test(el.textContent));
+  assert.equal(past?.querySelector('.remind')??null,null,'sessão que já começou não oferece lembrete');
+  await app.go('#paradas');
+  const all=app.one('#calendar-stops');
+  assert.equal(all.hidden,false);
+  all.click();
+  file=await app.downloadText();
+  assert.equal(file.match(/BEGIN:VEVENT/g).length,1);
+  const later=await openGuide(t,{route:'#paradas',now:'2026-12-05T13:10:00-03:00',storage:{'estante26-roteiro-v1':{'evento:grampa':grampaStop}}});
+  assert.equal(later.one('#calendar-stops').hidden,true,'sem sessão futura salva, o botão some');
+});
+
+test('Fui marca a parada e a mesa, mostra o progresso, sobrevive à recarga e a rota segue só pelo que falta',async t=>{
+  const app=await openGuide(t,{route:'#busca-feira',now:'2026-12-05T15:00:00-03:00'});
+  for(const term of ['Adriano Di Benedetto','Clarice']){
+    app.input('#query',term);
+    app.one('#grid [data-save-id^="artista:"]').click();
+  }
+  await app.go('#paradas');
+  assert.match(app.one('.visit-progress').textContent,/0 de 2 mesas visitadas/);
+  const card=app.many('#stops-items .stop-card').find(el=>/Adriano/.test(el.textContent));
+  const visit=card.querySelector('.visit-toggle');
+  visit.click();
+  assert.match(app.one('.visit-progress').textContent,/1 de 2 mesas visitadas/);
+  const groups=app.many('#stops-items .stop-group');
+  assert.equal(groups.at(-1).querySelector('h4').textContent,'Já visitadas');
+  assert.match(groups.at(-1).textContent,/Adriano/);
+  assert.ok(groups.at(-1).querySelector('.stop-card.visited'));
+  assert.equal(app.one('#stops-items .visit-toggle[aria-pressed="true"]').textContent,'✓ Fui');
+  assert.ok(app.savedStorage()['estante26-visitas-v1'].K13);
+  await app.go('#mapa=K13');
+  assert.ok(app.one('#map-svg a[href="#mapa=K13"]').classList.contains('visited'));
+  assert.equal(app.one('#map-info [data-visit-table]').getAttribute('aria-pressed'),'true');
+  await app.go('#rota');
+  app.one('#route-import').click();
+  app.one('#route-optimize').click();
+  assert.equal(app.many('#route-result li').length,1,'a mesa visitada fica de fora');
+  assert.doesNotMatch(app.one('#route-result ol').textContent,/K13/);
+  assert.match(app.one('#route-result').textContent,/Partida: Mesa K13/);
+  assert.match(app.one('#route-notice').textContent,/saindo da mesa K13, a última que você visitou/);
+  assert.match(app.one('#route-progress').textContent,/1 de 2 mesas da rota visitadas/);
+  const again=await openGuide(t,{route:'#paradas',now:'2026-12-05T16:00:00-03:00',storage:app.savedStorage()});
+  assert.match(again.one('.visit-progress').textContent,/1 de 2/);
+  await again.go('#rota');
+  assert.equal(again.many('#route-result li').length,1,'a rota guardada continua sem a mesa visitada');
+  await again.go('#paradas');
+  again.one('#stops-items .visit-toggle[aria-pressed="true"]').click();
+  assert.match(again.one('.visit-progress').textContent,/0 de 2/);
+  assert.deepEqual(again.savedStorage()['estante26-visitas-v1'],{});
+});
+
+test('Fui na ficha da mesa marca a mesa no mapa e nas paradas',async t=>{
+  const app=await openGuide(t,{route:'#busca-feira'});
+  app.input('#query','Adriano Di Benedetto');
+  app.one('#grid [data-save-id^="artista:"]').click();
+  await app.go('#mapa=K13');
+  const button=app.one('#map-info [data-visit-table]');
+  assert.equal(button.textContent,'Fui nesta mesa');
+  button.focus();button.click();
+  assert.equal(app.one('#map-info [data-visit-table]').textContent,'✓ Fui nesta mesa');
+  assert.equal(app.window.document.activeElement,app.one('#map-info [data-visit-table]'),'o foco fica no botão');
+  await app.go('#paradas');
+  assert.match(app.one('.visit-progress').textContent,/1 de 1 mesa visitada/);
+});
+
+test('compartilhar paradas gera um link; quem abre junta à própria lista sem apagar nada e pode desfazer',async t=>{
+  let copied='';
+  const app=await openGuide(t,{route:'#hoje',now:'2026-12-04T10:00:00-03:00',before:w=>{
+    Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async text=>{copied=text;}},configurable:true});
+  }});
+  await app.go('#busca-feira');
+  for(const term of ['Adriano Di Benedetto','Clarice'])app.input('#query',term),app.one('#grid [data-save-id^="artista:"]').click();
+  await app.go('#agenda=2026-12-05');
+  app.many('#agenda-items article').find(el=>/Rafael Grampá/.test(el.textContent)).querySelector('[data-save-id]').click();
+  await app.go('#paradas');
+  assert.equal(app.one('#share-stops').hidden,false);
+  app.one('#share-stops').click();
+  await settle();
+  assert.match(copied,/#lista=/);
+  assert.match(app.one('#share-stops-status').textContent,/Link copiado/);
+  assert.ok(copied.length<2000);
+  const hash=new URL(copied).hash;
+  const own={'artista:adriano di benedetto':{id:'artista:adriano di benedetto',type:'Artista',title:'Adriano Di Benedetto',table:'K13'},'evento:pipoca':{id:'evento:pipoca',type:'Painel',title:'Pipoca & Nanquim',date:'2026-12-05',time:'16:00',place:'Palco Omni',source:'https://x'}};
+  const friend=await openGuide(t,{route:hash,storage:{'estante26-roteiro-v1':own}});
+  assert.equal(friend.one('#fair-list').hidden,false);
+  assert.equal(friend.one('#screen-label').textContent,'Lista compartilhada');
+  assert.equal(friend.many('#list-items .shared-stop').length,3);
+  const join=friend.one('#list-actions .list-join');
+  assert.equal(join.textContent,'Juntar à minha lista (2 novas)');
+  join.click();
+  const merged=friend.savedStorage()['estante26-roteiro-v1'];
+  assert.equal(Object.keys(merged).length,4,'as duas novas entram e as duas que já estavam continuam');
+  assert.ok(merged['evento:pipoca']&&merged['evento:grampa']);
+  assert.match(friend.one('#list-status').textContent,/2 paradas juntadas.*Nada da sua lista foi apagado/);
+  friend.one('#list-actions .list-undo').click();
+  assert.deepEqual(Object.keys(friend.savedStorage()['estante26-roteiro-v1']).sort(),Object.keys(own).sort());
+  assert.ok(friend.one('#list-actions .list-join'),'depois de desfazer, dá para juntar de novo');
+  const broken=await openGuide(t,{route:'#lista=zz,%E0%A4'});
+  assert.match(broken.one('#list-items').textContent,/não traz paradas/);
+});
+
+test('mudança de horário numa sessão salva aparece na abertura com rede e continua offline até ser dispensada',async t=>{
+  const moved=(name,data)=>{if(name==='feira.json')data.events.find(e=>e.id==='grampa').time='14:30';};
+  const storage={'estante26-roteiro-v1':{'evento:grampa':grampaStop}};
+  const online=await openGuide(t,{route:'#hoje',now:'2026-12-05T09:00:00-03:00',storage,editData:moved});
+  const banner=online.one('#agenda-items > .changes-banner');
+  assert.ok(banner,'o aviso abre a tela Hoje');
+  assert.match(banner.querySelector('h4').textContent,/Agenda atualizada às 09h00 · 1 mudança nas suas paradas/);
+  assert.equal(banner.querySelector('del').textContent,'13h');
+  assert.equal(banner.querySelector('ins').textContent,'14h30');
+  assert.ok(banner.querySelector('a[href^="https://"]'));
+  assert.match(online.one('#agenda-checked').textContent,/Agenda conferida às 09h00/);
+  await online.go('#paradas');
+  assert.ok(online.one('#stops-items > .changes-banner'));
+  assert.match(online.one('#stops-items .stop-card').textContent,/Mudou/);
+  const offline=await openGuide(t,{route:'#hoje',now:'2026-12-05T11:00:00-03:00',storage:online.savedStorage(),editData:moved,cached:['feira.json','catalog.json']});
+  assert.match(offline.one('.changes-banner').textContent,/13h.*14h30/);
+  assert.match(offline.one('#agenda-checked').textContent,/às 09h00/,'o selo mostra a última conferência com rede');
+  offline.one('.changes-banner .changes-ok').click();
+  assert.equal(offline.one('.changes-banner'),null);
+  const later=await openGuide(t,{route:'#hoje',now:'2026-12-05T12:00:00-03:00',storage:offline.savedStorage(),editData:moved});
+  assert.equal(later.one('.changes-banner'),null,'um aviso dispensado não volta');
+  const same=await openGuide(t,{route:'#hoje',now:'2026-12-05T09:00:00-03:00',storage});
+  assert.equal(same.one('.changes-banner'),null,'sem mudança no JSON, sem aviso');
 });
