@@ -137,10 +137,10 @@ function internalLink(label,hash){
 function profileHit(p){
  const card=text("article",undefined,"card search-hit");
  add(card,text("h3",p.name),text("p",p.works.length?countLabel(p.works.length,"crédito no catálogo","créditos no catálogo"):"Ainda não há obras catalogadas neste perfil.","subtle"));
- const row=text("div",undefined,"sources");
+ // Mesa, Salvar e perfil na própria linha do resultado.
+ if(!p.table&&p.location)add(card,text("p",p.location,"subtle"));
+ const row=FairUI.quickPerson(p);
  add(row,internalLink("Ver perfil","artista="+encodeURIComponent(Fair.personId(p))));
- if(p.table)add(row,internalLink("Localizar mesa "+p.table,"mapa="+encodeURIComponent(p.table)));
- else if(p.location)add(card,text("p",p.location,"subtle"));
  add(card,row);return card;
 }
 function searchGroup(title,rows,toNode){
@@ -166,11 +166,14 @@ function searchGroup(title,rows,toNode){
  return section;
 }
 function render(){
+ markSearching();
  if(!data)return;
  const {query,country,profile,status,genre,editionType,origin}=state();
  const filters=filterIds.filter(id=>id!=="query"&&$(id).value);
+ // No Modo Feira do celular, enquanto há texto, os resultados vêm agrupados logo abaixo do campo.
+ const fairSearching=document.body.classList.contains("fair-search")&&Boolean(query);
  $("filter-label").textContent=filters.length?"Filtrar ("+filters.length+")":"Filtrar";
- $("credit-help").hidden=tab!=="work";
+ $("credit-help").hidden=tab!=="work"||fairSearching;
  const workFacet=w=>(!origin||w.editorial.origin===origin)&&(!status||w.editorial.state===status)&&(!editionType||w.editorial.kind===editionType)&&(!genre||(genre==="__unknown"?!genresOf(w).length:genresOf(w).includes(genre)));
  const profileFacet=p=>(!country||profileCountry(p)===country)&&(!profile||profileType(p)===profile);
  const eligible=data.people.filter(profileFacet);
@@ -186,7 +189,7 @@ function render(){
  const grid=$("grid");
  grid.className="cards "+tab;grid.replaceChildren();
  $("more").hidden=true;
- const grouped=tab==="all"&&Boolean(query||filters.length);
+ const grouped=(tab==="all"||fairSearching)&&Boolean(query||filters.length);
  if(grouped){
   const titles=editionIndex.select(workHits);
   const tables=new Map();
@@ -204,18 +207,24 @@ function render(){
   if(!filters.length)for(const code of codes){
    if(![...tables.keys()].some(range=>Fair.tables(range).includes(code)))includeTable(code);
   }
-  const tableRows=[...tables].sort(([a],[b])=>a.localeCompare(b,"pt-BR"));
-  if(directPeople.length)grid.append(searchGroup("Artistas e coletivos",directPeople,profileHit));
-  if(tableRows.length)grid.append(searchGroup("Mesas",tableRows,([table,info])=>{
+  // Numa busca por nome, a mesa que só repete o cartão do artista não ganha um cartão próprio.
+  const shownPeople=new Set(directPeople.map(p=>p.name));
+  const tableRows=[...tables].filter(([,info])=>codes.length||info.titles.size||![...info.people].every(name=>shownPeople.has(name))).sort(([a],[b])=>a.localeCompare(b,"pt-BR"));
+  const sessions=query&&!filters.length?FairUI.findEvents(entry=>matches(entry,query)):[];
+  const peopleGroup=directPeople.length?searchGroup("Artistas e coletivos",directPeople,profileHit):null;
+  const tableGroup=tableRows.length?searchGroup("Mesas",tableRows,([table,info])=>{
    const card=text("article",undefined,"card search-hit"),heading=text("h3");
    add(heading,internalLink("Mesa "+table,"mapa="+encodeURIComponent(table)));
    add(card,heading);
    if(info.people.size)add(card,text("p","Na mesa: "+[...info.people].join(" · "),"subtle"));
    if(info.titles.size)add(card,text("p","Local indicado para "+[...info.titles].join(" · "),"subtle"));
    return card;
-  }));
+  }):null;
+  // Um código de mesa põe as mesas primeiro; um nome põe primeiro quem tem esse nome (o cartão já traz a mesa).
+  add(grid,...(codes.length?[tableGroup,peopleGroup]:[peopleGroup,tableGroup]));
   if(titles.length)grid.append(searchGroup("Obras",titles,w=>workBlock(w,true)));
-  $("results").textContent=[countLabel(directPeople.length,"perfil","perfis"),countLabel(titles.length,"obra","obras"),countLabel(tableRows.length,"mesa","mesas")].join(" · ");
+  if(sessions.length)grid.append(searchGroup("Sessões",sessions,FairUI.eventHit));
+  $("results").textContent=[countLabel(directPeople.length,"perfil","perfis"),countLabel(titles.length,"obra","obras"),...(tableRows.length||codes.length?[countLabel(tableRows.length,"mesa","mesas")]:[]),...(sessions.length?[countLabel(sessions.length,"sessão","sessões")]:[])].join(" · ");
  }else{
   const isPerson=tab==="person",isCredit=tab==="work";
   const isAll=tab==="all";
@@ -259,8 +268,16 @@ const smallLayout=matchMedia("(max-width: 620px)");
 function positionSearch(){
  const searchInFair=smallLayout.matches&&["#busca-feira","#feira"].includes(location.hash);
  document.body.classList.toggle("fair-search",searchInFair);
+ markSearching();
  const dest=$(searchInFair?"fair-search-slot":"catalog-search-slot");
  if($("catalog-search").parentNode!==dest)dest.append($("catalog-search"));
+}
+function markSearching(){
+ const was=document.body.classList.contains("searching");
+ const now=document.body.classList.contains("fair-search")&&Boolean($("query").value.trim());
+ document.body.classList.toggle("searching",now);
+ // Ao começar a digitar no celular, o campo sobe para o topo e os resultados aparecem logo abaixo, acima do teclado.
+ if(now&&!was&&document.activeElement===$("query"))$("catalog-search").scrollIntoView({block:"start"});
 }
 function applyMedia(){
  $("filter-panel").open=!smallLayout.matches;

@@ -20,12 +20,12 @@ Guia da Estante CCXP26: catálogo de artistas, obras e edições com busca, agen
 
 ## Positioning
 
-Guia editorial verificado: cada informação traz fonte e data, e o que não foi confirmado fica em aberto em vez de inferido. Funciona no navegador, com favoritos e rota guardados localmente e cópia offline opcional.
+Guia editorial verificado: cada informação traz fonte e data, e o que não foi confirmado fica em aberto em vez de inferido. Funciona no navegador e pode ser instalado na tela inicial, com favoritos e rota guardados localmente e cópia offline automática.
 
 ## Operating Context
 
 - Uso principal durante o evento, com a planta oficial como referência de coordenadas (p. 10).
-- Favoritos, rota, preferências e valores pagos ficam apenas no navegador; cache offline é opt-in e guarda só recursos estáticos do site.
+- Favoritos, rota, preferências e valores pagos ficam apenas no navegador; a cópia offline se prepara sozinha na primeira visita com rede (pergunta antes em economia de dados) e guarda só recursos estáticos do site.
 - Atalhos por fragmento: `#busca-feira`, `#agenda`, `#mapa=N08`, `#paradas`, `#rota`.
 - Fluxo de desenvolvimento em GitFlow; histórico de versões publicado no rodapé (ver `AGENTS.md` e `docs/plano-do-changelog.md`).
 
