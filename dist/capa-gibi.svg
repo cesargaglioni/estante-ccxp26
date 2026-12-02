@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 270" role="img" aria-label="Uma mão folheia gibis em meio a raios e retículas">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 270" role="img" aria-label="Gibis em uma explosão de quadrinhos">
 <defs>
 <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#211830"/></pattern>
-<pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0v6" stroke="#211830" stroke-width="1.8"/></pattern>
 <clipPath id="edge"><path d="M15 15h393l9 218-391 25Z"/></clipPath>
 </defs>
 <path d="M22 22h393l9 218-391 25Z" fill="#211830"/>
@@ -10,27 +9,7 @@
 <path d="M10 0h420v270H10Z" fill="url(#dots)" opacity=".33"/>
 <path d="m208 125-191-21 55-16-63-51 93 21-23-58 82 68 28-57 40 53 45-77 10 66 80-52-25 62 98-28-66 67 72 12-68 24 55 35-77-1 66 60-112-39-27 67-59-54-16 60-41-53-44 58-12-56-91 41 62-61-87 7 62-42-88-16Z" fill="#ffe569" stroke="#211830" stroke-width="2.5"/>
 <path d="m115 21 68 89m-151 94 119-69m222-115-77 85m119 89-110-42M160 243l45-68m117 59-53-65" fill="none" stroke="#211830" stroke-width="2"/>
-<g stroke="#211830" stroke-width="3.5" stroke-linejoin="round">
-<path d="M84 115 193 65l64 127-110 53Z" fill="#211830" transform="translate(6 6)"/>
-<path d="M84 115 193 65l64 127-110 53Z" fill="#fa7867"/>
-<path d="m98 123 86-41 47 94-86 42Z" fill="#fff6dc"/>
-<path d="m109 147 35 10-13-24 22 9 8-26 13 26 26-15-12 25 26 15-30 4 4 24-20-14-16 25 3-29-26 3 19-17Z" fill="#ffe569" stroke-width="2"/>
-<path d="m252 55 102 50-66 129-101-51Z" fill="#211830" transform="translate(6 6)"/>
-<path d="m252 55 102 50-66 129-101-51Z" fill="#7dc9ef"/>
-<path d="m260 73 75 37-47 94-75-38Z" fill="url(#lines)" stroke-width="2"/>
-<path d="M158 63 277 49l19 157-119 15Z" fill="#211830" transform="translate(6 6)"/>
-<path d="M158 63 277 49l19 157-119 15Z" fill="#fff6dc"/>
-<path d="m171 77 95-12 6 43-96 11Z" fill="#fa7867" stroke-width="2"/>
-<path d="m178 127 96-12 9 72-96 12Z" fill="#e9a8ff" stroke-width="2"/>
-<path d="m180 127 94-12 9 72-96 12Z" fill="url(#dots)" opacity=".4" stroke="none"/>
-<path d="M195 176c8-22 20-30 34-29 13 1 20 8 31 25l-25-4-10 14-10-13Z" fill="#211830" stroke-width="2"/>
-<path d="m207 159 13 2-6 4Zm32-1 13-3-9 9Z" fill="#fff6dc" stroke="none"/>
-<path d="M300 265c-2-19-11-26-22-35l-31-21c-8-6-8-14-1-17 3-2 8-1 13 2l11 7-22-30c-5-7-3-13 2-16 5-3 10-1 14 4l24 26-7-15c-2-7 0-11 6-12 5-1 8 3 11 9l10 19c6-6 13-2 16 4l6 11c6-2 11 0 15 7l10 19c5 10 7 21 8 35Z" fill="#fa7867"/>
-<path d="M288 185q7 6 9 14m11-13 6 12m16 3 5 10m-65-10 9 7" fill="none" stroke-width="2"/>
-<path d="m294 243 62-19 15 41h-69Z" fill="#7dc9ef"/>
-<path d="m294 243 62-19 15 41h-69Z" fill="url(#lines)" opacity=".55" stroke="none"/>
-</g>
-<text x="221" y="100" text-anchor="middle" transform="rotate(-7 221 100)" font-family="Impact, 'Arial Black', system-ui, sans-serif" font-size="28" font-weight="1000" letter-spacing="-.9" fill="#211830">GIBIS!</text>
+<text x="215" y="151" text-anchor="middle" transform="rotate(-7 215 135)" font-family="Impact, 'Arial Black', system-ui, sans-serif" font-size="76" font-weight="1000" letter-spacing="-2" fill="#211830">GIBIS!</text>
 </g>
 <path d="M15 15h393l9 218-391 25Z" fill="none" stroke="#211830" stroke-width="4"/>
 </svg>

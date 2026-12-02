@@ -68,4 +68,14 @@ assert.ok(stops.list().every(item=>item.outsideGuide));
 assert.ok(Object.values(disk).every(item=>!item.outsideGuide));
 stops.refresh(false,()=>{throw Error('partial load must not replace a saved stop');});
 assert.ok(stops.list().every(item=>item.outsideGuide));
-console.log('Paradas salvas: recuperação parcial, retirada, reativação, aliases e gravações concorrentes verificadas.');
+
+// A damaged entry (null, text, list) is ignored instead of breaking every screen, and the next write drops it.
+refuse=false;
+disk={broken:null,text:'abc',list:[1],[id]:original};
+stops=open();
+assert.deepEqual(stops.list().map(item=>item.id),[id]);
+assert.ok(stops.refresh(true,resolve));
+assert.ok(stops.set(session,true));
+assert.deepEqual(Object.keys(disk).sort(),[session.id,id].sort());
+
+console.log('Paradas salvas: entradas danificadas, recuperação parcial, retirada, reativação, aliases e gravações concorrentes verificadas.');

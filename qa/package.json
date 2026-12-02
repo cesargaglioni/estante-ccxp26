@@ -2,7 +2,7 @@
   "name": "estante-ccxp26-qa",
   "private": true,
   "scripts": {
-    "test": "node --test journeys.test.mjs && node ../test-offline.mjs"
+    "test": "node ../changelog.mjs --check && node --test ../test-changelog.mjs journeys.test.mjs && node ../test-offline.mjs"
   },
   "devDependencies": {
     "jsdom": "31.0.1"

@@ -15,6 +15,8 @@ const SavedStops = (() => {
    try {
     const disk=read();
     if(!disk || typeof disk!=="object" || Array.isArray(disk)) return false;
+    // Ignore damaged entries instead of failing on them; the next write drops them.
+    for(const [key,item] of Object.entries(disk)) if(!item || typeof item!=="object" || Array.isArray(item)) delete disk[key];
     const next={...disk};
     for(const key of new Set([...Object.keys(lastRead), ...Object.keys(items)])){
      if(same(items[key],lastRead[key]) || !same(disk[key],lastRead[key])) continue;

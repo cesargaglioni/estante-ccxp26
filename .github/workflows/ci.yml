@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: qa/package-lock.json
+      - name: Verificação completa
+        run: sh check.sh
+
+  vercel:
+    # Mesmo build que a Vercel roda (vercel.json: buildCommand "sh check.sh", saída dist/),
+    # sem conta nem token, e conferência das rotas e cabeçalhos gerados.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build como na Vercel
+        run: |
+          mkdir -p .vercel
+          echo '{"projectId":"local","orgId":"local","settings":{"framework":null}}' > .vercel/project.json
+          npx -y vercel@68.2.0 build --yes
+      - name: Rotas e cache (200, sem redirect, revalidação)
+        run: node qa/vercel-output.mjs

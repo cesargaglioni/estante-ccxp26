@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T22:30:00Z",
+  "title": "Design System: Estante CCXP26",
+  "extensions": {
+    "colorMeta": {
+      "ink-plum": {"role": "primary", "displayName": "Tinta Ameixa", "canonical": "#211830", "tonalRamp": ["#0b0713","#150f1e","#211830","#3a2d4a","#5a4c62","#8a7d92","#c3bac8","#ece8ee"]},
+      "lime-yellow": {"role": "primary", "displayName": "Amarelo Gibi", "canonical": "#ffe569", "tonalRamp": ["#5c4d00","#8a7300","#b89c0a","#e0c13a","#ffe569","#ffee95","#fff4bd","#fffae0"]},
+      "sky-blue": {"role": "secondary", "displayName": "Azul Céu", "canonical": "#7dc9ef", "tonalRamp": ["#0f3a50","#1c5a7c","#2f84ad","#5aaede","#7dc9ef","#a4dbf5","#c9ebfa","#e8f6fd"]},
+      "coral-pop": {"role": "secondary", "displayName": "Coral Pop", "canonical": "#fa7867", "tonalRamp": ["#5a1a10","#892a1c","#b84433","#e0604d","#fa7867","#fc9a8d","#fdbfb6","#fee3df"]},
+      "paper-ivory": {"role": "neutral", "displayName": "Papel Marfim", "canonical": "#fff7df", "tonalRamp": ["#4a4228","#7a6f45","#a89c70","#cfc49b","#e8dfbc","#f5ecca","#fff7df","#fffcf0"]}
+    },
+    "typographyMeta": {
+      "display": {"displayName": "Display", "purpose": "Título do topo em itálico apertado."},
+      "headline": {"displayName": "Headline", "purpose": "Títulos de seção."},
+      "title": {"displayName": "Title", "purpose": "Nomes nos cartões."},
+      "body": {"displayName": "Body", "purpose": "Leitura e dados."},
+      "label": {"displayName": "Label", "purpose": "Eyebrow, etiquetas e metadados."}
+    },
+    "shadows": [
+      {"name": "selo", "value": "2px 2px 0 #211830", "purpose": "Botões e abas."},
+      {"name": "cartao", "value": "3px 3px 0 #211830", "purpose": "Cartões."},
+      {"name": "painel", "value": "4px 4px 0 #211830", "purpose": "Áreas da feira."},
+      {"name": "capa", "value": "7px 7px 0 #211830", "purpose": "Quadro principal do topo."}
+    ],
+    "motion": [],
+    "breakpoints": [
+      {"name": "xs", "value": "350px"}, {"name": "sm", "value": "620px"}, {"name": "md", "value": "850px"}, {"name": "lg", "value": "1000px"}
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Botão de selo creme com sombra seca; amarelo quando ativo, azul no hover.",
+      "html": "<button class=\"ds-btn\">Agenda</button> <button class=\"ds-btn ds-on\">Mapa</button>",
+      "css": ".ds-btn{min-height:44px;padding:.4rem .65rem;border:2px solid #211830;border-radius:0;background:#fffdf5;color:#211830;font:750 1rem system-ui,sans-serif;box-shadow:2px 2px 0 #211830;cursor:pointer}.ds-btn:hover{background:#7dc9ef}.ds-btn:focus-visible{outline:3px solid #7750bb;outline-offset:3px}.ds-on{background:#ffe569}"
+    },
+    {
+      "name": "Campo de busca",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Campo creme em faixa lilás.",
+      "html": "<div class=\"ds-controls\"><input class=\"ds-input\" placeholder=\"Buscar artista ou obra\"></div>",
+      "css": ".ds-controls{border:2px solid #211830;background:#f4eafa;padding:.8rem}.ds-input{width:100%;padding:.55rem .65rem;border:1px solid #6c5c77;border-radius:0;background:#fffdf5;color:#211830;font:1rem system-ui,sans-serif;caret-color:#4c267d}.ds-input:focus-visible{outline:3px solid #7750bb;outline-offset:3px}"
+    },
+    {
+      "name": "Cartão de obra",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Cartão com faixa superior azul e sombra seca.",
+      "html": "<article class=\"ds-card\"><h3>Título da obra</h3><p>Autor · Editora</p><span class=\"ds-badge\">Estreia</span></article>",
+      "css": ".ds-card{padding:1.1rem;border:2px solid #211830;border-top:7px solid #7dc9ef;background:#fffdf5;color:#211830;box-shadow:3px 3px 0 #211830;font-family:system-ui,sans-serif}.ds-card h3{margin:0 0 .3rem;font:800 1.6rem/1.09 'Arial Black',system-ui,sans-serif;letter-spacing:-.055em}.ds-card p{margin:0 0 .6rem}.ds-badge{display:inline-block;padding:.12rem .45rem;border:1px solid #211830;background:#ffe569;font-weight:750;font-size:.875rem}"
+    },
+    {
+      "name": "Etiqueta de gênero",
+      "kind": "chip",
+      "refersTo": "chip-launch",
+      "description": "Controle de filtro com contorno lilás, não status.",
+      "html": "<button class=\"ds-tag\">Fantasia</button>",
+      "css": ".ds-tag{padding:.17rem .5rem;border:1px solid #8e739b;border-radius:0;background:transparent;color:#211830;font:.875rem system-ui,sans-serif;cursor:pointer}.ds-tag:hover{background:#e9a8ff}.ds-tag:focus-visible{outline:3px solid #7750bb;outline-offset:3px}"
+    },
+    {
+      "name": "Barra superior",
+      "kind": "nav",
+      "refersTo": "top-bar",
+      "description": "Barra amarela com marca em itálico e selo rotacionado.",
+      "html": "<div class=\"ds-bar\"><a class=\"ds-mark\" href=\"#\"><b>CCXP</b> Estante</a></div>",
+      "css": ".ds-bar{display:flex;align-items:center;min-height:64px;padding:0 1rem;background:#ffe569;border-bottom:3px solid #211830}.ds-mark{color:#211830;font:1000 italic 1.3rem 'Arial Black',system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none}.ds-mark b{display:inline-block;background:#211830;color:#ffe569;transform:rotate(-5deg);padding:0 .3rem}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Capa de Gibi no Bolso",
+    "overview": "Um guia consultado em pé, no corredor, que veste a gramática de uma capa de gibi: papel marfim, tinta ameixa, quatro cores de impressão, quadros de contorno grosso com sombra seca e retícula de pontos. A ilustração é vetorial, decorativa e separada da camada de leitura.",
+    "keyCharacteristics": ["Papel quente e tinta ameixa, nunca branco puro nem preto puro.", "Contorno de 2–3px e sombra deslocada sem desfoque; zero raio na maioria dos controles.", "Arial Black em itálico apertado para voz, system-ui para leitura.", "Alvos de toque de pelo menos 44px na camada de feira.", "Funciona em telas pequenas (até 350px) e por teclado."],
+    "rules": [
+      {"name": "The Four Inks Rule", "body": "Só amarelo, azul, coral e lavanda sobre papel e tinta.", "section": "colors"},
+      {"name": "The Status Is Not Genre Rule", "body": "Etiquetas de gênero são controles; o status usa amarelo preenchido. Um nunca imita o outro.", "section": "colors"},
+      {"name": "The Voice vs Read Rule", "body": "Arial Black só para títulos e rótulos de marca.", "section": "typography"},
+      {"name": "The Dry Shadow Rule", "body": "Sombras nunca têm desfoque; o deslocamento cresce com a hierarquia.", "section": "elevation"}
+    ],
+    "dos": ["Do manter busca, país, edição brasileira e gênero como experiência primária, funcional por teclado e em 350px.", "Do usar tinta ameixa (#211830) para texto e contorno, em vez de preto puro.", "Do manter alvos de toque de 44px nos controles da feira.", "Do usar sombra seca com deslocamento, sem desfoque.", "Do tratar a estante e a arte da capa como SVG decorativo."],
+    "donts": ["Don't misturar etiqueta de gênero com status de lançamento.", "Don't usar fonte, imagem ou recurso externo.", "Don't colocar decoração competindo com a busca ou aumentar a altura do topo.", "Don't introduzir uma quinta cor de destaque nem sombras difusas.", "Don't usar texto de status como único sinal."]
+  }
+}
