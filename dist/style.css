@@ -337,3 +337,10 @@ footer{font-weight:650}
  .route-box summary{display:flex}
  .genre-tag,.ig-chip,.share-btn{padding-inline:.6rem}
 }
+
+.hour-group{margin-top:1.1rem}
+.hour-group>.event-list{margin-top:.5rem}
+.hour-head{position:sticky;top:0;z-index:2;margin:0;padding:.4rem 0;background:var(--paper);border-bottom:2px solid var(--ink);font-size:1.05rem;font-variant-numeric:tabular-nums}
+.hour-done{margin-top:.8rem}
+.hour-done summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--muted)}
+.footer-action{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer;box-shadow:none}
