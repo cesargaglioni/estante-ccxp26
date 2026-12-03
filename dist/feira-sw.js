@@ -1,5 +1,5 @@
 "use strict";
-importScripts("./offline-model.js?v=20");
+importScripts("./offline-model.js?v=21");
 
 const scope = self.registration.scope;
 const entries = OfflineGuide.inventory(scope);
@@ -13,8 +13,10 @@ const recoverable = new Set([500, 502, 503, 504]);
 self.addEventListener("install", event => event.waitUntil(self.skipWaiting()));
 self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));
 
+// "no-cache" revalidates with the server (a cheap 304) and reuses what the page just downloaded,
+// with the same freshness as "reload".
 async function download(entry) {
-  const response = await fetch(entry.url, {credentials:"same-origin", cache:"reload"});
+  const response = await fetch(entry.url, {credentials:"same-origin", cache:"no-cache"});
   if (!response.ok || response.redirected || response.type === "opaque") throw Error("Recurso indisponível");
   const sample = await response.clone().text();
   if (entry.kind === "index" || entry.kind === "changelog" || entry.kind === "report") {
@@ -91,15 +93,30 @@ const keepData = (event, entry, url, response) => {
 };
 
 // A network that connects but never answers (crowded venue) must not hide a ready copy.
+// Opening the guide waits less than a data request.
 const slowNetwork = 4000;
+const slowNavigation = 2000;
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-async function serve(event, entry, url) {
+// Versioned files never change within a generation: a complete copy of the current generation answers
+// them without waiting for the network. The copy is renewed as a whole by prepare(), never file by file,
+// so an asset from another deployment cannot enter it.
+const immutable = new Set(["script", "style", "image"]);
+async function current(url) {
+  const [copy] = (await OfflineGuide.copies(caches, scope)).filter(copy => copy.generation === OfflineGuide.generation);
+  return copy && caches.match(url, {cacheName:copy.name});
+}
+
+async function serve(event, entry, url, navigation) {
+  if (immutable.has(entry.kind) && url === entry.url) {
+    const copy = await current(url).catch(() => undefined);
+    if (copy) return copy;
+  }
   let response;
   let error;
   try {
     const network = fetch(event.request);
-    response = await Promise.race([network, wait(slowNetwork)]);
+    response = await Promise.race([network, wait(navigation ? slowNavigation : slowNetwork)]);
     if (!response) {
       const copy = await fallback(url, entry.kind, false).catch(() => undefined);
       if (copy) {
@@ -134,5 +151,5 @@ self.addEventListener("fetch", event => {
   const navigation = event.request.mode === "navigate" && (url.pathname === homeURL.pathname || url.pathname === indexPath);
   const entry = navigation ? start : resources.get(url.pathname);
   if (!entry || (!navigation && entry.kind === "index")) return;
-  event.respondWith(serve(event, entry, navigation ? home : url.href));
+  event.respondWith(serve(event, entry, navigation ? home : url.href, event.request.mode === "navigate"));
 });
