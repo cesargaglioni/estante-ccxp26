@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR" data-guide-page="reportar" data-guide-generation="20">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conte o que não funcionou no guia Estante CCXP26.">
+  <meta name="robots" content="noindex">
+  <title>Reportar bug · Estante CCXP26</title>
+  <link rel="stylesheet" href="style.css?v=20">
+  <script defer src="offline-model.js?v=20"></script>
+  <script defer src="reportar.js?v=20"></script>
+</head>
+<body class="changelog-page report-page">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="bar">
+  <div class="wrap top">
+    <a class="wordmark" href="./">ESTANTE <b>26</b></a>
+    <a class="changelog-back" id="report-back" href="./">Voltar ao guia</a>
+  </div>
+</header>
+<main id="conteudo" tabindex="-1" class="wrap changelog report">
+  <h1>Reportar bug</h1>
+  <p class="report-intro">Algo não funcionou no guia? Conta pra gente em poucas palavras. A gente confere e corrige o quanto antes.</p>
+  <form id="report-form" class="report-card" novalidate>
+    <label for="report-text">O que aconteceu?</label>
+    <textarea id="report-text" name="texto" rows="5" maxlength="1000" required aria-describedby="report-count report-privacy" placeholder="Ex.: toquei em Salvar na mesa N08 e nada aconteceu."></textarea>
+    <span id="report-count" class="report-count" aria-hidden="true">0/1000</span>
+    <label for="report-screen">Em que parte do guia?</label>
+    <select id="report-screen" name="tela">
+      <option value="outra">Não sei / outra parte</option>
+      <option value="hoje">Agenda de hoje</option>
+      <option value="agenda">Agenda (todos os dias)</option>
+      <option value="autografos">Autógrafos</option>
+      <option value="busca-feira">Busca</option>
+      <option value="mapa">Mapa</option>
+      <option value="rota">Montar rota</option>
+      <option value="paradas">Minhas paradas</option>
+      <option value="descobrir">Descobrir</option>
+      <option value="lista">Lista compartilhada</option>
+      <option value="ficha">Ficha de obra, artista ou sessão</option>
+      <option value="catalogo">Catálogo completo</option>
+      <option value="offline">Guia offline (sem internet)</option>
+      <option value="instalar">Instalar na tela inicial</option>
+    </select>
+    <div class="report-trap" aria-hidden="true"><label>Deixe em branco <input name="site" tabindex="-1" autocomplete="off"></label></div>
+    <p id="report-privacy" class="report-privacy">Não escreva nome, telefone nem e-mail: o relato vira uma issue pública no GitHub. Junto vão só o tipo de aparelho e navegador, o tamanho da tela e a versão do guia.</p>
+    <button type="submit">Enviar relato</button>
+  </form>
+  <section id="report-done" class="report-card" hidden aria-labelledby="report-done-title">
+    <h2 id="report-done-title" tabindex="-1">Relato registrado</h2>
+    <p></p>
+    <div class="report-actions"><a class="report-follow" href="#" target="_blank" rel="noopener noreferrer" hidden>Acompanhar no GitHub</a><button type="button" id="report-again">Reportar outra coisa</button></div>
+  </section>
+  <p id="report-status" class="report-status" role="status"></p>
+  <p id="report-queue" class="report-queue" role="status" hidden></p>
+</main>
+<footer class="wrap site-footer">
+  <span>ESTANTE 26 · Guia de pesquisa, sem vínculo com a CCXP</span>
+  <a href="./changelog.html">Histórico de versões</a>
+</footer>
+</body>
+</html>
