@@ -26,13 +26,16 @@ const caches = {
 };
 
 const listeners = new Map();
+const timers = [];
 const lost = TypeError('offline');
 let connected = false;
 let reply = () => undefined;
 const downloads = [];
-async function fetchLocal(request) {
+const fetchOptions = new Map();
+async function fetchLocal(request,options) {
   const address = request.url ?? request;
   downloads.push(address);
+  if (options) fetchOptions.set(address,options);
   if (!connected) throw lost;
   const override = reply(address);
   if (override) return override;
@@ -49,7 +52,7 @@ const realm = createContext({
   },
   caches,fetch:fetchLocal,URL,Response,Headers,Date,
   // Worker timers run ten times faster here.
-  setTimeout:(fn,ms)=>setTimeout(fn,ms/10)
+  setTimeout:(fn,ms)=>{timers.push(ms);return setTimeout(fn,ms/10);}
 });
 runInContext(workerSource,realm);
 
@@ -157,6 +160,11 @@ for (const wrongPage of [homeBody,previousHistory]) {
 }
 reply=()=>undefined;
 
+// Sem cópia da geração atual, o arquivo versionado vem da rede (uma cópia antiga não serve).
+connected=true;reply=()=>new Response('network before publication');
+assert.equal(await (await serve(OfflineGuide.inventory(scope).find(entry=>entry.kind==='script').url)).text(),'network before publication');
+reply=()=>undefined;
+
 // Stop immediately before publication and check the previous copy during the update.
 const writing = Promise.withResolvers(), unblock = Promise.withResolvers();
 beforePut=async address=>{
@@ -176,6 +184,26 @@ assert.equal(one.savedAt,two.savedAt);
 assert.deepEqual(await OfflineGuide.status(caches,scope),{current:true,savedAt:one.savedAt});
 assert.ok(!stores.has(v10)&&!stores.has(v9)&&!stores.has(legacy),'previous complete copies retire after publication');
 assert.ok(stores.has(otherScope),'another guide on the same origin retains its copy');
+
+// #42: a cópia reaproveita o que o navegador já baixou (revalida com o servidor em vez de baixar tudo de novo).
+for (const entry of OfflineGuide.inventory(scope)) {
+  assert.equal(fetchOptions.get(entry.url)?.cache,'no-cache','o preparo revalida '+entry.url+' sem forçar novo download');
+  assert.equal(fetchOptions.get(entry.url)?.credentials,'same-origin');
+}
+
+// #41: com a cópia completa da geração atual, os arquivos versionados abrem dela sem esperar a rede.
+const versionedEntries = OfflineGuide.inventory(scope).filter(entry=>['script','style','image'].includes(entry.kind));
+assert.ok(versionedEntries.some(entry=>entry.url.endsWith('app.js?v='+OfflineGuide.generation)));
+connected=true;reply=()=>new Response('network copy');downloads.length=0;
+for (const entry of versionedEntries) {
+  const response=await serve(entry.url);
+  assert.notEqual(await response.text(),'network copy','arquivo versionado da cópia: '+entry.url);
+}
+assert.equal(downloads.length,0,'nenhum arquivo versionado espera pela rede');
+assert.equal(await (await serve('./app.js?v=absent')).text(),'network copy','outra versão do arquivo continua indo à rede');
+assert.equal(await (await index()).text(),'network copy','a página continua vindo da rede primeiro');
+assert.equal(await (await serve(OfflineGuide.dataPaths.fair)).text(),'network copy','a agenda continua vindo da rede primeiro');
+assert.equal(downloads.length,3);
 
 for (const state of ['unavailable','disconnected']) {
   connected=state==='unavailable';reply=()=>unavailable;
@@ -231,6 +259,12 @@ let settled=false;
 const noCopy=serve('./catalog.json?v=absent').then(response=>{settled=true;return response;});
 await new Promise(resolve=>setTimeout(resolve,600));
 assert.equal(settled,false,'without a matching copy keep waiting for the network');
+timers.length=0;
+await index();
+assert.deepEqual(timers,[2000],'abrir o guia espera a rede por no máximo 2 s');
+timers.length=0;
+assert.ok(OfflineGuide.fromCache(await serve(OfflineGuide.dataPaths.fair)));
+assert.deepEqual(timers,[4000],'os dados esperam a rede por 4 s');
 const late=new Response('late but current');stalled.resolve(late);
 assert.equal(await noCopy,late);
 await Promise.all(background);
