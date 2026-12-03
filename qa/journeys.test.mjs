@@ -649,7 +649,8 @@ test('cabeçalho compacto nomeia a tela e a agenda começa pelo que vem a seguir
   assert.equal(app.one('#screen-label').textContent,'Hoje · Sáb 05/12');
   const items=app.many('#agenda-items > *');
   assert.ok(items[0].matches('.next-up'),'a próxima sessão vem primeiro');
-  assert.ok(items[1].matches('.hour-group'),'depois, o que está acontecendo e as próximas horas');
+  assert.ok(items[1].matches('.my-day'),'logo abaixo, o roteiro pessoal Meu dia');
+  assert.ok(items[2].matches('.hour-group'),'depois, o que está acontecendo e as próximas horas');
   assert.ok(items.at(-1).matches('details.hour-done'),'o que já passou fica recolhido no fim');
   await app.go('#agenda=2026-12-04');
   assert.equal(app.one('#screen-label').textContent,'Agenda · Sex 04/12');
@@ -1048,4 +1049,42 @@ test('uma lista de 15 obras de títulos longos cabe num link curto e abre offlin
   const friend=await openGuide(t,{route:new URL(copied).hash,cached:['feira.json','catalog.json']});
   assert.equal(friend.many('#list-items .shared-stop').length,15,'as 15 obras aparecem sem rede, a partir da cópia guardada');
   assert.equal(friend.one('#list-actions .list-join').textContent,'Juntar à minha lista (15 novas)');
+});
+
+// Meu dia (#65): o roteiro pessoal do Hoje, calculado no aparelho.
+test('Meu dia junta pulseira, mesas na ordem da rota e a próxima sessão, também offline',async t=>{
+  const person=(name,table)=>({id:'artista:'+name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),type:'Artista',title:name,table,place:'',source:'https://x'});
+  const picolo={id:'evento:picolo',type:'Autógrafos',title:'Gabriel Picolo',date:'2026-12-06',time:'17:30',place:'Estande Panini · nº 80 na planta geral',source:'https://x'};
+  const late={...grampaStop,id:'evento:grampa'};
+  const stops={[late.id]:late,[picolo.id]:picolo};
+  for(const p of [person('Adri A.','B39-40'),person('Adriano Di Benedetto','K13')])stops[p.id]=p;
+  for(const cached of [[],['feira.json','catalog.json']]){
+    const app=await openGuide(t,{route:'#hoje',now:'2026-12-05T11:00:00-03:00',storage:{'estante26-roteiro-v1':stops},cached});
+    const day=app.one('#agenda-items .my-day');
+    assert.ok(day,'o bloco aparece no Hoje');
+    const steps=app.many('#agenda-items .my-day-steps > li').map(li=>li.textContent);
+    assert.match(steps[0],/^AntesPulseira: Rafael Grampá.*50 primeiros/,'pulseira de hoje primeiro');
+    assert.match(steps[1],/^Dom 06\/12Pulseira: Gabriel Picolo/,'pulseira de domingo avisada desde já');
+    assert.match(steps[2],/^Agora até 12h452 mesas na ordem da rota, antes de Rafael Grampá/);
+    assert.ok(steps[2].indexOf('K13')<steps[2].indexOf('B39-40'),'da entrada, K antes de B');
+    assert.match(steps[3],/^13h00Rafael Grampá.*Saia para lá até 12h45/);
+  }
+  // Marcar a mesa como visitada tira ela do roteiro.
+  const app=await openGuide(t,{route:'#hoje',now:'2026-12-05T11:00:00-03:00',storage:{'estante26-roteiro-v1':stops,'estante26-visitas-v1':{K13:Date.parse('2026-12-05T10:50:00-03:00')}}});
+  const step=app.many('#agenda-items .my-day-steps > li')[2].textContent;
+  assert.match(step,/1 mesa/);
+  assert.doesNotMatch(step,/K13/);
+});
+
+test('Meu dia vazio sugere autógrafos do dia e salvar uma sessão monta o roteiro na hora',async t=>{
+  const app=await openGuide(t,{route:'#hoje',now:'2026-12-05T11:00:00-03:00'});
+  const day=app.one('#agenda-items .my-day');
+  assert.match(day.textContent,/Salve sessões e mesas/);
+  const ideas=app.many('.my-day-ideas li');
+  assert.ok(ideas.length>0&&ideas.length<=3);
+  assert.match(ideas[0].textContent,/Autógrafos/,'autógrafos vêm primeiro');
+  ideas[0].querySelector('[data-save-id]').click();
+  await settle();
+  assert.ok(app.one('#agenda-items .my-day-steps'),'o roteiro aparece sem recarregar');
+  assert.equal(app.many('#agenda-items .my-day').length,1);
 });

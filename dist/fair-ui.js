@@ -406,7 +406,7 @@ const FairUI=(()=>{
    const until=w.until===null?"Agora":"Agora até "+clock(w.until);
    const tables=text("ul",undefined,"my-day-tables");
    for(const s of w.stops){const li=text("li");add(li,tableBtn(s.table),text("span"," "+s.items.map(i=>i.title).join(", ")));add(tables,li);}
-   const li=step(until,text("strong",w.stops.length===1?"1 mesa":w.stops.length+" mesas"),text("span"," na ordem da rota"+(w.next?", antes de "+w.next.who:"")),tables,navLink("Ver no mapa","#rota"));
+   const li=step(until,text("strong",w.stops.length===1?"1 mesa":w.stops.length+" mesas"),text("span"," na ordem da rota"+(w.next?", antes de "+w.next.who:"")),tables,navLink("Montar rota","#rota"));
    if(w.next&&w.until-Date.now()<20*60000)add(li.lastChild,text("p","Pouco tempo até a sessão: talvez deixe as mesas para depois.","subtle"));
   }
   for(const {session:e,leaveAt} of plan.coming){
