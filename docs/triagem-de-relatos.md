@@ -4,7 +4,8 @@
 
 1. O visitante abre **Reportar bug** (menu Mais do Modo Feira ou rodapé) e envia o texto e a parte do guia.
 2. `POST /api/reportar` (função da Vercel em `api/reportar.js`) abre uma issue pública com os rótulos `relato` e `triagem pendente`. Sem rede, o relato espera no aparelho (`localStorage`, até 5) e sai sozinho quando a internet volta.
-3. A tarefa agendada **Triagem de relatos da CCXP26** confere as issues com `triagem pendente` e, para cada uma, um subagente segue o roteiro abaixo.
+3. Na hora: o workflow **Aviso de relato** (`.github/workflows/relatos.yml`) comenta "Novo relato: #N" na PR **Caixa de entrada dos relatos** (branch `relatos/caixa-de-entrada`, nunca mergear). A thread do Claude acompanha essa PR e começa a triagem assim que o comentário chega.
+4. Rede de segurança: a tarefa agendada **Triagem de relatos da CCXP26** confere de hora em hora as issues com `triagem pendente`. Em ambos os casos, para cada relato, um subagente segue o roteiro abaixo.
 
 ## Configuração (uma vez)
 
