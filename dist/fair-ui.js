@@ -77,6 +77,7 @@ const FairUI=(()=>{
   keepFocus(()=>{
    if(screen==="paradas")stops();
    if(["mapa","rota"].includes(screen))drawMap();
+   refreshMyDay();
    PocketUI.setPage(screen,deck);
   });
  }
@@ -197,6 +198,7 @@ const FairUI=(()=>{
   updateSaveButtons();
   if(screen==="paradas")stops();
   if(["mapa","rota"].includes(screen))drawMap();
+  refreshMyDay();
   firstUse();
  }
  function saveBtn(item){
@@ -368,6 +370,63 @@ const FairUI=(()=>{
   add(card,row);
   return card;
  }
+
+ // "Meu dia": o que a pessoa salvou para hoje, numa linha só, calculado no aparelho a cada redesenho.
+ function myDay(todayEvents){
+  const pinned=activeItems(list());
+  const sessions=pinned.filter(item=>item.id.startsWith("evento:")&&item.date).map(item=>{
+   const current=deck.events?.find(e=>Fair.eventId(e)===item.id);
+   return current?{...stopSession(item),...current}:stopSession(item);
+  });
+  const places=pinned.filter(item=>!item.id.startsWith("evento:")).map(item=>({...item,visited:stopVisited(item)}));
+  const plan=Pocket.dayPlan({now:Date.now(),day:Fair.spDay(),sessions,places,start:lastVisitedTable()||Pocket.entrance});
+  const box=text("section",undefined,"my-day");box.setAttribute("aria-labelledby","my-day-title");
+  const title=text("h4","Meu dia");title.id="my-day-title";add(box,title);
+  if(plan.empty&&!plan.wristbands.length){
+   add(box,text("p","Salve sessões e mesas e o guia monta a ordem do seu dia aqui, mesmo sem internet.","subtle"));
+   const now=Date.now(),ideas=todayEvents.filter(e=>(Fair.startAt(e)??0)>now).sort((a,b)=>(b.kind==="Autógrafos")-(a.kind==="Autógrafos")||Fair.ordered(a,b)).slice(0,3);
+   if(ideas.length){
+    const list=text("ul",undefined,"my-day-ideas");
+    for(const e of ideas){const li=text("li");add(li,text("span",sessionTime(e)+" · "+e.kind+" · "+e.who),saveBtn(itemEvent(e)));add(list,li);}
+    add(box,text("p","Para começar:","my-day-label"),list);
+   }
+   add(box,navLink("Buscar artistas e obras","#busca-feira"));
+   return box;
+  }
+  const steps=text("ol",undefined,"my-day-steps");
+  const step=(when,...content)=>{const li=text("li");add(li,text("span",when,"my-day-when"));const body=text("div");add(body,...content);add(li,body);add(steps,li);return li;};
+  const sessionLink=e=>navLink(e.who,"#evento="+encodeURIComponent(e.id));
+  for(const e of plan.wristbands){
+   const li=step(e.date===Fair.spDay()?"Antes":dayShort(e.date),text("strong","Pulseira: "),sessionLink(e),text("p",e.accessSteps?.[0]??e.access,"subtle"));
+   li.className="my-day-alert";
+  }
+  for(const e of plan.live)step("Agora",text("strong","Acontecendo: "),sessionLink(e),text("p",e.place,"subtle"));
+  const w=plan.window;
+  if(w.stops.length){
+   const until=w.until===null?"Agora":"Agora até "+clock(w.until);
+   const tables=text("ul",undefined,"my-day-tables");
+   for(const s of w.stops){const li=text("li");add(li,tableBtn(s.table),text("span"," "+s.items.map(i=>i.title).join(", ")));add(tables,li);}
+   const li=step(until,text("strong",w.stops.length===1?"1 mesa":w.stops.length+" mesas"),text("span"," na ordem da rota"+(w.next?", antes de "+w.next.who:"")),tables,navLink("Ver no mapa","#rota"));
+   if(w.next&&w.until-Date.now()<20*60000)add(li.lastChild,text("p","Pouco tempo até a sessão: talvez deixe as mesas para depois.","subtle"));
+  }
+  for(const {session:e,leaveAt} of plan.coming){
+   step(clock(Fair.startAt(e)),sessionLink(e),text("p",e.place,"subtle"),text("p","Saia para lá até "+clock(leaveAt)+" (15 min de folga).","subtle"));
+  }
+  for(const e of plan.untimed)step("Sem hora",sessionLink(e),text("p","Horário não divulgado. "+e.place,"subtle"));
+  if(plan.unplaced.length)step("Sem mesa",text("span",plan.unplaced.map(i=>i.title).join(", ")),text("p","Local fora das mesas do mapa; veja em Minhas paradas.","subtle"));
+  if(!steps.children.length)add(box,text("p","Tudo o que você salvou para hoje já passou ou foi visitado.","subtle"));
+  add(box,steps);
+  if(plan.past.length)add(box,text("p",(plan.past.length===1?"1 sessão salva já terminou":plan.past.length+" sessões salvas já terminaram")+" hoje.","subtle"));
+  add(box,navLink("Minhas paradas","#paradas"));
+  if(typeof Uso!=="undefined")Uso.acao(plan.empty?"meu-dia-vazio":"meu-dia");
+  return box;
+ }
+ // Redesenha só o bloco, sem tirar o foco de quem está tocando nele.
+ function refreshMyDay(){
+  const old=$("agenda-items").querySelector(".my-day");
+  if(!old||screen!=="hoje")return;
+  keepFocus(()=>{const today=Fair.spDay();old.replaceWith(myDay((deck.events??[]).filter(e=>e.date===today)));});
+ }
  function agenda(){
   const box=$("agenda-items");box.replaceChildren();
   const target=screen.startsWith("evento=")?screen.slice(7):null;
@@ -406,6 +465,7 @@ const FairUI=(()=>{
    add(box,changesBanner());
    const next=nextUp(shown);
    if(next)add(box,nextCard(next));
+   add(box,myDay(shown));
   }
   const eventCard=e=>{
    const card=text("article",undefined,"event-card");
@@ -1228,7 +1288,7 @@ const FairUI=(()=>{
   // O cartão "A seguir" acompanha o relógio; quando a sessão começa, a agenda se reorganiza.
   if(screen!=="hoje"||$("fair-agenda").hidden)return;
   const card=$("agenda-items").querySelector(".next-up"),start=Number(card?.dataset.start);
-  if(card&&start>Date.now()){card.querySelector(".next-when").textContent=untilLabel(start-Date.now());return;}
+  if(card&&start>Date.now()){card.querySelector(".next-when").textContent=untilLabel(start-Date.now());if(!$("agenda-items").querySelector(".my-day")?.contains(document.activeElement))refreshMyDay();return;}
   if(card&&!$("agenda-items").contains(document.activeElement))agenda();
  },30000);
  $("agenda-day").addEventListener("change",()=>{

@@ -118,6 +118,38 @@ const Pocket = (() => {
   return [...new Set(ids)].slice(0,200);
  }
  const url=(base,kind,id)=>{const u=new URL(base);u.search="";u.hash=kind+"="+encodeURIComponent(id);return u.href;};
- return {entrance,xy,leg,plan,destinations,restoreRoute,conflicts,cents,url,packList,unpackList};
+
+ // "Meu dia": sessões salvas do dia na hora marcada e, até a próxima delas, as mesas salvas na ordem da rota.
+ // A malha é esquemática: não estima minutos de caminhada; só sugere sair com uma folga fixa antes da sessão.
+ const lead=15*60*1000;
+ function dayPlan({now=Date.now(),day=F.spDay(new Date(now)),sessions=[],places=[],start=entrance}={}){
+  const todays=sessions.filter(s=>s.date===day);
+  const timed=todays.filter(s=>F.startAt(s)!==null).sort(F.ordered);
+  const live=timed.filter(s=>F.startAt(s)<=now&&F.endAt(s)>now);
+  const coming=timed.filter(s=>F.startAt(s)>now).map(s=>({session:s,leaveAt:Math.max(now,F.startAt(s)-lead)}));
+  const past=timed.filter(s=>F.endAt(s)<=now);
+  const untimed=todays.filter(s=>F.startAt(s)===null);
+  // Pulseira: o aviso vale para hoje e para os próximos dias, enquanto a sessão não começou.
+  const wristbands=sessions.filter(s=>s.accessKind==="pulseira"&&s.date>=day&&(F.startAt(s)??Infinity)>now).sort(F.ordered);
+  const pending=places.filter(p=>!p.visited);
+  const tablesOf=p=>(p.tables??[p.table]).filter(Boolean).flatMap(t=>F.tables(t));
+  const placed=pending.filter(p=>tablesOf(p).length),unplaced=pending.filter(p=>!tablesOf(p).length);
+  const route=plan(start,placed.map(p=>(p.tables??[p.table]).filter(Boolean)[0]));
+  const used=new Set();
+  const stops=[];
+  for(const code of route.stops){
+   const group=F.tables(destinations(placed.map(p=>(p.tables??[p.table]).filter(Boolean)[0])).find(label=>F.tables(label).includes(code))??code);
+   const items=placed.filter(p=>!used.has(p)&&tablesOf(p).some(k=>group.includes(k)));
+   for(const p of items)used.add(p);
+   if(items.length)stops.push({table:F.tableLabel(group),items});
+  }
+  // Partida já é uma das mesas: ela abre a lista.
+  const here=placed.filter(p=>!used.has(p));
+  if(here.length)stops.unshift({table:F.tableLabel(tablesOf(here[0])),items:here});
+  const next=coming[0]??null;
+  return {live,window:{until:next?next.leaveAt:null,next:next?.session??null,stops},coming,untimed,unplaced,past,wristbands,
+   empty:!timed.length&&!untimed.length&&!pending.length};
+ }
+ return {dayPlan,entrance,xy,leg,plan,destinations,restoreRoute,conflicts,cents,url,packList,unpackList};
 })();
 if(typeof module!=="undefined")module.exports=Pocket;

@@ -60,3 +60,29 @@ for(const e of [...data.discovery.entries,...data.discovery.commissions,...data.
  assert.match(e.source,/^https:\/\//);if(e.table)assert.ok(Fair.tables(e.table).length,e.table);
 }
 console.log(data.discovery.entries.length+' leituras; '+data.discovery.commissions.length+' anúncios de commissions; '+data.discovery.routes.length+' curadorias. Rota exata contra permutação, aproximação, conflitos e valores verificados.');
+// "Meu dia": sessões do dia na hora, mesas pendentes na ordem da rota até a próxima sessão, pulseira em destaque.
+{
+ const now=Date.parse('2026-12-05T14:00:00-03:00');
+ const day=Pocket.dayPlan({now,sessions:[
+  {id:'a',date:'2026-12-05',time:'15:00',who:'A'},{id:'b',date:'2026-12-05',time:'13:30',who:'B'},
+  {id:'c',date:'2026-12-05',time:'10:00',who:'C'},{id:'u',date:'2026-12-05',time:'',who:'U'},
+  {id:'g',date:'2026-12-06',time:'15:00',accessKind:'pulseira',who:'G'},{id:'o',date:'2026-12-04',time:'15:00',accessKind:'pulseira',who:'O'}],
+  places:[{id:'x',title:'X',table:'N08'},{id:'y',title:'Y',tables:['A01']},{id:'z',title:'Z',table:''},{id:'w',title:'W',table:'B02',visited:true},{id:'v',title:'V',table:'N39-40'},{id:'t',title:'T',table:'N40'}]});
+ assert.deepEqual(day.live.map(s=>s.id),['b']);
+ assert.deepEqual(day.past.map(s=>s.id),['c']);
+ assert.deepEqual(day.untimed.map(s=>s.id),['u']);
+ assert.deepEqual(day.coming.map(c=>[c.session.id,new Date(c.leaveAt).toISOString()]),[['a','2026-12-05T17:45:00.000Z']]);
+ assert.equal(day.window.next.id,'a');
+ assert.equal(day.window.until,day.coming[0].leaveAt);
+ assert.deepEqual(day.window.stops.map(s=>[s.table,s.items.map(i=>i.id)]),[['N39-40',['v','t']],['N08',['x']],['A01',['y']]],'mesa dupla agrupa; da entrada, N antes de A');
+ assert.deepEqual(day.unplaced.map(p=>p.id),['z']);
+ assert.ok(!day.window.stops.some(s=>s.items.some(i=>i.id==='w')),'visitada sai');
+ assert.deepEqual(day.wristbands.map(s=>s.id),['g'],'pulseira de dia passado não aparece');
+ assert.equal(day.empty,false);
+ const from=Pocket.dayPlan({now,places:[{id:'x',title:'X',table:'N08'},{id:'y',title:'Y',table:'A01'}],start:'A01'});
+ assert.deepEqual(from.window.stops.map(s=>s.table),['A01','N08'],'partida na mesa: ela abre a lista');
+ assert.equal(from.window.until,null);
+ assert.equal(Pocket.dayPlan({now}).empty,true);
+ const soon=Pocket.dayPlan({now,sessions:[{id:'s',date:'2026-12-05',time:'14:05',who:'S'}]});
+ assert.equal(soon.coming[0].leaveAt,now,'sem folga: saia agora');
+}
