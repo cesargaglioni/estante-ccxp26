@@ -511,6 +511,20 @@ footer{font-weight:650}
 .next-when{background:var(--ink);color:var(--lime);padding:0 .35em}
 .next-up .visit-row{margin-top:.5rem}
 .next-up .visit-row a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .65rem;border:2px solid var(--ink);background:var(--surface);color:var(--ink);font-weight:750;text-decoration:none;box-shadow:2px 2px 0 var(--ink)}
+.my-day{grid-column:1/-1;margin:0 0 .9rem;padding:.8rem .9rem;border:3px solid var(--ink);background:var(--surface);box-shadow:4px 4px 0 var(--ink)}
+.my-day>h4{margin:0 0 .4rem;font-size:1.2rem}
+.my-day p{margin:.2rem 0}
+.my-day-steps{list-style:none;margin:.3rem 0 .6rem;padding:0}
+.my-day-steps>li{display:grid;grid-template-columns:4.6rem 1fr;gap:.6rem;padding:.55rem 0;border-top:2px solid var(--ink)}
+.my-day-steps>li:first-child{border-top:0}
+.my-day-when{font-weight:850;font-variant-numeric:tabular-nums}
+.my-day-alert{background:var(--lime);margin:0 -.9rem;padding-left:.9rem!important;padding-right:.9rem!important}
+.my-day-tables,.my-day-ideas{list-style:none;margin:.35rem 0;padding:0}
+.my-day-tables li,.my-day-ideas li{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.3rem 0}
+.my-day-label{font-weight:750}
+.my-day a{min-height:44px;display:inline-flex;align-items:center}
+.my-day-steps a{min-height:auto;display:inline}
+.my-day-tables a.table-link{min-height:44px;display:inline-flex}
 .now-line{display:flex;align-items:center;gap:.5rem;margin:.6rem 0;color:#a3271a;font-weight:850;font-size:.875rem}
 .now-line::before,.now-line::after{content:"";flex:1;border-top:2px solid #a3271a}
 .now-line::before{flex:0 0 .8rem}
