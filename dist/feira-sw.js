@@ -1,5 +1,5 @@
 "use strict";
-importScripts("./offline-model.js?v=19");
+importScripts("./offline-model.js?v=20");
 
 const scope = self.registration.scope;
 const entries = OfflineGuide.inventory(scope);
@@ -17,9 +17,10 @@ async function download(entry) {
   const response = await fetch(entry.url, {credentials:"same-origin", cache:"reload"});
   if (!response.ok || response.redirected || response.type === "opaque") throw Error("Recurso indisponível");
   const sample = await response.clone().text();
-  if (entry.kind === "index" || entry.kind === "changelog") {
+  if (entry.kind === "index" || entry.kind === "changelog" || entry.kind === "report") {
     const html = sample.match(/<html\b[^>]*>/i)?.[0] ?? "";
-    const expectedPage = entry.kind === "changelog" ? html.includes('data-guide-page="changelog"') : sample.includes('id="fair-stops"');
+    const expectedPage = entry.kind === "index" ? sample.includes('id="fair-stops"')
+      : html.includes('data-guide-page="' + (entry.kind === "report" ? "reportar" : "changelog") + '"');
     if (!expectedPage || !html.includes('data-guide-generation="' + OfflineGuide.generation + '"')) {
       throw Error("Página de outra edição");
     }

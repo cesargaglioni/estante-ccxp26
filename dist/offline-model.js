@@ -1,6 +1,6 @@
 "use strict";
 const OfflineGuide = (() => {
-  const generation = 19;
+  const generation = 20;
   const prefix = "estante26-offline-";
   const cacheHeader = "X-Estante-Offline-Generation";
   const versioned = file => "./" + file + "?v=" + generation;
@@ -21,9 +21,9 @@ const OfflineGuide = (() => {
   }
 
   function inventory(scope) {
-    const scripts = ["uso", "offline-model", "fair-model", "edition-model", "saved-stops", "app", "pocket-model", "pocket-ui", "fair-ui"];
+    const scripts = ["uso", "offline-model", "fair-model", "edition-model", "saved-stops", "app", "pocket-model", "pocket-ui", "fair-ui", "reportar"];
     const paths = [
-      ["./", "index"], ["./changelog.html", "changelog"],
+      ["./", "index"], ["./changelog.html", "changelog"], ["./reportar.html", "report"],
       [dataPaths.catalog, "catalog"], [dataPaths.fair, "fair"],
       [versioned("style.css"), "style"], ["./capa-gibi.svg?v=3", "image"],
       [versioned("catalog-layout.css"), "style"],

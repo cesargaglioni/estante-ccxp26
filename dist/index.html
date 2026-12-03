@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="pt-BR" data-guide-generation="19"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Guia de quadrinhos da CCXP26: bibliografias, lançamentos, mesas e fontes."><title>Estante CCXP26 • Guia de quadrinhos</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffe569"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Estante 26"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="stylesheet" href="style.css?v=19">
-<link rel="stylesheet" href="catalog-layout.css?v=19">
+<html lang="pt-BR" data-guide-generation="20"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Guia de quadrinhos da CCXP26: bibliografias, lançamentos, mesas e fontes."><title>Estante CCXP26 • Guia de quadrinhos</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffe569"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Estante 26"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="catalog-layout.css?v=20">
 <style>.fair-boot .hero,.fair-boot .criteria,.fair-boot .visitor-info,.fair-boot .site-footer,.fair-boot:not(.fair-boot-search) .catalog{display:none}</style>
 <script>
 /* Abertura sem salto: no celular (ou com link do Modo Feira) a tela da feira só aparece depois que a agenda
@@ -17,15 +17,16 @@ addEventListener("hashchange",done,true);
 const routed=()=>document.body.classList.contains("fair-mode")&&(done(),true);
 addEventListener("DOMContentLoaded",()=>{if(routed())return;watch=new MutationObserver(routed);watch.observe(document.body,{attributes:true,attributeFilter:["class"]});},{once:true});})();
 </script>
-<script defer src="uso.js?v=19"></script>
-<script defer src="fair-model.js?v=19"></script>
-<script defer src="edition-model.js?v=19"></script>
-<script defer src="offline-model.js?v=19"></script>
-<script defer src="saved-stops.js?v=19"></script>
-<script defer src="app.js?v=19"></script>
-<script defer src="pocket-model.js?v=19"></script>
-<script defer src="pocket-ui.js?v=19"></script>
-<script defer src="fair-ui.js?v=19"></script>
+<script defer src="uso.js?v=20"></script>
+<script defer src="fair-model.js?v=20"></script>
+<script defer src="edition-model.js?v=20"></script>
+<script defer src="offline-model.js?v=20"></script>
+<script defer src="saved-stops.js?v=20"></script>
+<script defer src="app.js?v=20"></script>
+<script defer src="pocket-model.js?v=20"></script>
+<script defer src="pocket-ui.js?v=20"></script>
+<script defer src="fair-ui.js?v=20"></script>
+<script defer src="reportar.js?v=20"></script>
 <body><div id="save-status" role="status" class="sr-only"></div><a class="skip" href="#conteudo">Pular para o conteúdo</a><header class="bar"><div class="wrap top"><a class="wordmark" href="./">ESTANTE <b>26</b></a><span id="screen-label" class="screen-label" aria-hidden="true"></span><span class="top-note">SÃO PAULO · 3–6 DEZ 2026</span><span id="offline-badge" class="offline-badge" hidden>Offline pronto</span><a href="#busca-feira" class="fair-entry">Modo Feira</a><a href="#criterios" class="methods">Critérios</a></div></header>
 <main id="conteudo" tabindex="-1"><p id="archive-note" class="wrap edition-archive" hidden>Arquivo da CCXP26 · A feira terminou em 6 de dezembro de 2026. A agenda, os locais de retirada e as condições de encomenda registram o que foi anunciado para aquela edição.</p><section class="hero"><div class="wrap hero-grid">
 <div><p class="eyebrow">Guia independente · CCXP26</p><h1>Da mesa à <em>estante.</em></h1><p class="intro">Encontre artistas e mesas, descubra quadrinhos e planeje seus autógrafos na CCXP26.</p><div class="hero-index" aria-label="Resumo do catálogo"><span><b id="hero-total">…</b> perfis de artistas e coletivos</span><span><b id="hero-works">…</b> com obras catalogadas</span><span><b id="hero-launch">…</b> lançamentos anunciados</span></div><p id="catalog-date" class="catalog-date"></p></div>
@@ -36,7 +37,7 @@ addEventListener("DOMContentLoaded",()=>{if(routed())return;watch=new MutationOb
  <nav class="fair-nav" aria-label="Atalhos no pavilhão">
   <a href="#busca-feira">Buscar</a><a href="#hoje">Agenda</a><a href="#mapa">Mapa</a><a href="#paradas">Paradas <span id="save-count"></span></a>
   <button type="button" id="nav-toggle" aria-controls="extra-navigation" aria-expanded="false">Mais</button>
-  <div id="extra-navigation"><a href="#autografos">Autógrafos</a><a href="#rota">Montar rota</a><a href="#descobrir">Descobrir</a><button type="button" id="open-visitor-info" aria-controls="visitor-details">Endereço e horários</button><a href="./#catalogo">Catálogo completo</a><a href="#criterios">Critérios do catálogo</a></div>
+  <div id="extra-navigation"><a href="#autografos">Autógrafos</a><a href="#rota">Montar rota</a><a href="#descobrir">Descobrir</a><button type="button" id="open-visitor-info" aria-controls="visitor-details">Endereço e horários</button><a href="./#catalogo">Catálogo completo</a><a href="#criterios">Critérios do catálogo</a><a href="reportar.html" class="report-link">Reportar bug</a></div>
  </nav>
  <p class="subtle" id="fair-notice"></p>
  <section id="first-use" class="first-use" aria-labelledby="first-use-title" hidden><h3 id="first-use-title">Mesas, sessões e lançamentos da CCXP26, conferidos e funcionando sem internet.</h3><p>O que você quer fazer na feira?</p><div class="first-use-paths"><button type="button" data-path="autografos">Pegar autógrafos</button><button type="button" data-path="lancamentos">Achar lançamentos</button><button type="button" data-path="artista">Encontrar um artista</button></div><button type="button" id="first-use-close" class="first-use-close">Agora não</button></section>
@@ -90,5 +91,6 @@ addEventListener("DOMContentLoaded",()=>{if(routed())return;watch=new MutationOb
  <span>ESTANTE 26 · Guia de pesquisa, sem vínculo com a CCXP</span>
  <span>Contamos visitas e recursos usados de forma anônima, sem cookies e sem o que você digita.</span>
  <a href="./changelog.html">Histórico de versões</a>
+ <a href="reportar.html" class="report-link">Reportar bug</a>
  <button type="button" id="download" class="footer-action">Baixar catálogo CSV</button>
 </footer></body></html>

@@ -60,6 +60,7 @@ const Uso = (() => {
     ["#offline-save, #offline-promo-save", "offline-pedido"],
     ["#export-stops", "exportar-paradas"],
     ["#download", "baixar-csv"],
+    ["a.report-link", "reportar-bug"],
     ["#route-optimize", "rota-otimizar"],
     ["#route-import", "rota-importar-paradas"],
     ["#recent-list button", "busca-recente"],
