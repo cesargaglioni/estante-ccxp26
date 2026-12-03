@@ -19,6 +19,21 @@ jobs:
       - name: Verificação completa
         run: sh check.sh
 
+  geracao:
+    # JS, CSS e imagens abrem da cópia offline sem esperar a rede (#41): na main, qualquer mudança
+    # nesses arquivos precisa vir com nova geração offline e novo ?v=.
+    if: github.base_ref == 'main' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Trava de geração da cópia offline
+        run: node qa/generation-guard.mjs ${{ github.event_name == 'push' && 'HEAD^1' || 'origin/main' }}
+
   vercel:
     # Mesmo build que a Vercel roda (vercel.json: buildCommand "sh check.sh", saída dist/),
     # sem conta nem token, e conferência das rotas e cabeçalhos gerados.

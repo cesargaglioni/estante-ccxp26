@@ -1007,3 +1007,45 @@ test('ficha de artista compartilhada mostra a pessoa, a mesa e as obras; um link
   const gone=await openGuide(t,{route:route('Pessoa que saiu do catálogo')});
   assert.match(gone.one('#share-item').textContent,/Esta ficha não está mais no catálogo/);
 });
+
+test('A seguir ignora a sessão sem horário publicado, mesmo salva, e não inventa contagem',async t=>{
+  const marcatti={id:'evento:marcatti-06',type:'Autógrafos',title:'Marcatti',date:'2026-12-06',place:'Artists’ Valley',source:'https://x'};
+  const storage={'estante26-roteiro-v1':{'evento:marcatti-06':marcatti}};
+  const app=await openGuide(t,{route:'#hoje',now:'2026-12-06T17:00:00-03:00',storage});
+  const card=app.one('#agenda-items .next-up');
+  assert.match(card.textContent,/A seguir hoje · começa em 30 min/,'a próxima sessão com horário, não a salva sem horário');
+  assert.doesNotMatch(card.textContent,/Marcatti/);
+  const late=await openGuide(t,{route:'#hoje',now:'2026-12-06T18:30:00-03:00',storage});
+  assert.equal(late.one('#agenda-items .next-up'),null,'sem sessão com horário pela frente, não há cartão A seguir');
+  assert.ok(late.many('#agenda-items article').some(el=>/Marcatti/.test(el.textContent)),'a sessão sem horário continua na agenda');
+  assert.doesNotMatch(late.one('#agenda-items').textContent,/começa em/);
+});
+
+test('uma lista de 15 obras de títulos longos cabe num link curto e abre offline na casa do amigo',async t=>{
+  let copied='';
+  const app=await openGuide(t,{before:w=>{
+    Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async text=>{copied=text;}},configurable:true});
+  }});
+  app.one('#tabs [data-tab="work"]').click();
+  const found=new Map();
+  for(const term of ['tartarugas','ultimo','edicao','vol','integral','colecao','historia']){
+    app.input('#query',term);
+    for(const button of app.many('#grid [data-save-id^="obra:"]'))if(!found.has(button.dataset.saveId))found.set(button.dataset.saveId,term);
+  }
+  const saved=()=>Object.keys(app.savedStorage()['estante26-roteiro-v1']??{}).length;
+  for(const id of [...found.keys()].sort((a,b)=>b.length-a.length)){
+    if(saved()===15)break;
+    app.input('#query',found.get(id));
+    const button=app.many('#grid [data-save-id]').find(button=>button.dataset.saveId===id);
+    if(button.getAttribute('aria-pressed')!=='true')button.click();
+  }
+  assert.equal(Object.keys(app.savedStorage()['estante26-roteiro-v1']).length,15);
+  await app.go('#paradas');
+  app.one('#share-stops').click();
+  await settle();
+  assert.match(copied,/#lista=/);
+  assert.ok(copied.length<=2000,'link de '+copied.length+' caracteres');
+  const friend=await openGuide(t,{route:new URL(copied).hash,cached:['feira.json','catalog.json']});
+  assert.equal(friend.many('#list-items .shared-stop').length,15,'as 15 obras aparecem sem rede, a partir da cópia guardada');
+  assert.equal(friend.one('#list-actions .list-join').textContent,'Juntar à minha lista (15 novas)');
+});
