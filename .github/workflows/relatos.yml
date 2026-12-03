@@ -1,0 +1,48 @@
+name: Aviso de relato
+
+# Quando a página Reportar bug abre uma issue com o rótulo "relato", comenta na PR
+# "Caixa de entrada dos relatos" (branch relatos/caixa-de-entrada, nunca mergear).
+# A thread do Claude no projeto acompanha essa PR e começa a triagem na hora;
+# a checagem de hora em hora continua como rede de segurança.
+# Só usa número e endereço da issue: o texto do visitante não entra em nenhum comando.
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: read
+  pull-requests: write
+
+concurrency:
+  group: relatos
+  cancel-in-progress: false
+
+jobs:
+  avisar:
+    if: contains(github.event.issue.labels.*.name, 'relato')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Comentar na caixa de entrada
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          set -eu
+          branch=relatos/caixa-de-entrada
+          if ! gh api "repos/$REPO/git/ref/heads/$branch" >/dev/null 2>&1; then
+            base=$(gh api "repos/$REPO/git/ref/heads/develop" --jq .object.sha)
+            gh api "repos/$REPO/git/refs" -f ref="refs/heads/$branch" -f sha="$base" >/dev/null
+            printf '%s\n' "Branch-âncora da PR \"Caixa de entrada dos relatos\". Não mergear: serve só para avisar a triagem de cada relato novo." \
+              | base64 -w0 > /tmp/content
+            gh api -X PUT "repos/$REPO/contents/.github/relatos-caixa-de-entrada.md" -f branch="$branch" \
+              -f message="Âncora da caixa de entrada dos relatos" -F content=@/tmp/content >/dev/null
+            echo "Branch $branch criada; falta abrir a PR."
+          fi
+          pr=$(gh api "repos/$REPO/pulls?state=open&head=${REPO%%/*}:$branch" --jq '.[0].number // empty')
+          if [ -z "$pr" ]; then echo "Sem PR aberta da caixa de entrada; a checagem de hora em hora cobre."; exit 0; fi
+          gh api "repos/$REPO/issues/$pr/comments" -f body="Novo relato: #$NUMBER" >/dev/null
+          echo "Aviso do relato #$NUMBER na PR #$pr."
