@@ -8,7 +8,7 @@ name: Aviso de relato
 
 on:
   issues:
-    types: [opened, labeled]
+    types: [opened]
 
 permissions:
   contents: write
@@ -21,9 +21,7 @@ concurrency:
 
 jobs:
   avisar:
-    if: >-
-      (github.event.action == 'opened' && contains(github.event.issue.labels.*.name, 'relato')) ||
-      (github.event.action == 'labeled' && github.event.label.name == 'relato')
+    if: contains(github.event.issue.labels.*.name, 'relato')
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
